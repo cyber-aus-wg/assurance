@@ -1,0 +1,544 @@
+### YamlMime:ManagedReference
+items:
+- uid: CyberAus.Assurance.Tests.Processes.ProcessIdentityTests
+  commentId: T:CyberAus.Assurance.Tests.Processes.ProcessIdentityTests
+  id: ProcessIdentityTests
+  parent: CyberAus.Assurance.Tests.Processes
+  children:
+  - CyberAus.Assurance.Tests.Processes.ProcessIdentityTests.Equal_values_compare_equal
+  - CyberAus.Assurance.Tests.Processes.ProcessIdentityTests.Groups_are_defensively_copied
+  - CyberAus.Assurance.Tests.Processes.ProcessIdentityTests.Null_groups_are_rejected
+  - CyberAus.Assurance.Tests.Processes.ProcessIdentityTests.Unknown_values_remain_null_and_distinct_from_observed
+  langs:
+  - csharp
+  - vb
+  name: ProcessIdentityTests
+  nameWithType: ProcessIdentityTests
+  fullName: CyberAus.Assurance.Tests.Processes.ProcessIdentityTests
+  type: Class
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Processes
+  summary: Data tests for <xref href="CyberAus.Assurance.Processes.ProcessIdentity" data-throw-if-not-resolved="false"></xref>.
+  remarks: >-
+    What is checked: construction, validation, defensive copying, value
+
+    equality and preservation of unknown numeric and Boolean values.
+
+    Originating requirement: FR05 / I01. Verification method: construct
+
+    directly and inspect. Expected outcome: unknown values stay null and
+
+    never masquerade as a non-root or non-elevated verdict. Failure impact:
+
+    a coerced unknown would let a missing identity pass a non-root check.
+
+    Corrective action: keep numeric and Boolean fields nullable and copy
+
+    memberships at construction.
+  example: []
+  syntax:
+    content: >-
+      [Trait("Requirement", "FR05")]
+
+      [Trait("Category", "Inspection")]
+
+      [Trait("TestType", "Unit")]
+
+      [Trait("Component", "ProcessIdentity")]
+
+      [Trait("Platform", "Linux")]
+
+      public sealed class ProcessIdentityTests
+    content.vb: >-
+      <Trait("Requirement", "FR05")>
+
+      <Trait("Category", "Inspection")>
+
+      <Trait("TestType", "Unit")>
+
+      <Trait("Component", "ProcessIdentity")>
+
+      <Trait("Platform", "Linux")>
+
+      Public NotInheritable Class ProcessIdentityTests
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+  attributes:
+  - type: Xunit.TraitAttribute
+    ctor: Xunit.TraitAttribute.#ctor(System.String,System.String)
+    arguments:
+    - type: System.String
+      value: Requirement
+    - type: System.String
+      value: FR05
+  - type: Xunit.TraitAttribute
+    ctor: Xunit.TraitAttribute.#ctor(System.String,System.String)
+    arguments:
+    - type: System.String
+      value: Category
+    - type: System.String
+      value: Inspection
+  - type: Xunit.TraitAttribute
+    ctor: Xunit.TraitAttribute.#ctor(System.String,System.String)
+    arguments:
+    - type: System.String
+      value: TestType
+    - type: System.String
+      value: Unit
+  - type: Xunit.TraitAttribute
+    ctor: Xunit.TraitAttribute.#ctor(System.String,System.String)
+    arguments:
+    - type: System.String
+      value: Component
+    - type: System.String
+      value: ProcessIdentity
+  - type: Xunit.TraitAttribute
+    ctor: Xunit.TraitAttribute.#ctor(System.String,System.String)
+    arguments:
+    - type: System.String
+      value: Platform
+    - type: System.String
+      value: Linux
+- uid: CyberAus.Assurance.Tests.Processes.ProcessIdentityTests.Unknown_values_remain_null_and_distinct_from_observed
+  commentId: M:CyberAus.Assurance.Tests.Processes.ProcessIdentityTests.Unknown_values_remain_null_and_distinct_from_observed
+  id: Unknown_values_remain_null_and_distinct_from_observed
+  parent: CyberAus.Assurance.Tests.Processes.ProcessIdentityTests
+  langs:
+  - csharp
+  - vb
+  name: Unknown_values_remain_null_and_distinct_from_observed()
+  nameWithType: ProcessIdentityTests.Unknown_values_remain_null_and_distinct_from_observed()
+  fullName: CyberAus.Assurance.Tests.Processes.ProcessIdentityTests.Unknown_values_remain_null_and_distinct_from_observed()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Processes
+  summary: >-
+    Checks that unknown numeric and Boolean values remain null and are
+
+    distinguishable from an observed unprivileged identity.
+  remarks: >-
+    Originating requirement: FR05 / I01. Method: construct an identity
+
+    with no observed values and one with observed values. Expected
+
+    outcome: the unknown identity keeps null UserId, GroupId and
+
+    IsElevated, while the observed identity carries concrete values.
+
+    Failure impact: coercing null to 0 or false would fabricate a
+
+    non-root verdict. Corrective action: preserve nullability.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void Unknown_values_remain_null_and_distinct_from_observed()
+    content.vb: >-
+      <Fact>
+
+      Public Sub Unknown_values_remain_null_and_distinct_from_observed()
+  overload: CyberAus.Assurance.Tests.Processes.ProcessIdentityTests.Unknown_values_remain_null_and_distinct_from_observed*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Processes.ProcessIdentityTests.Groups_are_defensively_copied
+  commentId: M:CyberAus.Assurance.Tests.Processes.ProcessIdentityTests.Groups_are_defensively_copied
+  id: Groups_are_defensively_copied
+  parent: CyberAus.Assurance.Tests.Processes.ProcessIdentityTests
+  langs:
+  - csharp
+  - vb
+  name: Groups_are_defensively_copied()
+  nameWithType: ProcessIdentityTests.Groups_are_defensively_copied()
+  fullName: CyberAus.Assurance.Tests.Processes.ProcessIdentityTests.Groups_are_defensively_copied()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Processes
+  summary: Checks that group memberships are defensively copied.
+  remarks: >-
+    Originating requirement: FR05 / I01. Method: construct from a mutable
+
+    list, mutate the source, and inspect the instance. Expected outcome:
+
+    the instance is unchanged. Failure impact: later mutation would
+
+    rewrite an observation after the fact. Corrective action: copy
+
+    collections at construction.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void Groups_are_defensively_copied()
+    content.vb: >-
+      <Fact>
+
+      Public Sub Groups_are_defensively_copied()
+  overload: CyberAus.Assurance.Tests.Processes.ProcessIdentityTests.Groups_are_defensively_copied*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Processes.ProcessIdentityTests.Null_groups_are_rejected
+  commentId: M:CyberAus.Assurance.Tests.Processes.ProcessIdentityTests.Null_groups_are_rejected
+  id: Null_groups_are_rejected
+  parent: CyberAus.Assurance.Tests.Processes.ProcessIdentityTests
+  langs:
+  - csharp
+  - vb
+  name: Null_groups_are_rejected()
+  nameWithType: ProcessIdentityTests.Null_groups_are_rejected()
+  fullName: CyberAus.Assurance.Tests.Processes.ProcessIdentityTests.Null_groups_are_rejected()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Processes
+  summary: Checks that a null groups collection is rejected.
+  remarks: >-
+    Originating requirement: FR05 / I01. Method: construct with a null
+
+    groups collection. Expected outcome: ArgumentNullException.
+
+    Failure impact: a null collection would defer a failure to a later
+
+    consumer. Corrective action: validate at the boundary.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void Null_groups_are_rejected()
+    content.vb: >-
+      <Fact>
+
+      Public Sub Null_groups_are_rejected()
+  overload: CyberAus.Assurance.Tests.Processes.ProcessIdentityTests.Null_groups_are_rejected*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Processes.ProcessIdentityTests.Equal_values_compare_equal
+  commentId: M:CyberAus.Assurance.Tests.Processes.ProcessIdentityTests.Equal_values_compare_equal
+  id: Equal_values_compare_equal
+  parent: CyberAus.Assurance.Tests.Processes.ProcessIdentityTests
+  langs:
+  - csharp
+  - vb
+  name: Equal_values_compare_equal()
+  nameWithType: ProcessIdentityTests.Equal_values_compare_equal()
+  fullName: CyberAus.Assurance.Tests.Processes.ProcessIdentityTests.Equal_values_compare_equal()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Processes
+  summary: Checks that identities with equal values compare equal.
+  remarks: >-
+    Originating requirement: FR05 / I01. Method: construct two identities
+
+    with the same values in distinct list instances. Expected outcome:
+
+    they are equal. Failure impact: reference-based list comparison
+
+    would make independent observations incomparable. Corrective
+
+    action: compare membership sequences by value.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void Equal_values_compare_equal()
+    content.vb: >-
+      <Fact>
+
+      Public Sub Equal_values_compare_equal()
+  overload: CyberAus.Assurance.Tests.Processes.ProcessIdentityTests.Equal_values_compare_equal*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+references:
+- uid: CyberAus.Assurance.Processes.ProcessIdentity
+  commentId: T:CyberAus.Assurance.Processes.ProcessIdentity
+  name: ProcessIdentity
+  nameWithType: ProcessIdentity
+  fullName: CyberAus.Assurance.Processes.ProcessIdentity
+- uid: CyberAus.Assurance.Tests.Processes
+  commentId: N:CyberAus.Assurance.Tests.Processes
+  name: CyberAus.Assurance.Tests.Processes
+  nameWithType: CyberAus.Assurance.Tests.Processes
+  fullName: CyberAus.Assurance.Tests.Processes
+  spec.csharp:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Tests
+    name: Tests
+  - name: .
+  - uid: CyberAus.Assurance.Tests.Processes
+    name: Processes
+  spec.vb:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Tests
+    name: Tests
+  - name: .
+  - uid: CyberAus.Assurance.Tests.Processes
+    name: Processes
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: CyberAus.Assurance.Tests.Processes.ProcessIdentityTests.Unknown_values_remain_null_and_distinct_from_observed*
+  commentId: Overload:CyberAus.Assurance.Tests.Processes.ProcessIdentityTests.Unknown_values_remain_null_and_distinct_from_observed
+  href: CyberAus.Assurance.Tests.Processes.ProcessIdentityTests.html#CyberAus_Assurance_Tests_Processes_ProcessIdentityTests_Unknown_values_remain_null_and_distinct_from_observed
+  name: Unknown_values_remain_null_and_distinct_from_observed
+  nameWithType: ProcessIdentityTests.Unknown_values_remain_null_and_distinct_from_observed
+  fullName: CyberAus.Assurance.Tests.Processes.ProcessIdentityTests.Unknown_values_remain_null_and_distinct_from_observed
+- uid: CyberAus.Assurance.Tests.Processes.ProcessIdentityTests.Groups_are_defensively_copied*
+  commentId: Overload:CyberAus.Assurance.Tests.Processes.ProcessIdentityTests.Groups_are_defensively_copied
+  href: CyberAus.Assurance.Tests.Processes.ProcessIdentityTests.html#CyberAus_Assurance_Tests_Processes_ProcessIdentityTests_Groups_are_defensively_copied
+  name: Groups_are_defensively_copied
+  nameWithType: ProcessIdentityTests.Groups_are_defensively_copied
+  fullName: CyberAus.Assurance.Tests.Processes.ProcessIdentityTests.Groups_are_defensively_copied
+- uid: CyberAus.Assurance.Tests.Processes.ProcessIdentityTests.Null_groups_are_rejected*
+  commentId: Overload:CyberAus.Assurance.Tests.Processes.ProcessIdentityTests.Null_groups_are_rejected
+  href: CyberAus.Assurance.Tests.Processes.ProcessIdentityTests.html#CyberAus_Assurance_Tests_Processes_ProcessIdentityTests_Null_groups_are_rejected
+  name: Null_groups_are_rejected
+  nameWithType: ProcessIdentityTests.Null_groups_are_rejected
+  fullName: CyberAus.Assurance.Tests.Processes.ProcessIdentityTests.Null_groups_are_rejected
+- uid: CyberAus.Assurance.Tests.Processes.ProcessIdentityTests.Equal_values_compare_equal*
+  commentId: Overload:CyberAus.Assurance.Tests.Processes.ProcessIdentityTests.Equal_values_compare_equal
+  href: CyberAus.Assurance.Tests.Processes.ProcessIdentityTests.html#CyberAus_Assurance_Tests_Processes_ProcessIdentityTests_Equal_values_compare_equal
+  name: Equal_values_compare_equal
+  nameWithType: ProcessIdentityTests.Equal_values_compare_equal
+  fullName: CyberAus.Assurance.Tests.Processes.ProcessIdentityTests.Equal_values_compare_equal

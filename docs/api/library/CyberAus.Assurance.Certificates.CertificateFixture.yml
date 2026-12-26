@@ -1,0 +1,673 @@
+### YamlMime:ManagedReference
+items:
+- uid: CyberAus.Assurance.Certificates.CertificateFixture
+  commentId: T:CyberAus.Assurance.Certificates.CertificateFixture
+  id: CertificateFixture
+  parent: CyberAus.Assurance.Certificates
+  children:
+  - CyberAus.Assurance.Certificates.CertificateFixture.CreateAuthority(System.String)
+  - CyberAus.Assurance.Certificates.CertificateFixture.CreateClientCertificate(System.String,System.TimeSpan)
+  - CyberAus.Assurance.Certificates.CertificateFixture.CreateExpiredCertificate(System.String)
+  - CyberAus.Assurance.Certificates.CertificateFixture.CreateServerCertificate(System.String,System.TimeSpan)
+  - CyberAus.Assurance.Certificates.CertificateFixture.Dispose
+  langs:
+  - csharp
+  - vb
+  name: CertificateFixture
+  nameWithType: CertificateFixture
+  fullName: CyberAus.Assurance.Certificates.CertificateFixture
+  type: Class
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Certificates
+  summary: Creates and disposes of isolated certificate material for tests.
+  remarks: >-
+    The fixture owns every <xref href="System.Security.Cryptography.X509Certificates.X509Certificate2" data-throw-if-not-resolved="false"></xref> it returns, including
+
+    private keys; callers must not dispose returned certificates. Create an
+
+    authority first with <xref href="CyberAus.Assurance.Certificates.CertificateFixture.CreateAuthority(System.String)" data-throw-if-not-resolved="false"></xref>; issued certificates
+
+    chain only against that authority and never against shared trust state.
+
+    Disposal releases every owned certificate and is idempotent; creation
+
+    after disposal throws <xref href="System.ObjectDisposedException" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: 'public sealed class CertificateFixture : IDisposable'
+    content.vb: Public NotInheritable Class CertificateFixture Implements IDisposable
+  inheritance:
+  - System.Object
+  implements:
+  - System.IDisposable
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: CyberAus.Assurance.Certificates.CertificateFixture.CreateAuthority(System.String)
+  commentId: M:CyberAus.Assurance.Certificates.CertificateFixture.CreateAuthority(System.String)
+  id: CreateAuthority(System.String)
+  parent: CyberAus.Assurance.Certificates.CertificateFixture
+  langs:
+  - csharp
+  - vb
+  name: CreateAuthority(string)
+  nameWithType: CertificateFixture.CreateAuthority(string)
+  fullName: CyberAus.Assurance.Certificates.CertificateFixture.CreateAuthority(string)
+  type: Method
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Certificates
+  summary: Creates a self-signed certificate authority.
+  example: []
+  syntax:
+    content: public X509Certificate2 CreateAuthority(string name)
+    parameters:
+    - id: name
+      type: System.String
+      description: Common name of the authority.
+    return:
+      type: System.Security.Cryptography.X509Certificates.X509Certificate2
+      description: The authority certificate, owned by this fixture.
+    content.vb: Public Function CreateAuthority(name As String) As X509Certificate2
+  overload: CyberAus.Assurance.Certificates.CertificateFixture.CreateAuthority*
+  exceptions:
+  - type: System.ArgumentException
+    commentId: T:System.ArgumentException
+    description: <code class="paramref">name</code> is null, empty or whitespace.
+  - type: System.InvalidOperationException
+    commentId: T:System.InvalidOperationException
+    description: An authority has already been created.
+  - type: System.ObjectDisposedException
+    commentId: T:System.ObjectDisposedException
+    description: The fixture has been disposed.
+  nameWithType.vb: CertificateFixture.CreateAuthority(String)
+  fullName.vb: CyberAus.Assurance.Certificates.CertificateFixture.CreateAuthority(String)
+  name.vb: CreateAuthority(String)
+- uid: CyberAus.Assurance.Certificates.CertificateFixture.CreateServerCertificate(System.String,System.TimeSpan)
+  commentId: M:CyberAus.Assurance.Certificates.CertificateFixture.CreateServerCertificate(System.String,System.TimeSpan)
+  id: CreateServerCertificate(System.String,System.TimeSpan)
+  parent: CyberAus.Assurance.Certificates.CertificateFixture
+  langs:
+  - csharp
+  - vb
+  name: CreateServerCertificate(string, TimeSpan)
+  nameWithType: CertificateFixture.CreateServerCertificate(string, TimeSpan)
+  fullName: CyberAus.Assurance.Certificates.CertificateFixture.CreateServerCertificate(string, System.TimeSpan)
+  type: Method
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Certificates
+  summary: Creates a server certificate issued by the fixture authority.
+  example: []
+  syntax:
+    content: public X509Certificate2 CreateServerCertificate(string hostname, TimeSpan lifetime)
+    parameters:
+    - id: hostname
+      type: System.String
+      description: Host name carried as a DNS subject alternative name.
+    - id: lifetime
+      type: System.TimeSpan
+      description: Validity period after the start of validity.
+    return:
+      type: System.Security.Cryptography.X509Certificates.X509Certificate2
+      description: The server certificate, owned by this fixture.
+    content.vb: Public Function CreateServerCertificate(hostname As String, lifetime As TimeSpan) As X509Certificate2
+  overload: CyberAus.Assurance.Certificates.CertificateFixture.CreateServerCertificate*
+  exceptions:
+  - type: System.ArgumentException
+    commentId: T:System.ArgumentException
+    description: <code class="paramref">hostname</code> is null, empty or whitespace.
+  - type: System.ArgumentOutOfRangeException
+    commentId: T:System.ArgumentOutOfRangeException
+    description: <code class="paramref">lifetime</code> is not positive.
+  - type: System.InvalidOperationException
+    commentId: T:System.InvalidOperationException
+    description: No authority has been created.
+  - type: System.ObjectDisposedException
+    commentId: T:System.ObjectDisposedException
+    description: The fixture has been disposed.
+  nameWithType.vb: CertificateFixture.CreateServerCertificate(String, TimeSpan)
+  fullName.vb: CyberAus.Assurance.Certificates.CertificateFixture.CreateServerCertificate(String, System.TimeSpan)
+  name.vb: CreateServerCertificate(String, TimeSpan)
+- uid: CyberAus.Assurance.Certificates.CertificateFixture.CreateClientCertificate(System.String,System.TimeSpan)
+  commentId: M:CyberAus.Assurance.Certificates.CertificateFixture.CreateClientCertificate(System.String,System.TimeSpan)
+  id: CreateClientCertificate(System.String,System.TimeSpan)
+  parent: CyberAus.Assurance.Certificates.CertificateFixture
+  langs:
+  - csharp
+  - vb
+  name: CreateClientCertificate(string, TimeSpan)
+  nameWithType: CertificateFixture.CreateClientCertificate(string, TimeSpan)
+  fullName: CyberAus.Assurance.Certificates.CertificateFixture.CreateClientCertificate(string, System.TimeSpan)
+  type: Method
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Certificates
+  summary: Creates a client certificate issued by the fixture authority.
+  example: []
+  syntax:
+    content: public X509Certificate2 CreateClientCertificate(string name, TimeSpan lifetime)
+    parameters:
+    - id: name
+      type: System.String
+      description: Common name of the client.
+    - id: lifetime
+      type: System.TimeSpan
+      description: Validity period after the start of validity.
+    return:
+      type: System.Security.Cryptography.X509Certificates.X509Certificate2
+      description: The client certificate, owned by this fixture.
+    content.vb: Public Function CreateClientCertificate(name As String, lifetime As TimeSpan) As X509Certificate2
+  overload: CyberAus.Assurance.Certificates.CertificateFixture.CreateClientCertificate*
+  exceptions:
+  - type: System.ArgumentException
+    commentId: T:System.ArgumentException
+    description: <code class="paramref">name</code> is null, empty or whitespace.
+  - type: System.ArgumentOutOfRangeException
+    commentId: T:System.ArgumentOutOfRangeException
+    description: <code class="paramref">lifetime</code> is not positive.
+  - type: System.InvalidOperationException
+    commentId: T:System.InvalidOperationException
+    description: No authority has been created.
+  - type: System.ObjectDisposedException
+    commentId: T:System.ObjectDisposedException
+    description: The fixture has been disposed.
+  nameWithType.vb: CertificateFixture.CreateClientCertificate(String, TimeSpan)
+  fullName.vb: CyberAus.Assurance.Certificates.CertificateFixture.CreateClientCertificate(String, System.TimeSpan)
+  name.vb: CreateClientCertificate(String, TimeSpan)
+- uid: CyberAus.Assurance.Certificates.CertificateFixture.CreateExpiredCertificate(System.String)
+  commentId: M:CyberAus.Assurance.Certificates.CertificateFixture.CreateExpiredCertificate(System.String)
+  id: CreateExpiredCertificate(System.String)
+  parent: CyberAus.Assurance.Certificates.CertificateFixture
+  langs:
+  - csharp
+  - vb
+  name: CreateExpiredCertificate(string)
+  nameWithType: CertificateFixture.CreateExpiredCertificate(string)
+  fullName: CyberAus.Assurance.Certificates.CertificateFixture.CreateExpiredCertificate(string)
+  type: Method
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Certificates
+  summary: Creates an expired server certificate issued by the fixture authority.
+  example: []
+  syntax:
+    content: public X509Certificate2 CreateExpiredCertificate(string hostname)
+    parameters:
+    - id: hostname
+      type: System.String
+      description: Host name carried as a DNS subject alternative name.
+    return:
+      type: System.Security.Cryptography.X509Certificates.X509Certificate2
+      description: The expired certificate, owned by this fixture.
+    content.vb: Public Function CreateExpiredCertificate(hostname As String) As X509Certificate2
+  overload: CyberAus.Assurance.Certificates.CertificateFixture.CreateExpiredCertificate*
+  exceptions:
+  - type: System.ArgumentException
+    commentId: T:System.ArgumentException
+    description: <code class="paramref">hostname</code> is null, empty or whitespace.
+  - type: System.InvalidOperationException
+    commentId: T:System.InvalidOperationException
+    description: No authority has been created.
+  - type: System.ObjectDisposedException
+    commentId: T:System.ObjectDisposedException
+    description: The fixture has been disposed.
+  nameWithType.vb: CertificateFixture.CreateExpiredCertificate(String)
+  fullName.vb: CyberAus.Assurance.Certificates.CertificateFixture.CreateExpiredCertificate(String)
+  name.vb: CreateExpiredCertificate(String)
+- uid: CyberAus.Assurance.Certificates.CertificateFixture.Dispose
+  commentId: M:CyberAus.Assurance.Certificates.CertificateFixture.Dispose
+  id: Dispose
+  parent: CyberAus.Assurance.Certificates.CertificateFixture
+  langs:
+  - csharp
+  - vb
+  name: Dispose()
+  nameWithType: CertificateFixture.Dispose()
+  fullName: CyberAus.Assurance.Certificates.CertificateFixture.Dispose()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Certificates
+  summary: Disposes every certificate created by this fixture.
+  example: []
+  syntax:
+    content: public void Dispose()
+    content.vb: Public Sub Dispose()
+  overload: CyberAus.Assurance.Certificates.CertificateFixture.Dispose*
+  implements:
+  - System.IDisposable.Dispose
+references:
+- uid: System.Security.Cryptography.X509Certificates.X509Certificate2
+  commentId: T:System.Security.Cryptography.X509Certificates.X509Certificate2
+  parent: System.Security.Cryptography.X509Certificates
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.security.cryptography.x509certificates.x509certificate2
+  name: X509Certificate2
+  nameWithType: X509Certificate2
+  fullName: System.Security.Cryptography.X509Certificates.X509Certificate2
+- uid: CyberAus.Assurance.Certificates.CertificateFixture.CreateAuthority(System.String)
+  commentId: M:CyberAus.Assurance.Certificates.CertificateFixture.CreateAuthority(System.String)
+  isExternal: true
+  href: CyberAus.Assurance.Certificates.CertificateFixture.html#CyberAus_Assurance_Certificates_CertificateFixture_CreateAuthority_System_String_
+  name: CreateAuthority(string)
+  nameWithType: CertificateFixture.CreateAuthority(string)
+  fullName: CyberAus.Assurance.Certificates.CertificateFixture.CreateAuthority(string)
+  nameWithType.vb: CertificateFixture.CreateAuthority(String)
+  fullName.vb: CyberAus.Assurance.Certificates.CertificateFixture.CreateAuthority(String)
+  name.vb: CreateAuthority(String)
+  spec.csharp:
+  - uid: CyberAus.Assurance.Certificates.CertificateFixture.CreateAuthority(System.String)
+    name: CreateAuthority
+    href: CyberAus.Assurance.Certificates.CertificateFixture.html#CyberAus_Assurance_Certificates_CertificateFixture_CreateAuthority_System_String_
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: CyberAus.Assurance.Certificates.CertificateFixture.CreateAuthority(System.String)
+    name: CreateAuthority
+    href: CyberAus.Assurance.Certificates.CertificateFixture.html#CyberAus_Assurance_Certificates_CertificateFixture_CreateAuthority_System_String_
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: System.ObjectDisposedException
+  commentId: T:System.ObjectDisposedException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.objectdisposedexception
+  name: ObjectDisposedException
+  nameWithType: ObjectDisposedException
+  fullName: System.ObjectDisposedException
+- uid: CyberAus.Assurance.Certificates
+  commentId: N:CyberAus.Assurance.Certificates
+  name: CyberAus.Assurance.Certificates
+  nameWithType: CyberAus.Assurance.Certificates
+  fullName: CyberAus.Assurance.Certificates
+  spec.csharp:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Certificates
+    name: Certificates
+  spec.vb:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Certificates
+    name: Certificates
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.IDisposable
+  commentId: T:System.IDisposable
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.idisposable
+  name: IDisposable
+  nameWithType: IDisposable
+  fullName: System.IDisposable
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System.Security.Cryptography.X509Certificates
+  commentId: N:System.Security.Cryptography.X509Certificates
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Security.Cryptography.X509Certificates
+  nameWithType: System.Security.Cryptography.X509Certificates
+  fullName: System.Security.Cryptography.X509Certificates
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Security
+    name: Security
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.security
+  - name: .
+  - uid: System.Security.Cryptography
+    name: Cryptography
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.security.cryptography
+  - name: .
+  - uid: System.Security.Cryptography.X509Certificates
+    name: X509Certificates
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.security.cryptography.x509certificates
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Security
+    name: Security
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.security
+  - name: .
+  - uid: System.Security.Cryptography
+    name: Cryptography
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.security.cryptography
+  - name: .
+  - uid: System.Security.Cryptography.X509Certificates
+    name: X509Certificates
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.security.cryptography.x509certificates
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.ArgumentException
+  commentId: T:System.ArgumentException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.argumentexception
+  name: ArgumentException
+  nameWithType: ArgumentException
+  fullName: System.ArgumentException
+- uid: System.InvalidOperationException
+  commentId: T:System.InvalidOperationException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.invalidoperationexception
+  name: InvalidOperationException
+  nameWithType: InvalidOperationException
+  fullName: System.InvalidOperationException
+- uid: CyberAus.Assurance.Certificates.CertificateFixture.CreateAuthority*
+  commentId: Overload:CyberAus.Assurance.Certificates.CertificateFixture.CreateAuthority
+  href: CyberAus.Assurance.Certificates.CertificateFixture.html#CyberAus_Assurance_Certificates_CertificateFixture_CreateAuthority_System_String_
+  name: CreateAuthority
+  nameWithType: CertificateFixture.CreateAuthority
+  fullName: CyberAus.Assurance.Certificates.CertificateFixture.CreateAuthority
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: System.ArgumentOutOfRangeException
+  commentId: T:System.ArgumentOutOfRangeException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception
+  name: ArgumentOutOfRangeException
+  nameWithType: ArgumentOutOfRangeException
+  fullName: System.ArgumentOutOfRangeException
+- uid: CyberAus.Assurance.Certificates.CertificateFixture.CreateServerCertificate*
+  commentId: Overload:CyberAus.Assurance.Certificates.CertificateFixture.CreateServerCertificate
+  href: CyberAus.Assurance.Certificates.CertificateFixture.html#CyberAus_Assurance_Certificates_CertificateFixture_CreateServerCertificate_System_String_System_TimeSpan_
+  name: CreateServerCertificate
+  nameWithType: CertificateFixture.CreateServerCertificate
+  fullName: CyberAus.Assurance.Certificates.CertificateFixture.CreateServerCertificate
+- uid: System.TimeSpan
+  commentId: T:System.TimeSpan
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.timespan
+  name: TimeSpan
+  nameWithType: TimeSpan
+  fullName: System.TimeSpan
+- uid: CyberAus.Assurance.Certificates.CertificateFixture.CreateClientCertificate*
+  commentId: Overload:CyberAus.Assurance.Certificates.CertificateFixture.CreateClientCertificate
+  href: CyberAus.Assurance.Certificates.CertificateFixture.html#CyberAus_Assurance_Certificates_CertificateFixture_CreateClientCertificate_System_String_System_TimeSpan_
+  name: CreateClientCertificate
+  nameWithType: CertificateFixture.CreateClientCertificate
+  fullName: CyberAus.Assurance.Certificates.CertificateFixture.CreateClientCertificate
+- uid: CyberAus.Assurance.Certificates.CertificateFixture.CreateExpiredCertificate*
+  commentId: Overload:CyberAus.Assurance.Certificates.CertificateFixture.CreateExpiredCertificate
+  href: CyberAus.Assurance.Certificates.CertificateFixture.html#CyberAus_Assurance_Certificates_CertificateFixture_CreateExpiredCertificate_System_String_
+  name: CreateExpiredCertificate
+  nameWithType: CertificateFixture.CreateExpiredCertificate
+  fullName: CyberAus.Assurance.Certificates.CertificateFixture.CreateExpiredCertificate
+- uid: CyberAus.Assurance.Certificates.CertificateFixture.Dispose*
+  commentId: Overload:CyberAus.Assurance.Certificates.CertificateFixture.Dispose
+  href: CyberAus.Assurance.Certificates.CertificateFixture.html#CyberAus_Assurance_Certificates_CertificateFixture_Dispose
+  name: Dispose
+  nameWithType: CertificateFixture.Dispose
+  fullName: CyberAus.Assurance.Certificates.CertificateFixture.Dispose
+- uid: System.IDisposable.Dispose
+  commentId: M:System.IDisposable.Dispose
+  parent: System.IDisposable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.idisposable.dispose
+  name: Dispose()
+  nameWithType: IDisposable.Dispose()
+  fullName: System.IDisposable.Dispose()
+  spec.csharp:
+  - uid: System.IDisposable.Dispose
+    name: Dispose
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.idisposable.dispose
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.IDisposable.Dispose
+    name: Dispose
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.idisposable.dispose
+  - name: (
+  - name: )

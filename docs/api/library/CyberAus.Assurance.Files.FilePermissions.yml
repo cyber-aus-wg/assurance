@@ -1,0 +1,585 @@
+### YamlMime:ManagedReference
+items:
+- uid: CyberAus.Assurance.Files.FilePermissions
+  commentId: T:CyberAus.Assurance.Files.FilePermissions
+  id: FilePermissions
+  parent: CyberAus.Assurance.Files
+  children:
+  - CyberAus.Assurance.Files.FilePermissions.#ctor(System.String,System.Nullable{System.IO.UnixFileMode},System.Boolean,System.Boolean)
+  - CyberAus.Assurance.Files.FilePermissions.IsReadOnly
+  - CyberAus.Assurance.Files.FilePermissions.IsSymbolicLink
+  - CyberAus.Assurance.Files.FilePermissions.Path
+  - CyberAus.Assurance.Files.FilePermissions.UnixMode
+  langs:
+  - csharp
+  - vb
+  name: FilePermissions
+  nameWithType: FilePermissions
+  fullName: CyberAus.Assurance.Files.FilePermissions
+  type: Class
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Files
+  summary: Permission attributes observed for a path.
+  example: []
+  syntax:
+    content: 'public sealed record FilePermissions : IEquatable<FilePermissions>'
+    content.vb: Public NotInheritable Class FilePermissions Implements IEquatable(Of FilePermissions)
+  inheritance:
+  - System.Object
+  implements:
+  - System.IEquatable{CyberAus.Assurance.Files.FilePermissions}
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: CyberAus.Assurance.Files.FilePermissions.#ctor(System.String,System.Nullable{System.IO.UnixFileMode},System.Boolean,System.Boolean)
+  commentId: M:CyberAus.Assurance.Files.FilePermissions.#ctor(System.String,System.Nullable{System.IO.UnixFileMode},System.Boolean,System.Boolean)
+  id: '#ctor(System.String,System.Nullable{System.IO.UnixFileMode},System.Boolean,System.Boolean)'
+  parent: CyberAus.Assurance.Files.FilePermissions
+  langs:
+  - csharp
+  - vb
+  name: FilePermissions(string, UnixFileMode?, bool, bool)
+  nameWithType: FilePermissions.FilePermissions(string, UnixFileMode?, bool, bool)
+  fullName: CyberAus.Assurance.Files.FilePermissions.FilePermissions(string, System.IO.UnixFileMode?, bool, bool)
+  type: Constructor
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Files
+  summary: Initializes a new instance of the <xref href="CyberAus.Assurance.Files.FilePermissions" data-throw-if-not-resolved="false"></xref> class.
+  example: []
+  syntax:
+    content: public FilePermissions(string path, UnixFileMode? unixMode, bool isReadOnly, bool isSymbolicLink)
+    parameters:
+    - id: path
+      type: System.String
+      description: Inspected path.
+    - id: unixMode
+      type: System.Nullable{System.IO.UnixFileMode}
+      description: Unix permission bits where applicable.
+    - id: isReadOnly
+      type: System.Boolean
+      description: Read-only attribute of the inspected object.
+    - id: isSymbolicLink
+      type: System.Boolean
+      description: Whether the path is a symbolic link.
+    content.vb: Public Sub New(path As String, unixMode As UnixFileMode?, isReadOnly As Boolean, isSymbolicLink As Boolean)
+  overload: CyberAus.Assurance.Files.FilePermissions.#ctor*
+  exceptions:
+  - type: System.ArgumentException
+    commentId: T:System.ArgumentException
+    description: <code class="paramref">path</code> is null, empty or whitespace.
+  nameWithType.vb: FilePermissions.New(String, UnixFileMode?, Boolean, Boolean)
+  fullName.vb: CyberAus.Assurance.Files.FilePermissions.New(String, System.IO.UnixFileMode?, Boolean, Boolean)
+  name.vb: New(String, UnixFileMode?, Boolean, Boolean)
+- uid: CyberAus.Assurance.Files.FilePermissions.Path
+  commentId: P:CyberAus.Assurance.Files.FilePermissions.Path
+  id: Path
+  parent: CyberAus.Assurance.Files.FilePermissions
+  langs:
+  - csharp
+  - vb
+  name: Path
+  nameWithType: FilePermissions.Path
+  fullName: CyberAus.Assurance.Files.FilePermissions.Path
+  type: Property
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Files
+  summary: Gets the inspected path.
+  example: []
+  syntax:
+    content: public string Path { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public ReadOnly Property Path As String
+  overload: CyberAus.Assurance.Files.FilePermissions.Path*
+- uid: CyberAus.Assurance.Files.FilePermissions.UnixMode
+  commentId: P:CyberAus.Assurance.Files.FilePermissions.UnixMode
+  id: UnixMode
+  parent: CyberAus.Assurance.Files.FilePermissions
+  langs:
+  - csharp
+  - vb
+  name: UnixMode
+  nameWithType: FilePermissions.UnixMode
+  fullName: CyberAus.Assurance.Files.FilePermissions.UnixMode
+  type: Property
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Files
+  summary: Gets the Unix permission bits where applicable.
+  example: []
+  syntax:
+    content: public UnixFileMode? UnixMode { get; }
+    parameters: []
+    return:
+      type: System.Nullable{System.IO.UnixFileMode}
+    content.vb: Public ReadOnly Property UnixMode As UnixFileMode?
+  overload: CyberAus.Assurance.Files.FilePermissions.UnixMode*
+- uid: CyberAus.Assurance.Files.FilePermissions.IsReadOnly
+  commentId: P:CyberAus.Assurance.Files.FilePermissions.IsReadOnly
+  id: IsReadOnly
+  parent: CyberAus.Assurance.Files.FilePermissions
+  langs:
+  - csharp
+  - vb
+  name: IsReadOnly
+  nameWithType: FilePermissions.IsReadOnly
+  fullName: CyberAus.Assurance.Files.FilePermissions.IsReadOnly
+  type: Property
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Files
+  summary: Gets the read-only attribute of the inspected object.
+  example: []
+  syntax:
+    content: public bool IsReadOnly { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property IsReadOnly As Boolean
+  overload: CyberAus.Assurance.Files.FilePermissions.IsReadOnly*
+- uid: CyberAus.Assurance.Files.FilePermissions.IsSymbolicLink
+  commentId: P:CyberAus.Assurance.Files.FilePermissions.IsSymbolicLink
+  id: IsSymbolicLink
+  parent: CyberAus.Assurance.Files.FilePermissions
+  langs:
+  - csharp
+  - vb
+  name: IsSymbolicLink
+  nameWithType: FilePermissions.IsSymbolicLink
+  fullName: CyberAus.Assurance.Files.FilePermissions.IsSymbolicLink
+  type: Property
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Files
+  summary: Gets whether the path is a symbolic link.
+  example: []
+  syntax:
+    content: public bool IsSymbolicLink { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property IsSymbolicLink As Boolean
+  overload: CyberAus.Assurance.Files.FilePermissions.IsSymbolicLink*
+references:
+- uid: CyberAus.Assurance.Files
+  commentId: N:CyberAus.Assurance.Files
+  name: CyberAus.Assurance.Files
+  nameWithType: CyberAus.Assurance.Files
+  fullName: CyberAus.Assurance.Files
+  spec.csharp:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Files
+    name: Files
+  spec.vb:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Files
+    name: Files
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.IEquatable{CyberAus.Assurance.Files.FilePermissions}
+  commentId: T:System.IEquatable{CyberAus.Assurance.Files.FilePermissions}
+  parent: System
+  definition: System.IEquatable`1
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<FilePermissions>
+  nameWithType: IEquatable<FilePermissions>
+  fullName: System.IEquatable<CyberAus.Assurance.Files.FilePermissions>
+  nameWithType.vb: IEquatable(Of FilePermissions)
+  fullName.vb: System.IEquatable(Of CyberAus.Assurance.Files.FilePermissions)
+  name.vb: IEquatable(Of FilePermissions)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - uid: CyberAus.Assurance.Files.FilePermissions
+    name: FilePermissions
+    href: CyberAus.Assurance.Files.FilePermissions.html
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: CyberAus.Assurance.Files.FilePermissions
+    name: FilePermissions
+    href: CyberAus.Assurance.Files.FilePermissions.html
+  - name: )
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.IEquatable`1
+  commentId: T:System.IEquatable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<T>
+  nameWithType: IEquatable<T>
+  fullName: System.IEquatable<T>
+  nameWithType.vb: IEquatable(Of T)
+  fullName.vb: System.IEquatable(Of T)
+  name.vb: IEquatable(Of T)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: CyberAus.Assurance.Files.FilePermissions
+  commentId: T:CyberAus.Assurance.Files.FilePermissions
+  parent: CyberAus.Assurance.Files
+  href: CyberAus.Assurance.Files.FilePermissions.html
+  name: FilePermissions
+  nameWithType: FilePermissions
+  fullName: CyberAus.Assurance.Files.FilePermissions
+- uid: System.ArgumentException
+  commentId: T:System.ArgumentException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.argumentexception
+  name: ArgumentException
+  nameWithType: ArgumentException
+  fullName: System.ArgumentException
+- uid: CyberAus.Assurance.Files.FilePermissions.#ctor*
+  commentId: Overload:CyberAus.Assurance.Files.FilePermissions.#ctor
+  href: CyberAus.Assurance.Files.FilePermissions.html#CyberAus_Assurance_Files_FilePermissions__ctor_System_String_System_Nullable_System_IO_UnixFileMode__System_Boolean_System_Boolean_
+  name: FilePermissions
+  nameWithType: FilePermissions.FilePermissions
+  fullName: CyberAus.Assurance.Files.FilePermissions.FilePermissions
+  nameWithType.vb: FilePermissions.New
+  fullName.vb: CyberAus.Assurance.Files.FilePermissions.New
+  name.vb: New
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: System.Nullable{System.IO.UnixFileMode}
+  commentId: T:System.Nullable{System.IO.UnixFileMode}
+  parent: System
+  definition: System.Nullable`1
+  href: https://learn.microsoft.com/dotnet/api/system.io.unixfilemode
+  name: UnixFileMode?
+  nameWithType: UnixFileMode?
+  fullName: System.IO.UnixFileMode?
+  spec.csharp:
+  - uid: System.IO.UnixFileMode
+    name: UnixFileMode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.io.unixfilemode
+  - name: '?'
+  spec.vb:
+  - uid: System.IO.UnixFileMode
+    name: UnixFileMode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.io.unixfilemode
+  - name: '?'
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: System.Nullable`1
+  commentId: T:System.Nullable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  name: Nullable<T>
+  nameWithType: Nullable<T>
+  fullName: System.Nullable<T>
+  nameWithType.vb: Nullable(Of T)
+  fullName.vb: System.Nullable(Of T)
+  name.vb: Nullable(Of T)
+  spec.csharp:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: CyberAus.Assurance.Files.FilePermissions.Path*
+  commentId: Overload:CyberAus.Assurance.Files.FilePermissions.Path
+  href: CyberAus.Assurance.Files.FilePermissions.html#CyberAus_Assurance_Files_FilePermissions_Path
+  name: Path
+  nameWithType: FilePermissions.Path
+  fullName: CyberAus.Assurance.Files.FilePermissions.Path
+- uid: CyberAus.Assurance.Files.FilePermissions.UnixMode*
+  commentId: Overload:CyberAus.Assurance.Files.FilePermissions.UnixMode
+  href: CyberAus.Assurance.Files.FilePermissions.html#CyberAus_Assurance_Files_FilePermissions_UnixMode
+  name: UnixMode
+  nameWithType: FilePermissions.UnixMode
+  fullName: CyberAus.Assurance.Files.FilePermissions.UnixMode
+- uid: CyberAus.Assurance.Files.FilePermissions.IsReadOnly*
+  commentId: Overload:CyberAus.Assurance.Files.FilePermissions.IsReadOnly
+  href: CyberAus.Assurance.Files.FilePermissions.html#CyberAus_Assurance_Files_FilePermissions_IsReadOnly
+  name: IsReadOnly
+  nameWithType: FilePermissions.IsReadOnly
+  fullName: CyberAus.Assurance.Files.FilePermissions.IsReadOnly
+- uid: CyberAus.Assurance.Files.FilePermissions.IsSymbolicLink*
+  commentId: Overload:CyberAus.Assurance.Files.FilePermissions.IsSymbolicLink
+  href: CyberAus.Assurance.Files.FilePermissions.html#CyberAus_Assurance_Files_FilePermissions_IsSymbolicLink
+  name: IsSymbolicLink
+  nameWithType: FilePermissions.IsSymbolicLink
+  fullName: CyberAus.Assurance.Files.FilePermissions.IsSymbolicLink

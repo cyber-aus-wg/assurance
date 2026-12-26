@@ -1,0 +1,940 @@
+### YamlMime:ManagedReference
+items:
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests
+  commentId: T:CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests
+  id: CertificateInspectorTests
+  parent: CyberAus.Assurance.Tests.Certificates
+  children:
+  - CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.Cancellation_and_invalid_arguments_fail_explicitly
+  - CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.Dispose
+  - CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.GetCertificateAsync_returns_served_certificate
+  - CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.GetChainAsync_returns_chain_with_untrusted_status
+  - CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.GetRemainingLifetime_tracks_boundary
+  - CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.MatchesHostname_follows_san_rules(System.String,System.Boolean)
+  - CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.Unavailable_endpoint_fails_explicitly
+  - CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.ValidateAsync_accepts_trusted_matching_certificate
+  - CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.ValidateAsync_reports_expired_and_future_dated_separately_from_trust
+  - CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.ValidateAsync_reports_untrusted_issuer_and_name_mismatch
+  langs:
+  - csharp
+  - vb
+  name: CertificateInspectorTests
+  nameWithType: CertificateInspectorTests
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests
+  type: Class
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Certificates
+  summary: Tests for <xref href="CyberAus.Assurance.Certificates.CertificateInspector" data-throw-if-not-resolved="false"></xref> against controlled TLS endpoints.
+  remarks: >-
+    What is checked: retrieval of the served certificate and chain, trust,
+
+    hostname and time evaluated separately, remaining lifetime at boundaries,
+
+    transport failure and cancellation. Originating requirement: FR07 / I03.
+
+    Verification method: serve a fixture certificate over loopback TLS and
+
+    compare observations with the fixture's independently known thumbprint,
+
+    issuer, names and dates; control time with a fake clock. Expected
+
+    outcome: observations match the fixture; an untrusted issuer, mismatched
+
+    name, expired or future-dated certificate is reported as such. Failure
+
+    impact: misread certificate state could certify an insecure endpoint.
+
+    Corrective action: evaluate each property independently.
+  example: []
+  syntax:
+    content: >-
+      [Trait("Requirement", "FR07")]
+
+      [Trait("Category", "Inspection")]
+
+      [Trait("TestType", "Integration")]
+
+      [Trait("Component", "CertificateInspector")]
+
+      public sealed class CertificateInspectorTests : IDisposable
+    content.vb: >-
+      <Trait("Requirement", "FR07")>
+
+      <Trait("Category", "Inspection")>
+
+      <Trait("TestType", "Integration")>
+
+      <Trait("Component", "CertificateInspector")>
+
+      Public NotInheritable Class CertificateInspectorTests Implements IDisposable
+  inheritance:
+  - System.Object
+  implements:
+  - System.IDisposable
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+  attributes:
+  - type: Xunit.TraitAttribute
+    ctor: Xunit.TraitAttribute.#ctor(System.String,System.String)
+    arguments:
+    - type: System.String
+      value: Requirement
+    - type: System.String
+      value: FR07
+  - type: Xunit.TraitAttribute
+    ctor: Xunit.TraitAttribute.#ctor(System.String,System.String)
+    arguments:
+    - type: System.String
+      value: Category
+    - type: System.String
+      value: Inspection
+  - type: Xunit.TraitAttribute
+    ctor: Xunit.TraitAttribute.#ctor(System.String,System.String)
+    arguments:
+    - type: System.String
+      value: TestType
+    - type: System.String
+      value: Integration
+  - type: Xunit.TraitAttribute
+    ctor: Xunit.TraitAttribute.#ctor(System.String,System.String)
+    arguments:
+    - type: System.String
+      value: Component
+    - type: System.String
+      value: CertificateInspector
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.Dispose
+  commentId: M:CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.Dispose
+  id: Dispose
+  parent: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests
+  langs:
+  - csharp
+  - vb
+  name: Dispose()
+  nameWithType: CertificateInspectorTests.Dispose()
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.Dispose()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Certificates
+  summary: Releases listeners and fixture certificates.
+  example: []
+  syntax:
+    content: public void Dispose()
+    content.vb: Public Sub Dispose()
+  overload: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.Dispose*
+  implements:
+  - System.IDisposable.Dispose
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.GetCertificateAsync_returns_served_certificate
+  commentId: M:CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.GetCertificateAsync_returns_served_certificate
+  id: GetCertificateAsync_returns_served_certificate
+  parent: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests
+  langs:
+  - csharp
+  - vb
+  name: GetCertificateAsync_returns_served_certificate()
+  nameWithType: CertificateInspectorTests.GetCertificateAsync_returns_served_certificate()
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.GetCertificateAsync_returns_served_certificate()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Certificates
+  summary: Checks that retrieval returns exactly the served certificate.
+  remarks: >-
+    Method: serve a fixture certificate and compare thumbprints.
+
+    Expected outcome: identical thumbprint and subject. Failure impact:
+
+    inspecting a different certificate than the endpoint serves.
+
+    Corrective action: take the certificate from the handshake.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public Task GetCertificateAsync_returns_served_certificate()
+    return:
+      type: System.Threading.Tasks.Task
+      description: A task that completes when the check ends.
+    content.vb: >-
+      <Fact>
+
+      Public Function GetCertificateAsync_returns_served_certificate() As Task
+  overload: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.GetCertificateAsync_returns_served_certificate*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.GetChainAsync_returns_chain_with_untrusted_status
+  commentId: M:CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.GetChainAsync_returns_chain_with_untrusted_status
+  id: GetChainAsync_returns_chain_with_untrusted_status
+  parent: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests
+  langs:
+  - csharp
+  - vb
+  name: GetChainAsync_returns_chain_with_untrusted_status()
+  nameWithType: CertificateInspectorTests.GetChainAsync_returns_chain_with_untrusted_status()
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.GetChainAsync_returns_chain_with_untrusted_status()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Certificates
+  summary: Checks that the chain is returned with its real trust status.
+  remarks: >-
+    Method: obtain the chain of a certificate issued by a private
+
+    authority absent from the system store. Expected outcome: a chain
+
+    is returned whose status reports an untrusted or incomplete chain. Failure impact:
+
+    hiding an untrusted chain. Corrective action: return the built
+
+    chain with its status.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public Task GetChainAsync_returns_chain_with_untrusted_status()
+    return:
+      type: System.Threading.Tasks.Task
+      description: A task that completes when the check ends.
+    content.vb: >-
+      <Fact>
+
+      Public Function GetChainAsync_returns_chain_with_untrusted_status() As Task
+  overload: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.GetChainAsync_returns_chain_with_untrusted_status*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.ValidateAsync_accepts_trusted_matching_certificate
+  commentId: M:CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.ValidateAsync_accepts_trusted_matching_certificate
+  id: ValidateAsync_accepts_trusted_matching_certificate
+  parent: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests
+  langs:
+  - csharp
+  - vb
+  name: ValidateAsync_accepts_trusted_matching_certificate()
+  nameWithType: CertificateInspectorTests.ValidateAsync_accepts_trusted_matching_certificate()
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.ValidateAsync_accepts_trusted_matching_certificate()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Certificates
+  summary: Checks a trusted issuer with a matching hostname.
+  remarks: >-
+    Method: supply the fixture authority as trusted root and the served
+
+    name. Expected outcome: trusted, valid and matching with no errors.
+
+    Failure impact: a valid endpoint rejected. Corrective action:
+
+    honour the policy's trust anchors.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public Task ValidateAsync_accepts_trusted_matching_certificate()
+    return:
+      type: System.Threading.Tasks.Task
+      description: A task that completes when the check ends.
+    content.vb: >-
+      <Fact>
+
+      Public Function ValidateAsync_accepts_trusted_matching_certificate() As Task
+  overload: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.ValidateAsync_accepts_trusted_matching_certificate*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.ValidateAsync_reports_untrusted_issuer_and_name_mismatch
+  commentId: M:CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.ValidateAsync_reports_untrusted_issuer_and_name_mismatch
+  id: ValidateAsync_reports_untrusted_issuer_and_name_mismatch
+  parent: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests
+  langs:
+  - csharp
+  - vb
+  name: ValidateAsync_reports_untrusted_issuer_and_name_mismatch()
+  nameWithType: CertificateInspectorTests.ValidateAsync_reports_untrusted_issuer_and_name_mismatch()
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.ValidateAsync_reports_untrusted_issuer_and_name_mismatch()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Certificates
+  summary: Checks untrusted issuer and hostname mismatch are reported independently.
+  remarks: >-
+    Method: validate with no trusted anchor (system trust) against a
+
+    different expected name. Expected outcome: untrusted and mismatched
+
+    with both policy errors. Failure impact: one failure masking
+
+    another. Corrective action: evaluate trust and name separately.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public Task ValidateAsync_reports_untrusted_issuer_and_name_mismatch()
+    return:
+      type: System.Threading.Tasks.Task
+      description: A task that completes when the check ends.
+    content.vb: >-
+      <Fact>
+
+      Public Function ValidateAsync_reports_untrusted_issuer_and_name_mismatch() As Task
+  overload: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.ValidateAsync_reports_untrusted_issuer_and_name_mismatch*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.ValidateAsync_reports_expired_and_future_dated_separately_from_trust
+  commentId: M:CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.ValidateAsync_reports_expired_and_future_dated_separately_from_trust
+  id: ValidateAsync_reports_expired_and_future_dated_separately_from_trust
+  parent: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests
+  langs:
+  - csharp
+  - vb
+  name: ValidateAsync_reports_expired_and_future_dated_separately_from_trust()
+  nameWithType: CertificateInspectorTests.ValidateAsync_reports_expired_and_future_dated_separately_from_trust()
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.ValidateAsync_reports_expired_and_future_dated_separately_from_trust()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Certificates
+  summary: Checks expired and future-dated certificates under a controlled clock.
+  remarks: >-
+    Method: validate a fixture expired certificate, then a valid one
+
+    with the clock before its start. Expected outcome: expired, then
+
+    not yet valid, while trust is unaffected. Failure impact: time
+
+    problems conflated with trust. Corrective action: evaluate time
+
+    separately.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public Task ValidateAsync_reports_expired_and_future_dated_separately_from_trust()
+    return:
+      type: System.Threading.Tasks.Task
+      description: A task that completes when the check ends.
+    content.vb: >-
+      <Fact>
+
+      Public Function ValidateAsync_reports_expired_and_future_dated_separately_from_trust() As Task
+  overload: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.ValidateAsync_reports_expired_and_future_dated_separately_from_trust*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.GetRemainingLifetime_tracks_boundary
+  commentId: M:CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.GetRemainingLifetime_tracks_boundary
+  id: GetRemainingLifetime_tracks_boundary
+  parent: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests
+  langs:
+  - csharp
+  - vb
+  name: GetRemainingLifetime_tracks_boundary()
+  nameWithType: CertificateInspectorTests.GetRemainingLifetime_tracks_boundary()
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.GetRemainingLifetime_tracks_boundary()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Certificates
+  summary: Checks remaining lifetime at and beyond the expiry boundary.
+  remarks: >-
+    Method: advance a fake clock to one minute before, at and after
+
+    NotAfter. Expected outcome: +1 minute, zero, then negative.
+
+    Failure impact: expiry misjudged at the boundary. Corrective
+
+    action: compute from NotAfter in UTC.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void GetRemainingLifetime_tracks_boundary()
+    content.vb: >-
+      <Fact>
+
+      Public Sub GetRemainingLifetime_tracks_boundary()
+  overload: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.GetRemainingLifetime_tracks_boundary*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.MatchesHostname_follows_san_rules(System.String,System.Boolean)
+  commentId: M:CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.MatchesHostname_follows_san_rules(System.String,System.Boolean)
+  id: MatchesHostname_follows_san_rules(System.String,System.Boolean)
+  parent: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests
+  langs:
+  - csharp
+  - vb
+  name: MatchesHostname_follows_san_rules(string, bool)
+  nameWithType: CertificateInspectorTests.MatchesHostname_follows_san_rules(string, bool)
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.MatchesHostname_follows_san_rules(string, bool)
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Certificates
+  summary: Checks hostname matching rules.
+  remarks: >-
+    Method: match exact, case-insensitive, wildcard and wrong names.
+
+    Expected outcome: only SAN-listed names and single-label wildcards
+
+    match. Failure impact: wrong host accepted. Corrective action:
+
+    restrict wildcards to one left-most label.
+  example: []
+  syntax:
+    content: >-
+      [Theory]
+
+      [InlineData(new object[] { "api.example.test", true })]
+
+      [InlineData(new object[] { "API.EXAMPLE.TEST", true })]
+
+      [InlineData(new object[] { "www.wild.test", true })]
+
+      [InlineData(new object[] { "a.b.wild.test", false })]
+
+      [InlineData(new object[] { "wild.test", false })]
+
+      [InlineData(new object[] { "other.example.test", false })]
+
+      public void MatchesHostname_follows_san_rules(string hostname, bool expected)
+    parameters:
+    - id: hostname
+      type: System.String
+      description: Name to match.
+    - id: expected
+      type: System.Boolean
+      description: Expected match result.
+    content.vb: >-
+      <Theory>
+
+      <InlineData(New Object() { "api.example.test", True })>
+
+      <InlineData(New Object() { "API.EXAMPLE.TEST", True })>
+
+      <InlineData(New Object() { "www.wild.test", True })>
+
+      <InlineData(New Object() { "a.b.wild.test", False })>
+
+      <InlineData(New Object() { "wild.test", False })>
+
+      <InlineData(New Object() { "other.example.test", False })>
+
+      Public Sub MatchesHostname_follows_san_rules(hostname As String, expected As Boolean)
+  overload: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.MatchesHostname_follows_san_rules*
+  attributes:
+  - type: Xunit.TheoryAttribute
+    ctor: Xunit.TheoryAttribute.#ctor
+    arguments: []
+  nameWithType.vb: CertificateInspectorTests.MatchesHostname_follows_san_rules(String, Boolean)
+  fullName.vb: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.MatchesHostname_follows_san_rules(String, Boolean)
+  name.vb: MatchesHostname_follows_san_rules(String, Boolean)
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.Unavailable_endpoint_fails_explicitly
+  commentId: M:CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.Unavailable_endpoint_fails_explicitly
+  id: Unavailable_endpoint_fails_explicitly
+  parent: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests
+  langs:
+  - csharp
+  - vb
+  name: Unavailable_endpoint_fails_explicitly()
+  nameWithType: CertificateInspectorTests.Unavailable_endpoint_fails_explicitly()
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.Unavailable_endpoint_fails_explicitly()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Certificates
+  summary: Checks an unreachable endpoint fails rather than producing a result.
+  remarks: >-
+    Method: connect to a closed loopback port. Expected outcome: a
+
+    socket failure. Failure impact: transport failure read as a
+
+    certificate state. Corrective action: let transport errors
+
+    propagate.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public Task Unavailable_endpoint_fails_explicitly()
+    return:
+      type: System.Threading.Tasks.Task
+      description: A task that completes when the check ends.
+    content.vb: >-
+      <Fact>
+
+      Public Function Unavailable_endpoint_fails_explicitly() As Task
+  overload: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.Unavailable_endpoint_fails_explicitly*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.Cancellation_and_invalid_arguments_fail_explicitly
+  commentId: M:CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.Cancellation_and_invalid_arguments_fail_explicitly
+  id: Cancellation_and_invalid_arguments_fail_explicitly
+  parent: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests
+  langs:
+  - csharp
+  - vb
+  name: Cancellation_and_invalid_arguments_fail_explicitly()
+  nameWithType: CertificateInspectorTests.Cancellation_and_invalid_arguments_fail_explicitly()
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.Cancellation_and_invalid_arguments_fail_explicitly()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Certificates
+  summary: Checks cancellation and argument validation.
+  remarks: >-
+    Method: pass a cancelled token, a null endpoint and a null policy.
+
+    Expected outcome: OperationCanceledException and
+
+    ArgumentNullException. Failure impact: ignored cancellation or
+
+    silent defaults. Corrective action: honour the token and validate
+
+    inputs.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public Task Cancellation_and_invalid_arguments_fail_explicitly()
+    return:
+      type: System.Threading.Tasks.Task
+      description: A task that completes when the check ends.
+    content.vb: >-
+      <Fact>
+
+      Public Function Cancellation_and_invalid_arguments_fail_explicitly() As Task
+  overload: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.Cancellation_and_invalid_arguments_fail_explicitly*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+references:
+- uid: CyberAus.Assurance.Certificates.CertificateInspector
+  commentId: T:CyberAus.Assurance.Certificates.CertificateInspector
+  name: CertificateInspector
+  nameWithType: CertificateInspector
+  fullName: CyberAus.Assurance.Certificates.CertificateInspector
+- uid: CyberAus.Assurance.Tests.Certificates
+  commentId: N:CyberAus.Assurance.Tests.Certificates
+  name: CyberAus.Assurance.Tests.Certificates
+  nameWithType: CyberAus.Assurance.Tests.Certificates
+  fullName: CyberAus.Assurance.Tests.Certificates
+  spec.csharp:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Tests
+    name: Tests
+  - name: .
+  - uid: CyberAus.Assurance.Tests.Certificates
+    name: Certificates
+  spec.vb:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Tests
+    name: Tests
+  - name: .
+  - uid: CyberAus.Assurance.Tests.Certificates
+    name: Certificates
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.IDisposable
+  commentId: T:System.IDisposable
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.idisposable
+  name: IDisposable
+  nameWithType: IDisposable
+  fullName: System.IDisposable
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.Dispose*
+  commentId: Overload:CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.Dispose
+  href: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.html#CyberAus_Assurance_Tests_Certificates_CertificateInspectorTests_Dispose
+  name: Dispose
+  nameWithType: CertificateInspectorTests.Dispose
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.Dispose
+- uid: System.IDisposable.Dispose
+  commentId: M:System.IDisposable.Dispose
+  parent: System.IDisposable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.idisposable.dispose
+  name: Dispose()
+  nameWithType: IDisposable.Dispose()
+  fullName: System.IDisposable.Dispose()
+  spec.csharp:
+  - uid: System.IDisposable.Dispose
+    name: Dispose
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.idisposable.dispose
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.IDisposable.Dispose
+    name: Dispose
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.idisposable.dispose
+  - name: (
+  - name: )
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.GetCertificateAsync_returns_served_certificate*
+  commentId: Overload:CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.GetCertificateAsync_returns_served_certificate
+  href: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.html#CyberAus_Assurance_Tests_Certificates_CertificateInspectorTests_GetCertificateAsync_returns_served_certificate
+  name: GetCertificateAsync_returns_served_certificate
+  nameWithType: CertificateInspectorTests.GetCertificateAsync_returns_served_certificate
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.GetCertificateAsync_returns_served_certificate
+- uid: System.Threading.Tasks.Task
+  commentId: T:System.Threading.Tasks.Task
+  parent: System.Threading.Tasks
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task
+  name: Task
+  nameWithType: Task
+  fullName: System.Threading.Tasks.Task
+- uid: System.Threading.Tasks
+  commentId: N:System.Threading.Tasks
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Threading.Tasks
+  nameWithType: System.Threading.Tasks
+  fullName: System.Threading.Tasks
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.GetChainAsync_returns_chain_with_untrusted_status*
+  commentId: Overload:CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.GetChainAsync_returns_chain_with_untrusted_status
+  href: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.html#CyberAus_Assurance_Tests_Certificates_CertificateInspectorTests_GetChainAsync_returns_chain_with_untrusted_status
+  name: GetChainAsync_returns_chain_with_untrusted_status
+  nameWithType: CertificateInspectorTests.GetChainAsync_returns_chain_with_untrusted_status
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.GetChainAsync_returns_chain_with_untrusted_status
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.ValidateAsync_accepts_trusted_matching_certificate*
+  commentId: Overload:CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.ValidateAsync_accepts_trusted_matching_certificate
+  href: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.html#CyberAus_Assurance_Tests_Certificates_CertificateInspectorTests_ValidateAsync_accepts_trusted_matching_certificate
+  name: ValidateAsync_accepts_trusted_matching_certificate
+  nameWithType: CertificateInspectorTests.ValidateAsync_accepts_trusted_matching_certificate
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.ValidateAsync_accepts_trusted_matching_certificate
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.ValidateAsync_reports_untrusted_issuer_and_name_mismatch*
+  commentId: Overload:CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.ValidateAsync_reports_untrusted_issuer_and_name_mismatch
+  href: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.html#CyberAus_Assurance_Tests_Certificates_CertificateInspectorTests_ValidateAsync_reports_untrusted_issuer_and_name_mismatch
+  name: ValidateAsync_reports_untrusted_issuer_and_name_mismatch
+  nameWithType: CertificateInspectorTests.ValidateAsync_reports_untrusted_issuer_and_name_mismatch
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.ValidateAsync_reports_untrusted_issuer_and_name_mismatch
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.ValidateAsync_reports_expired_and_future_dated_separately_from_trust*
+  commentId: Overload:CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.ValidateAsync_reports_expired_and_future_dated_separately_from_trust
+  href: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.html#CyberAus_Assurance_Tests_Certificates_CertificateInspectorTests_ValidateAsync_reports_expired_and_future_dated_separately_from_trust
+  name: ValidateAsync_reports_expired_and_future_dated_separately_from_trust
+  nameWithType: CertificateInspectorTests.ValidateAsync_reports_expired_and_future_dated_separately_from_trust
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.ValidateAsync_reports_expired_and_future_dated_separately_from_trust
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.GetRemainingLifetime_tracks_boundary*
+  commentId: Overload:CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.GetRemainingLifetime_tracks_boundary
+  href: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.html#CyberAus_Assurance_Tests_Certificates_CertificateInspectorTests_GetRemainingLifetime_tracks_boundary
+  name: GetRemainingLifetime_tracks_boundary
+  nameWithType: CertificateInspectorTests.GetRemainingLifetime_tracks_boundary
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.GetRemainingLifetime_tracks_boundary
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.MatchesHostname_follows_san_rules*
+  commentId: Overload:CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.MatchesHostname_follows_san_rules
+  href: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.html#CyberAus_Assurance_Tests_Certificates_CertificateInspectorTests_MatchesHostname_follows_san_rules_System_String_System_Boolean_
+  name: MatchesHostname_follows_san_rules
+  nameWithType: CertificateInspectorTests.MatchesHostname_follows_san_rules
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.MatchesHostname_follows_san_rules
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.Unavailable_endpoint_fails_explicitly*
+  commentId: Overload:CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.Unavailable_endpoint_fails_explicitly
+  href: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.html#CyberAus_Assurance_Tests_Certificates_CertificateInspectorTests_Unavailable_endpoint_fails_explicitly
+  name: Unavailable_endpoint_fails_explicitly
+  nameWithType: CertificateInspectorTests.Unavailable_endpoint_fails_explicitly
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.Unavailable_endpoint_fails_explicitly
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.Cancellation_and_invalid_arguments_fail_explicitly*
+  commentId: Overload:CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.Cancellation_and_invalid_arguments_fail_explicitly
+  href: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.html#CyberAus_Assurance_Tests_Certificates_CertificateInspectorTests_Cancellation_and_invalid_arguments_fail_explicitly
+  name: Cancellation_and_invalid_arguments_fail_explicitly
+  nameWithType: CertificateInspectorTests.Cancellation_and_invalid_arguments_fail_explicitly
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.Cancellation_and_invalid_arguments_fail_explicitly

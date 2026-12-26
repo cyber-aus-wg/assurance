@@ -1,0 +1,1082 @@
+### YamlMime:ManagedReference
+items:
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests
+  commentId: T:CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests
+  id: CertificateFixtureTests
+  parent: CyberAus.Assurance.Tests.Certificates
+  children:
+  - CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.CreateAuthority_creates_self_signed_ca_with_documented_period
+  - CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.CreateClientCertificate_carries_name_client_eku_and_period
+  - CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.CreateExpiredCertificate_is_out_of_validity_with_server_purpose
+  - CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.CreateServerCertificate_carries_hostname_san_server_eku_and_period
+  - CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Creation_with_invalid_arguments_is_rejected
+  - CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Dispose_is_idempotent
+  - CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Dispose_releases_owned_certificates_and_blocks_further_creation
+  - CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Dispose_runs_after_exceptional_setup
+  - CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Future_dated_certificate_built_directly_is_not_yet_valid
+  - CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Issuing_without_authority_throws_InvalidOperationException
+  - CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Public_export_of_fixture_certificate_contains_no_private_key
+  - CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Server_certificate_chains_only_against_its_own_authority
+  - CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Server_certificate_for_one_hostname_does_not_cover_another
+  langs:
+  - csharp
+  - vb
+  name: CertificateFixtureTests
+  nameWithType: CertificateFixtureTests
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests
+  type: Class
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Certificates
+  summary: Tests for <xref href="CyberAus.Assurance.Certificates.CertificateFixture" data-throw-if-not-resolved="false"></xref> certificate material and disposal.
+  remarks: >-
+    What is checked: authority, server, client and expired certificate
+
+    identity, purpose (EKU), subject alternative names and validity periods
+
+    verified independently with .NET facilities; future-dated, untrusted
+
+    issuer and wrong-hostname conditions; disposal including exceptional
+
+    cleanup (T021, T023, FR04, V04). Why it exists: certificate inspection
+
+    (301) depends on fixtures whose intended state is proven before use.
+
+    Verification method: inspect extensions, dates and chain building with
+
+    <xref href="System.Security.Cryptography.X509Certificates.X509Certificate2" data-throw-if-not-resolved="false"></xref> and <xref href="System.Security.Cryptography.X509Certificates.X509Chain" data-throw-if-not-resolved="false"></xref> directly,
+
+    never through the fixture's own claims. Expected outcome: each created
+
+    certificate carries the documented subject, purpose and period, chains
+
+    build only against its own authority, and disposal releases owned
+
+    certificates. Failure impact: a mis-issued fixture would make later
+
+    inspection results meaningless. Corrective action: fix issuance so the
+
+    independent checks pass.
+  example: []
+  syntax:
+    content: >-
+      [Trait("Requirement", "FR04")]
+
+      [Trait("Category", "Verification")]
+
+      [Trait("TestType", "Unit")]
+
+      [Trait("Component", "CertificateFixture")]
+
+      [Trait("Platform", "Linux")]
+
+      public sealed class CertificateFixtureTests
+    content.vb: >-
+      <Trait("Requirement", "FR04")>
+
+      <Trait("Category", "Verification")>
+
+      <Trait("TestType", "Unit")>
+
+      <Trait("Component", "CertificateFixture")>
+
+      <Trait("Platform", "Linux")>
+
+      Public NotInheritable Class CertificateFixtureTests
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+  attributes:
+  - type: Xunit.TraitAttribute
+    ctor: Xunit.TraitAttribute.#ctor(System.String,System.String)
+    arguments:
+    - type: System.String
+      value: Requirement
+    - type: System.String
+      value: FR04
+  - type: Xunit.TraitAttribute
+    ctor: Xunit.TraitAttribute.#ctor(System.String,System.String)
+    arguments:
+    - type: System.String
+      value: Category
+    - type: System.String
+      value: Verification
+  - type: Xunit.TraitAttribute
+    ctor: Xunit.TraitAttribute.#ctor(System.String,System.String)
+    arguments:
+    - type: System.String
+      value: TestType
+    - type: System.String
+      value: Unit
+  - type: Xunit.TraitAttribute
+    ctor: Xunit.TraitAttribute.#ctor(System.String,System.String)
+    arguments:
+    - type: System.String
+      value: Component
+    - type: System.String
+      value: CertificateFixture
+  - type: Xunit.TraitAttribute
+    ctor: Xunit.TraitAttribute.#ctor(System.String,System.String)
+    arguments:
+    - type: System.String
+      value: Platform
+    - type: System.String
+      value: Linux
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.CreateAuthority_creates_self_signed_ca_with_documented_period
+  commentId: M:CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.CreateAuthority_creates_self_signed_ca_with_documented_period
+  id: CreateAuthority_creates_self_signed_ca_with_documented_period
+  parent: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests
+  langs:
+  - csharp
+  - vb
+  name: CreateAuthority_creates_self_signed_ca_with_documented_period()
+  nameWithType: CertificateFixtureTests.CreateAuthority_creates_self_signed_ca_with_documented_period()
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.CreateAuthority_creates_self_signed_ca_with_documented_period()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Certificates
+  summary: >-
+    Checks that the authority is self-signed with the given common name,
+
+    CA basic constraints and a one-year period starting a day in the past.
+  remarks: >-
+    Originating requirement: FR04 / V04. Method: create an authority and
+
+    inspect subject, issuer, basic constraints and dates against
+
+    independently captured bounds. Expected outcome: self-signed CA with
+
+    NotBefore about one day ago and NotAfter about one year ahead.
+
+    Failure impact: a non-CA or mis-dated authority would fail chain
+
+    building for every issued certificate. Corrective action: issue the
+
+    authority as a self-signed CA with the documented period.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void CreateAuthority_creates_self_signed_ca_with_documented_period()
+    content.vb: >-
+      <Fact>
+
+      Public Sub CreateAuthority_creates_self_signed_ca_with_documented_period()
+  overload: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.CreateAuthority_creates_self_signed_ca_with_documented_period*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.CreateServerCertificate_carries_hostname_san_server_eku_and_period
+  commentId: M:CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.CreateServerCertificate_carries_hostname_san_server_eku_and_period
+  id: CreateServerCertificate_carries_hostname_san_server_eku_and_period
+  parent: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests
+  langs:
+  - csharp
+  - vb
+  name: CreateServerCertificate_carries_hostname_san_server_eku_and_period()
+  nameWithType: CertificateFixtureTests.CreateServerCertificate_carries_hostname_san_server_eku_and_period()
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.CreateServerCertificate_carries_hostname_san_server_eku_and_period()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Certificates
+  summary: >-
+    Checks that a server certificate carries the hostname as a DNS SAN,
+
+    server-authentication EKU, the authority as issuer and the documented
+
+    validity period.
+  remarks: >-
+    Originating requirement: FR04 / V04. Method: create authority and
+
+    server certificate, then inspect SAN, EKU, issuer and dates
+
+    independently. Expected outcome: SAN contains only the hostname,
+
+    EKU is server authentication, and NotAfter is about one hour ahead.
+
+    Failure impact: a wrong SAN or EKU would make hostname and purpose
+
+    checks fail for a correctly issued certificate. Corrective action:
+
+    issue server certificates with the documented SAN, EKU and period.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void CreateServerCertificate_carries_hostname_san_server_eku_and_period()
+    content.vb: >-
+      <Fact>
+
+      Public Sub CreateServerCertificate_carries_hostname_san_server_eku_and_period()
+  overload: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.CreateServerCertificate_carries_hostname_san_server_eku_and_period*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.CreateClientCertificate_carries_name_client_eku_and_period
+  commentId: M:CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.CreateClientCertificate_carries_name_client_eku_and_period
+  id: CreateClientCertificate_carries_name_client_eku_and_period
+  parent: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests
+  langs:
+  - csharp
+  - vb
+  name: CreateClientCertificate_carries_name_client_eku_and_period()
+  nameWithType: CertificateFixtureTests.CreateClientCertificate_carries_name_client_eku_and_period()
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.CreateClientCertificate_carries_name_client_eku_and_period()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Certificates
+  summary: >-
+    Checks that a client certificate carries the supplied common name,
+
+    client-authentication EKU and the documented validity period.
+  remarks: >-
+    Originating requirement: FR04 / V04. Method: create authority and
+
+    client certificate, then inspect subject, EKU and dates
+
+    independently. Expected outcome: CN equals the supplied name, EKU
+
+    is client authentication, and the period matches the lifetime.
+
+    Failure impact: a wrong identity or purpose would make client
+
+    authentication fixtures unusable. Corrective action: issue client
+
+    certificates with the documented subject, EKU and period.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void CreateClientCertificate_carries_name_client_eku_and_period()
+    content.vb: >-
+      <Fact>
+
+      Public Sub CreateClientCertificate_carries_name_client_eku_and_period()
+  overload: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.CreateClientCertificate_carries_name_client_eku_and_period*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.CreateExpiredCertificate_is_out_of_validity_with_server_purpose
+  commentId: M:CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.CreateExpiredCertificate_is_out_of_validity_with_server_purpose
+  id: CreateExpiredCertificate_is_out_of_validity_with_server_purpose
+  parent: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests
+  langs:
+  - csharp
+  - vb
+  name: CreateExpiredCertificate_is_out_of_validity_with_server_purpose()
+  nameWithType: CertificateFixtureTests.CreateExpiredCertificate_is_out_of_validity_with_server_purpose()
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.CreateExpiredCertificate_is_out_of_validity_with_server_purpose()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Certificates
+  summary: >-
+    Checks that an expired certificate is already out of validity with a
+
+    server-authentication EKU and the requested hostname.
+  remarks: >-
+    Originating requirement: FR04 / V04. Method: create the expired
+
+    certificate and inspect its dates, SAN and EKU. Expected outcome:
+
+    NotAfter is in the past, NotBefore precedes it, and the period
+
+    spans roughly two days ago to one day ago. Failure impact: an
+
+    expired fixture that is still valid would not exercise expiry
+
+    handling. Corrective action: issue expired material with the
+
+    documented past period.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void CreateExpiredCertificate_is_out_of_validity_with_server_purpose()
+    content.vb: >-
+      <Fact>
+
+      Public Sub CreateExpiredCertificate_is_out_of_validity_with_server_purpose()
+  overload: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.CreateExpiredCertificate_is_out_of_validity_with_server_purpose*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Server_certificate_chains_only_against_its_own_authority
+  commentId: M:CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Server_certificate_chains_only_against_its_own_authority
+  id: Server_certificate_chains_only_against_its_own_authority
+  parent: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests
+  langs:
+  - csharp
+  - vb
+  name: Server_certificate_chains_only_against_its_own_authority()
+  nameWithType: CertificateFixtureTests.Server_certificate_chains_only_against_its_own_authority()
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Server_certificate_chains_only_against_its_own_authority()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Certificates
+  summary: >-
+    Checks that a server certificate chains against its own authority
+
+    and fails against a different authority.
+  remarks: >-
+    Originating requirement: FR04 / V04 (SC04 untrusted issuer). Method:
+
+    build an <xref href="System.Security.Cryptography.X509Certificates.X509Chain" data-throw-if-not-resolved="false"></xref> with a custom root trust store
+
+    containing first the issuing authority, then a different authority.
+
+    Expected outcome: the chain builds only against the issuing
+
+    authority. Failure impact: an untrusted-issuer fixture that still
+
+    chains would hide trust failures. Corrective action: issue
+
+    certificates solely from the fixture authority.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void Server_certificate_chains_only_against_its_own_authority()
+    content.vb: >-
+      <Fact>
+
+      Public Sub Server_certificate_chains_only_against_its_own_authority()
+  overload: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Server_certificate_chains_only_against_its_own_authority*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Future_dated_certificate_built_directly_is_not_yet_valid
+  commentId: M:CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Future_dated_certificate_built_directly_is_not_yet_valid
+  id: Future_dated_certificate_built_directly_is_not_yet_valid
+  parent: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests
+  langs:
+  - csharp
+  - vb
+  name: Future_dated_certificate_built_directly_is_not_yet_valid()
+  nameWithType: CertificateFixtureTests.Future_dated_certificate_built_directly_is_not_yet_valid()
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Future_dated_certificate_built_directly_is_not_yet_valid()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Certificates
+  summary: >-
+    Checks that a future-dated certificate built directly with
+
+    <xref href="System.Security.Cryptography.X509Certificates.CertificateRequest" data-throw-if-not-resolved="false"></xref> is not yet valid, demonstrating the
+
+    future-dated condition without a public fixture method.
+  remarks: >-
+    Originating requirement: FR04 / V04 (SC04 future-dated). Method:
+
+    build a self-signed certificate with NotBefore one day ahead using
+
+    .NET facilities only, then inspect its validity window. Expected
+
+    outcome: NotBefore is in the future and the certificate is not yet
+
+    valid. Failure impact: a future-dated case that is already valid
+
+    would not exercise not-yet-valid handling. Corrective action:
+
+    supply future-dated material with a future NotBefore.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void Future_dated_certificate_built_directly_is_not_yet_valid()
+    content.vb: >-
+      <Fact>
+
+      Public Sub Future_dated_certificate_built_directly_is_not_yet_valid()
+  overload: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Future_dated_certificate_built_directly_is_not_yet_valid*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Server_certificate_for_one_hostname_does_not_cover_another
+  commentId: M:CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Server_certificate_for_one_hostname_does_not_cover_another
+  id: Server_certificate_for_one_hostname_does_not_cover_another
+  parent: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests
+  langs:
+  - csharp
+  - vb
+  name: Server_certificate_for_one_hostname_does_not_cover_another()
+  nameWithType: CertificateFixtureTests.Server_certificate_for_one_hostname_does_not_cover_another()
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Server_certificate_for_one_hostname_does_not_cover_another()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Certificates
+  summary: >-
+    Checks that a server certificate for one hostname does not carry a
+
+    different hostname in its SAN, demonstrating the wrong-hostname
+
+    condition independently.
+  remarks: >-
+    Originating requirement: FR04 / V04 (SC04 wrong hostname). Method:
+
+    create a certificate for one hostname and inspect its SAN list.
+
+    Expected outcome: the requested hostname is present and a different
+
+    hostname is absent. Failure impact: a fixture carrying every
+
+    hostname would hide hostname mismatch failures. Corrective action:
+
+    issue exactly the requested hostname SAN.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void Server_certificate_for_one_hostname_does_not_cover_another()
+    content.vb: >-
+      <Fact>
+
+      Public Sub Server_certificate_for_one_hostname_does_not_cover_another()
+  overload: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Server_certificate_for_one_hostname_does_not_cover_another*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Dispose_releases_owned_certificates_and_blocks_further_creation
+  commentId: M:CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Dispose_releases_owned_certificates_and_blocks_further_creation
+  id: Dispose_releases_owned_certificates_and_blocks_further_creation
+  parent: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests
+  langs:
+  - csharp
+  - vb
+  name: Dispose_releases_owned_certificates_and_blocks_further_creation()
+  nameWithType: CertificateFixtureTests.Dispose_releases_owned_certificates_and_blocks_further_creation()
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Dispose_releases_owned_certificates_and_blocks_further_creation()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Certificates
+  summary: >-
+    Checks that disposing the fixture releases owned certificates and
+
+    that creation after disposal throws
+
+    <xref href="System.ObjectDisposedException" data-throw-if-not-resolved="false"></xref>.
+  remarks: >-
+    Originating requirement: FR04 / V04. Method: create authority and
+
+    server certificate, dispose the fixture, then inspect certificate
+
+    handles and attempt further creation. Expected outcome: handles are
+
+    released and creation throws ObjectDisposedException. Failure
+
+    impact: leaked private keys would outlive the test. Corrective
+
+    action: dispose every owned certificate exactly once.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void Dispose_releases_owned_certificates_and_blocks_further_creation()
+    content.vb: >-
+      <Fact>
+
+      Public Sub Dispose_releases_owned_certificates_and_blocks_further_creation()
+  overload: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Dispose_releases_owned_certificates_and_blocks_further_creation*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Dispose_is_idempotent
+  commentId: M:CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Dispose_is_idempotent
+  id: Dispose_is_idempotent
+  parent: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests
+  langs:
+  - csharp
+  - vb
+  name: Dispose_is_idempotent()
+  nameWithType: CertificateFixtureTests.Dispose_is_idempotent()
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Dispose_is_idempotent()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Certificates
+  summary: Checks that disposal is idempotent.
+  remarks: >-
+    Originating requirement: FR04 / V04. Method: dispose the same
+
+    fixture twice. Expected outcome: no exception. Failure impact: a
+
+    double dispose would fail tests that clean up defensively.
+
+    Corrective action: guard disposal against repeated calls.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void Dispose_is_idempotent()
+    content.vb: >-
+      <Fact>
+
+      Public Sub Dispose_is_idempotent()
+  overload: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Dispose_is_idempotent*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Dispose_runs_after_exceptional_setup
+  commentId: M:CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Dispose_runs_after_exceptional_setup
+  id: Dispose_runs_after_exceptional_setup
+  parent: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests
+  langs:
+  - csharp
+  - vb
+  name: Dispose_runs_after_exceptional_setup()
+  nameWithType: CertificateFixtureTests.Dispose_runs_after_exceptional_setup()
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Dispose_runs_after_exceptional_setup()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Certificates
+  summary: >-
+    Checks that cleanup still runs when setup throws between creation
+
+    and disposal.
+  remarks: >-
+    Originating requirement: FR04 / V04 (exceptional cleanup). Method:
+
+    create a certificate, throw in setup, dispose in a finally block,
+
+    then verify the certificate was released. Expected outcome: the
+
+    handle is released despite the exception. Failure impact: an
+
+    interrupted setup would leak private key material. Corrective
+
+    action: keep disposal unconditional in the fixture contract.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void Dispose_runs_after_exceptional_setup()
+    content.vb: >-
+      <Fact>
+
+      Public Sub Dispose_runs_after_exceptional_setup()
+  overload: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Dispose_runs_after_exceptional_setup*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Public_export_of_fixture_certificate_contains_no_private_key
+  commentId: M:CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Public_export_of_fixture_certificate_contains_no_private_key
+  id: Public_export_of_fixture_certificate_contains_no_private_key
+  parent: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests
+  langs:
+  - csharp
+  - vb
+  name: Public_export_of_fixture_certificate_contains_no_private_key()
+  nameWithType: CertificateFixtureTests.Public_export_of_fixture_certificate_contains_no_private_key()
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Public_export_of_fixture_certificate_contains_no_private_key()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Certificates
+  summary: >-
+    Checks that a public export of a fixture certificate contains no
+
+    private key material.
+  remarks: >-
+    Originating requirement: FR04 / V04. Method: export a fixture
+
+    certificate as DER and re-import it. Expected outcome: the
+
+    re-imported certificate has no private key. Failure impact:
+
+    private material leaking into published output would expose test
+
+    keys. Corrective action: never export private keys from fixtures.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void Public_export_of_fixture_certificate_contains_no_private_key()
+    content.vb: >-
+      <Fact>
+
+      Public Sub Public_export_of_fixture_certificate_contains_no_private_key()
+  overload: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Public_export_of_fixture_certificate_contains_no_private_key*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Creation_with_invalid_arguments_is_rejected
+  commentId: M:CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Creation_with_invalid_arguments_is_rejected
+  id: Creation_with_invalid_arguments_is_rejected
+  parent: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests
+  langs:
+  - csharp
+  - vb
+  name: Creation_with_invalid_arguments_is_rejected()
+  nameWithType: CertificateFixtureTests.Creation_with_invalid_arguments_is_rejected()
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Creation_with_invalid_arguments_is_rejected()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Certificates
+  summary: Checks that invalid names and non-positive lifetimes are rejected.
+  remarks: >-
+    Originating requirement: FR04 / V04. Method: attempt creation with
+
+    null or empty names and zero or negative lifetimes. Expected
+
+    outcome: ArgumentException or ArgumentOutOfRangeException as
+
+    appropriate. Failure impact: a blank identity or empty period
+
+    would create meaningless fixtures. Corrective action: validate
+
+    inputs at the boundary.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void Creation_with_invalid_arguments_is_rejected()
+    content.vb: >-
+      <Fact>
+
+      Public Sub Creation_with_invalid_arguments_is_rejected()
+  overload: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Creation_with_invalid_arguments_is_rejected*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Issuing_without_authority_throws_InvalidOperationException
+  commentId: M:CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Issuing_without_authority_throws_InvalidOperationException
+  id: Issuing_without_authority_throws_InvalidOperationException
+  parent: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests
+  langs:
+  - csharp
+  - vb
+  name: Issuing_without_authority_throws_InvalidOperationException()
+  nameWithType: CertificateFixtureTests.Issuing_without_authority_throws_InvalidOperationException()
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Issuing_without_authority_throws_InvalidOperationException()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Certificates
+  summary: >-
+    Checks that issuing without a prior authority throws
+
+    <xref href="System.InvalidOperationException" data-throw-if-not-resolved="false"></xref>.
+  remarks: >-
+    Originating requirement: FR04 / V04. Method: request a server
+
+    certificate before creating an authority. Expected outcome:
+
+    InvalidOperationException, because there is no issuer. Failure
+
+    impact: silently self-issuing would hide a missing authority.
+
+    Corrective action: require an authority before issuing.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void Issuing_without_authority_throws_InvalidOperationException()
+    content.vb: >-
+      <Fact>
+
+      Public Sub Issuing_without_authority_throws_InvalidOperationException()
+  overload: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Issuing_without_authority_throws_InvalidOperationException*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+references:
+- uid: CyberAus.Assurance.Certificates.CertificateFixture
+  commentId: T:CyberAus.Assurance.Certificates.CertificateFixture
+  name: CertificateFixture
+  nameWithType: CertificateFixture
+  fullName: CyberAus.Assurance.Certificates.CertificateFixture
+- uid: System.Security.Cryptography.X509Certificates.X509Certificate2
+  commentId: T:System.Security.Cryptography.X509Certificates.X509Certificate2
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.security.cryptography.x509certificates.x509certificate2
+  name: X509Certificate2
+  nameWithType: X509Certificate2
+  fullName: System.Security.Cryptography.X509Certificates.X509Certificate2
+- uid: System.Security.Cryptography.X509Certificates.X509Chain
+  commentId: T:System.Security.Cryptography.X509Certificates.X509Chain
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.security.cryptography.x509certificates.x509chain
+  name: X509Chain
+  nameWithType: X509Chain
+  fullName: System.Security.Cryptography.X509Certificates.X509Chain
+- uid: CyberAus.Assurance.Tests.Certificates
+  commentId: N:CyberAus.Assurance.Tests.Certificates
+  name: CyberAus.Assurance.Tests.Certificates
+  nameWithType: CyberAus.Assurance.Tests.Certificates
+  fullName: CyberAus.Assurance.Tests.Certificates
+  spec.csharp:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Tests
+    name: Tests
+  - name: .
+  - uid: CyberAus.Assurance.Tests.Certificates
+    name: Certificates
+  spec.vb:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Tests
+    name: Tests
+  - name: .
+  - uid: CyberAus.Assurance.Tests.Certificates
+    name: Certificates
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.CreateAuthority_creates_self_signed_ca_with_documented_period*
+  commentId: Overload:CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.CreateAuthority_creates_self_signed_ca_with_documented_period
+  href: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.html#CyberAus_Assurance_Tests_Certificates_CertificateFixtureTests_CreateAuthority_creates_self_signed_ca_with_documented_period
+  name: CreateAuthority_creates_self_signed_ca_with_documented_period
+  nameWithType: CertificateFixtureTests.CreateAuthority_creates_self_signed_ca_with_documented_period
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.CreateAuthority_creates_self_signed_ca_with_documented_period
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.CreateServerCertificate_carries_hostname_san_server_eku_and_period*
+  commentId: Overload:CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.CreateServerCertificate_carries_hostname_san_server_eku_and_period
+  href: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.html#CyberAus_Assurance_Tests_Certificates_CertificateFixtureTests_CreateServerCertificate_carries_hostname_san_server_eku_and_period
+  name: CreateServerCertificate_carries_hostname_san_server_eku_and_period
+  nameWithType: CertificateFixtureTests.CreateServerCertificate_carries_hostname_san_server_eku_and_period
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.CreateServerCertificate_carries_hostname_san_server_eku_and_period
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.CreateClientCertificate_carries_name_client_eku_and_period*
+  commentId: Overload:CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.CreateClientCertificate_carries_name_client_eku_and_period
+  href: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.html#CyberAus_Assurance_Tests_Certificates_CertificateFixtureTests_CreateClientCertificate_carries_name_client_eku_and_period
+  name: CreateClientCertificate_carries_name_client_eku_and_period
+  nameWithType: CertificateFixtureTests.CreateClientCertificate_carries_name_client_eku_and_period
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.CreateClientCertificate_carries_name_client_eku_and_period
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.CreateExpiredCertificate_is_out_of_validity_with_server_purpose*
+  commentId: Overload:CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.CreateExpiredCertificate_is_out_of_validity_with_server_purpose
+  href: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.html#CyberAus_Assurance_Tests_Certificates_CertificateFixtureTests_CreateExpiredCertificate_is_out_of_validity_with_server_purpose
+  name: CreateExpiredCertificate_is_out_of_validity_with_server_purpose
+  nameWithType: CertificateFixtureTests.CreateExpiredCertificate_is_out_of_validity_with_server_purpose
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.CreateExpiredCertificate_is_out_of_validity_with_server_purpose
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Server_certificate_chains_only_against_its_own_authority*
+  commentId: Overload:CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Server_certificate_chains_only_against_its_own_authority
+  href: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.html#CyberAus_Assurance_Tests_Certificates_CertificateFixtureTests_Server_certificate_chains_only_against_its_own_authority
+  name: Server_certificate_chains_only_against_its_own_authority
+  nameWithType: CertificateFixtureTests.Server_certificate_chains_only_against_its_own_authority
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Server_certificate_chains_only_against_its_own_authority
+- uid: System.Security.Cryptography.X509Certificates.CertificateRequest
+  commentId: T:System.Security.Cryptography.X509Certificates.CertificateRequest
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.security.cryptography.x509certificates.certificaterequest
+  name: CertificateRequest
+  nameWithType: CertificateRequest
+  fullName: System.Security.Cryptography.X509Certificates.CertificateRequest
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Future_dated_certificate_built_directly_is_not_yet_valid*
+  commentId: Overload:CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Future_dated_certificate_built_directly_is_not_yet_valid
+  href: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.html#CyberAus_Assurance_Tests_Certificates_CertificateFixtureTests_Future_dated_certificate_built_directly_is_not_yet_valid
+  name: Future_dated_certificate_built_directly_is_not_yet_valid
+  nameWithType: CertificateFixtureTests.Future_dated_certificate_built_directly_is_not_yet_valid
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Future_dated_certificate_built_directly_is_not_yet_valid
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Server_certificate_for_one_hostname_does_not_cover_another*
+  commentId: Overload:CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Server_certificate_for_one_hostname_does_not_cover_another
+  href: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.html#CyberAus_Assurance_Tests_Certificates_CertificateFixtureTests_Server_certificate_for_one_hostname_does_not_cover_another
+  name: Server_certificate_for_one_hostname_does_not_cover_another
+  nameWithType: CertificateFixtureTests.Server_certificate_for_one_hostname_does_not_cover_another
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Server_certificate_for_one_hostname_does_not_cover_another
+- uid: System.ObjectDisposedException
+  commentId: T:System.ObjectDisposedException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.objectdisposedexception
+  name: ObjectDisposedException
+  nameWithType: ObjectDisposedException
+  fullName: System.ObjectDisposedException
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Dispose_releases_owned_certificates_and_blocks_further_creation*
+  commentId: Overload:CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Dispose_releases_owned_certificates_and_blocks_further_creation
+  href: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.html#CyberAus_Assurance_Tests_Certificates_CertificateFixtureTests_Dispose_releases_owned_certificates_and_blocks_further_creation
+  name: Dispose_releases_owned_certificates_and_blocks_further_creation
+  nameWithType: CertificateFixtureTests.Dispose_releases_owned_certificates_and_blocks_further_creation
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Dispose_releases_owned_certificates_and_blocks_further_creation
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Dispose_is_idempotent*
+  commentId: Overload:CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Dispose_is_idempotent
+  href: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.html#CyberAus_Assurance_Tests_Certificates_CertificateFixtureTests_Dispose_is_idempotent
+  name: Dispose_is_idempotent
+  nameWithType: CertificateFixtureTests.Dispose_is_idempotent
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Dispose_is_idempotent
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Dispose_runs_after_exceptional_setup*
+  commentId: Overload:CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Dispose_runs_after_exceptional_setup
+  href: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.html#CyberAus_Assurance_Tests_Certificates_CertificateFixtureTests_Dispose_runs_after_exceptional_setup
+  name: Dispose_runs_after_exceptional_setup
+  nameWithType: CertificateFixtureTests.Dispose_runs_after_exceptional_setup
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Dispose_runs_after_exceptional_setup
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Public_export_of_fixture_certificate_contains_no_private_key*
+  commentId: Overload:CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Public_export_of_fixture_certificate_contains_no_private_key
+  href: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.html#CyberAus_Assurance_Tests_Certificates_CertificateFixtureTests_Public_export_of_fixture_certificate_contains_no_private_key
+  name: Public_export_of_fixture_certificate_contains_no_private_key
+  nameWithType: CertificateFixtureTests.Public_export_of_fixture_certificate_contains_no_private_key
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Public_export_of_fixture_certificate_contains_no_private_key
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Creation_with_invalid_arguments_is_rejected*
+  commentId: Overload:CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Creation_with_invalid_arguments_is_rejected
+  href: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.html#CyberAus_Assurance_Tests_Certificates_CertificateFixtureTests_Creation_with_invalid_arguments_is_rejected
+  name: Creation_with_invalid_arguments_is_rejected
+  nameWithType: CertificateFixtureTests.Creation_with_invalid_arguments_is_rejected
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Creation_with_invalid_arguments_is_rejected
+- uid: System.InvalidOperationException
+  commentId: T:System.InvalidOperationException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.invalidoperationexception
+  name: InvalidOperationException
+  nameWithType: InvalidOperationException
+  fullName: System.InvalidOperationException
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Issuing_without_authority_throws_InvalidOperationException*
+  commentId: Overload:CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Issuing_without_authority_throws_InvalidOperationException
+  href: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.html#CyberAus_Assurance_Tests_Certificates_CertificateFixtureTests_Issuing_without_authority_throws_InvalidOperationException
+  name: Issuing_without_authority_throws_InvalidOperationException
+  nameWithType: CertificateFixtureTests.Issuing_without_authority_throws_InvalidOperationException
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.Issuing_without_authority_throws_InvalidOperationException

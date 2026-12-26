@@ -1,0 +1,1069 @@
+### YamlMime:ManagedReference
+items:
+- uid: CyberAus.Assurance.Tests.Verification.CanaryTests
+  commentId: T:CyberAus.Assurance.Tests.Verification.CanaryTests
+  id: CanaryTests
+  parent: CyberAus.Assurance.Tests.Verification
+  children:
+  - CyberAus.Assurance.Tests.Verification.CanaryTests.Consumer_processing_control_requires_confirmation_before_absence_claim
+  - CyberAus.Assurance.Tests.Verification.CanaryTests.Create_default_uses_default_prefix_and_documented_value_format
+  - CyberAus.Assurance.Tests.Verification.CanaryTests.Create_two_canaries_with_same_prefix_are_distinguishable
+  - CyberAus.Assurance.Tests.Verification.CanaryTests.Create_with_invalid_prefix_throws_ArgumentException(System.String)
+  - CyberAus.Assurance.Tests.Verification.CanaryTests.Create_with_prefix_preserves_prefix_verbatim(System.String)
+  - CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_bytes_reports_absence_for_empty_unrelated_and_partial_content
+  - CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_bytes_reports_repeated_occurrences
+  - CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_bytes_reports_single_occurrence
+  - CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_text_is_ordinal_and_case_sensitive
+  - CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_text_reports_absence_for_empty_unrelated_and_fragment_content
+  - CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_text_reports_repeated_occurrences
+  - CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_text_reports_single_occurrence
+  - CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_text_with_null_throws_ArgumentNullException
+  langs:
+  - csharp
+  - vb
+  name: CanaryTests
+  nameWithType: CanaryTests
+  fullName: CyberAus.Assurance.Tests.Verification.CanaryTests
+  type: Class
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Verification
+  summary: Tests for <xref href="CyberAus.Assurance.Verification.Canary" data-throw-if-not-resolved="false"></xref> marker creation and presence detection.
+  remarks: >-
+    What is checked: creation defaults, supplied-prefix preservation, uniqueness,
+
+    text and byte presence, absence in empty and unrelated content, and the
+
+    positive processing control required before an absence claim (US1, FR01, V01).
+
+    Why it exists: a disclosure test depends on recognising a synthetic marker
+
+    reliably and on proving the pipeline actually processed a known record
+
+    before absence is treated as protection. Verification method: independent
+
+    fixtures built from the created value and manually specified content, with
+
+    ordinal comparisons. Expected outcome: present markers are found exactly
+
+    once or repeatedly as supplied; empty, unrelated and differently-cased
+
+    content reports absence. Failure impact: a missed marker hides disclosure,
+
+    and an unsupported absence claim would certify protection that was never
+
+    observed. Corrective action: fix marker formatting or comparison so the
+
+    independent fixtures pass without weakening the assertions.
+  example: []
+  syntax:
+    content: >-
+      [Trait("Requirement", "FR01")]
+
+      [Trait("Category", "Verification")]
+
+      [Trait("TestType", "Unit")]
+
+      [Trait("Component", "Canary")]
+
+      public sealed class CanaryTests
+    content.vb: >-
+      <Trait("Requirement", "FR01")>
+
+      <Trait("Category", "Verification")>
+
+      <Trait("TestType", "Unit")>
+
+      <Trait("Component", "Canary")>
+
+      Public NotInheritable Class CanaryTests
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+  attributes:
+  - type: Xunit.TraitAttribute
+    ctor: Xunit.TraitAttribute.#ctor(System.String,System.String)
+    arguments:
+    - type: System.String
+      value: Requirement
+    - type: System.String
+      value: FR01
+  - type: Xunit.TraitAttribute
+    ctor: Xunit.TraitAttribute.#ctor(System.String,System.String)
+    arguments:
+    - type: System.String
+      value: Category
+    - type: System.String
+      value: Verification
+  - type: Xunit.TraitAttribute
+    ctor: Xunit.TraitAttribute.#ctor(System.String,System.String)
+    arguments:
+    - type: System.String
+      value: TestType
+    - type: System.String
+      value: Unit
+  - type: Xunit.TraitAttribute
+    ctor: Xunit.TraitAttribute.#ctor(System.String,System.String)
+    arguments:
+    - type: System.String
+      value: Component
+    - type: System.String
+      value: Canary
+- uid: CyberAus.Assurance.Tests.Verification.CanaryTests.Create_default_uses_default_prefix_and_documented_value_format
+  commentId: M:CyberAus.Assurance.Tests.Verification.CanaryTests.Create_default_uses_default_prefix_and_documented_value_format
+  id: Create_default_uses_default_prefix_and_documented_value_format
+  parent: CyberAus.Assurance.Tests.Verification.CanaryTests
+  langs:
+  - csharp
+  - vb
+  name: Create_default_uses_default_prefix_and_documented_value_format()
+  nameWithType: CanaryTests.Create_default_uses_default_prefix_and_documented_value_format()
+  fullName: CyberAus.Assurance.Tests.Verification.CanaryTests.Create_default_uses_default_prefix_and_documented_value_format()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Verification
+  summary: >-
+    Checks that <code>Create()</code> uses the default prefix, a non-empty identity
+
+    and the documented <code>prefix + "-" + Id.ToString("N")</code> value format.
+  remarks: >-
+    Originating requirement: FR01 / V01. Method: create one canary and
+
+    inspect its properties directly. Expected outcome: the value starts with
+
+    <code>CYBERAUS-CANARY-</code> followed by the 32-character hex form of the id.
+
+    Failure impact: consumers cannot distinguish markers or rely on the
+
+    documented format. Corrective action: correct the default prefix or the
+
+    value composition in <xref href="CyberAus.Assurance.Verification.Canary.Create" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void Create_default_uses_default_prefix_and_documented_value_format()
+    content.vb: >-
+      <Fact>
+
+      Public Sub Create_default_uses_default_prefix_and_documented_value_format()
+  overload: CyberAus.Assurance.Tests.Verification.CanaryTests.Create_default_uses_default_prefix_and_documented_value_format*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Verification.CanaryTests.Create_with_prefix_preserves_prefix_verbatim(System.String)
+  commentId: M:CyberAus.Assurance.Tests.Verification.CanaryTests.Create_with_prefix_preserves_prefix_verbatim(System.String)
+  id: Create_with_prefix_preserves_prefix_verbatim(System.String)
+  parent: CyberAus.Assurance.Tests.Verification.CanaryTests
+  langs:
+  - csharp
+  - vb
+  name: Create_with_prefix_preserves_prefix_verbatim(string)
+  nameWithType: CanaryTests.Create_with_prefix_preserves_prefix_verbatim(string)
+  fullName: CyberAus.Assurance.Tests.Verification.CanaryTests.Create_with_prefix_preserves_prefix_verbatim(string)
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Verification
+  summary: >-
+    Checks that <code>Create(prefix)</code> preserves the supplied prefix verbatim
+
+    at the start of the value.
+  remarks: >-
+    Originating requirement: FR01 / V01. Method: create canaries with
+
+    independently chosen prefixes and compare the value prefix and suffix.
+
+    Expected outcome: each value begins with the exact supplied prefix and
+
+    a hyphen, followed by the N-format identity. Failure impact: a mutated
+
+    prefix breaks callers that search for their own marker family.
+
+    Corrective action: preserve the prefix exactly as supplied.
+  example: []
+  syntax:
+    content: >-
+      [Theory]
+
+      [InlineData(new object[] { "TEST" })]
+
+      [InlineData(new object[] { "ACME-CANARY" })]
+
+      [InlineData(new object[] { "my marker" })]
+
+      public void Create_with_prefix_preserves_prefix_verbatim(string prefix)
+    parameters:
+    - id: prefix
+      type: System.String
+      description: Independently chosen prefix under test.
+    content.vb: >-
+      <Theory>
+
+      <InlineData(New Object() { "TEST" })>
+
+      <InlineData(New Object() { "ACME-CANARY" })>
+
+      <InlineData(New Object() { "my marker" })>
+
+      Public Sub Create_with_prefix_preserves_prefix_verbatim(prefix As String)
+  overload: CyberAus.Assurance.Tests.Verification.CanaryTests.Create_with_prefix_preserves_prefix_verbatim*
+  attributes:
+  - type: Xunit.TheoryAttribute
+    ctor: Xunit.TheoryAttribute.#ctor
+    arguments: []
+  nameWithType.vb: CanaryTests.Create_with_prefix_preserves_prefix_verbatim(String)
+  fullName.vb: CyberAus.Assurance.Tests.Verification.CanaryTests.Create_with_prefix_preserves_prefix_verbatim(String)
+  name.vb: Create_with_prefix_preserves_prefix_verbatim(String)
+- uid: CyberAus.Assurance.Tests.Verification.CanaryTests.Create_two_canaries_with_same_prefix_are_distinguishable
+  commentId: M:CyberAus.Assurance.Tests.Verification.CanaryTests.Create_two_canaries_with_same_prefix_are_distinguishable
+  id: Create_two_canaries_with_same_prefix_are_distinguishable
+  parent: CyberAus.Assurance.Tests.Verification.CanaryTests
+  langs:
+  - csharp
+  - vb
+  name: Create_two_canaries_with_same_prefix_are_distinguishable()
+  nameWithType: CanaryTests.Create_two_canaries_with_same_prefix_are_distinguishable()
+  fullName: CyberAus.Assurance.Tests.Verification.CanaryTests.Create_two_canaries_with_same_prefix_are_distinguishable()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Verification
+  summary: >-
+    Checks that two canaries created with the same prefix remain
+
+    distinguishable by identity and value.
+  remarks: >-
+    Originating requirement: FR01 / V01 (US1 scenario 1). Method: create
+
+    two canaries with one prefix and compare identities and values.
+
+    Expected outcome: distinct ids and values sharing the prefix.
+
+    Failure impact: collisions would attribute one record's marker to
+
+    another. Corrective action: generate a fresh identity per creation.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void Create_two_canaries_with_same_prefix_are_distinguishable()
+    content.vb: >-
+      <Fact>
+
+      Public Sub Create_two_canaries_with_same_prefix_are_distinguishable()
+  overload: CyberAus.Assurance.Tests.Verification.CanaryTests.Create_two_canaries_with_same_prefix_are_distinguishable*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Verification.CanaryTests.Create_with_invalid_prefix_throws_ArgumentException(System.String)
+  commentId: M:CyberAus.Assurance.Tests.Verification.CanaryTests.Create_with_invalid_prefix_throws_ArgumentException(System.String)
+  id: Create_with_invalid_prefix_throws_ArgumentException(System.String)
+  parent: CyberAus.Assurance.Tests.Verification.CanaryTests
+  langs:
+  - csharp
+  - vb
+  name: Create_with_invalid_prefix_throws_ArgumentException(string?)
+  nameWithType: CanaryTests.Create_with_invalid_prefix_throws_ArgumentException(string?)
+  fullName: CyberAus.Assurance.Tests.Verification.CanaryTests.Create_with_invalid_prefix_throws_ArgumentException(string?)
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Verification
+  summary: Checks that null, empty and whitespace prefixes are rejected.
+  remarks: >-
+    Originating requirement: FR01 / V01. Method: attempt creation with
+
+    invalid prefixes. Expected outcome: <xref href="System.ArgumentException" data-throw-if-not-resolved="false"></xref> for
+
+    each. Failure impact: a blank prefix would make markers
+
+    indistinguishable from ordinary text. Corrective action: validate the
+
+    prefix at the boundary.
+  example: []
+  syntax:
+    content: >-
+      [Theory]
+
+      [InlineData(null)]
+
+      [InlineData(new object[] { "" })]
+
+      [InlineData(new object[] { "   " })]
+
+      [InlineData(new object[] { "\t" })]
+
+      public void Create_with_invalid_prefix_throws_ArgumentException(string? prefix)
+    parameters:
+    - id: prefix
+      type: System.String
+      description: Invalid prefix under test; a null literal is passed for the null case.
+    content.vb: >-
+      <Theory>
+
+      <InlineData(Nothing)>
+
+      <InlineData(New Object() { "" })>
+
+      <InlineData(New Object() { "   " })>
+
+      <InlineData(New Object() { vbTab })>
+
+      Public Sub Create_with_invalid_prefix_throws_ArgumentException(prefix As String)
+  overload: CyberAus.Assurance.Tests.Verification.CanaryTests.Create_with_invalid_prefix_throws_ArgumentException*
+  attributes:
+  - type: Xunit.TheoryAttribute
+    ctor: Xunit.TheoryAttribute.#ctor
+    arguments: []
+  nameWithType.vb: CanaryTests.Create_with_invalid_prefix_throws_ArgumentException(String)
+  fullName.vb: CyberAus.Assurance.Tests.Verification.CanaryTests.Create_with_invalid_prefix_throws_ArgumentException(String)
+  name.vb: Create_with_invalid_prefix_throws_ArgumentException(String)
+- uid: CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_text_reports_single_occurrence
+  commentId: M:CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_text_reports_single_occurrence
+  id: IsPresentIn_text_reports_single_occurrence
+  parent: CyberAus.Assurance.Tests.Verification.CanaryTests
+  langs:
+  - csharp
+  - vb
+  name: IsPresentIn_text_reports_single_occurrence()
+  nameWithType: CanaryTests.IsPresentIn_text_reports_single_occurrence()
+  fullName: CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_text_reports_single_occurrence()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Verification
+  summary: Checks that a marker occurring once in text is reported present.
+  remarks: >-
+    Originating requirement: FR01 / V01. Method: embed the created value
+
+    once in manually written text. Expected outcome: presence is reported.
+
+    Failure impact: a missed single occurrence hides disclosure.
+
+    Corrective action: search the supplied content ordinally for the value.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void IsPresentIn_text_reports_single_occurrence()
+    content.vb: >-
+      <Fact>
+
+      Public Sub IsPresentIn_text_reports_single_occurrence()
+  overload: CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_text_reports_single_occurrence*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_text_reports_repeated_occurrences
+  commentId: M:CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_text_reports_repeated_occurrences
+  id: IsPresentIn_text_reports_repeated_occurrences
+  parent: CyberAus.Assurance.Tests.Verification.CanaryTests
+  langs:
+  - csharp
+  - vb
+  name: IsPresentIn_text_reports_repeated_occurrences()
+  nameWithType: CanaryTests.IsPresentIn_text_reports_repeated_occurrences()
+  fullName: CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_text_reports_repeated_occurrences()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Verification
+  summary: Checks that a marker occurring repeatedly in text is reported present.
+  remarks: >-
+    Originating requirement: FR01 / V01. Method: embed the created value
+
+    twice in manually written text. Expected outcome: presence is reported.
+
+    Failure impact: repeated disclosure would be missed.
+
+    Corrective action: report presence when the value occurs at least once.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void IsPresentIn_text_reports_repeated_occurrences()
+    content.vb: >-
+      <Fact>
+
+      Public Sub IsPresentIn_text_reports_repeated_occurrences()
+  overload: CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_text_reports_repeated_occurrences*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_text_reports_absence_for_empty_unrelated_and_fragment_content
+  commentId: M:CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_text_reports_absence_for_empty_unrelated_and_fragment_content
+  id: IsPresentIn_text_reports_absence_for_empty_unrelated_and_fragment_content
+  parent: CyberAus.Assurance.Tests.Verification.CanaryTests
+  langs:
+  - csharp
+  - vb
+  name: IsPresentIn_text_reports_absence_for_empty_unrelated_and_fragment_content()
+  nameWithType: CanaryTests.IsPresentIn_text_reports_absence_for_empty_unrelated_and_fragment_content()
+  fullName: CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_text_reports_absence_for_empty_unrelated_and_fragment_content()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Verification
+  summary: Checks that empty and unrelated text reports absence.
+  remarks: >-
+    Originating requirement: FR01 / V01. Method: search empty, unrelated
+
+    and prefix-only content. Expected outcome: absence for each.
+
+    Failure impact: a false positive would condemn a clean sample.
+
+    Corrective action: require the full value, not a fragment, to be present.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void IsPresentIn_text_reports_absence_for_empty_unrelated_and_fragment_content()
+    content.vb: >-
+      <Fact>
+
+      Public Sub IsPresentIn_text_reports_absence_for_empty_unrelated_and_fragment_content()
+  overload: CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_text_reports_absence_for_empty_unrelated_and_fragment_content*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_text_is_ordinal_and_case_sensitive
+  commentId: M:CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_text_is_ordinal_and_case_sensitive
+  id: IsPresentIn_text_is_ordinal_and_case_sensitive
+  parent: CyberAus.Assurance.Tests.Verification.CanaryTests
+  langs:
+  - csharp
+  - vb
+  name: IsPresentIn_text_is_ordinal_and_case_sensitive()
+  nameWithType: CanaryTests.IsPresentIn_text_is_ordinal_and_case_sensitive()
+  fullName: CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_text_is_ordinal_and_case_sensitive()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Verification
+  summary: Checks that text search is ordinal and therefore case-sensitive.
+  remarks: >-
+    Originating requirement: FR01 / V01. Method: search text containing a
+
+    differently-cased copy of the value. Expected outcome: absence, because
+
+    ordinal comparison distinguishes case. Failure impact: case-insensitive
+
+    matching could report a different value as this marker.
+
+    Corrective action: use ordinal comparison for the text overload.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void IsPresentIn_text_is_ordinal_and_case_sensitive()
+    content.vb: >-
+      <Fact>
+
+      Public Sub IsPresentIn_text_is_ordinal_and_case_sensitive()
+  overload: CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_text_is_ordinal_and_case_sensitive*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_text_with_null_throws_ArgumentNullException
+  commentId: M:CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_text_with_null_throws_ArgumentNullException
+  id: IsPresentIn_text_with_null_throws_ArgumentNullException
+  parent: CyberAus.Assurance.Tests.Verification.CanaryTests
+  langs:
+  - csharp
+  - vb
+  name: IsPresentIn_text_with_null_throws_ArgumentNullException()
+  nameWithType: CanaryTests.IsPresentIn_text_with_null_throws_ArgumentNullException()
+  fullName: CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_text_with_null_throws_ArgumentNullException()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Verification
+  summary: Checks that a null text argument throws <xref href="System.ArgumentNullException" data-throw-if-not-resolved="false"></xref>.
+  remarks: >-
+    Originating requirement: FR01 / V01. Method: pass null to the text
+
+    overload. Expected outcome: <xref href="System.ArgumentNullException" data-throw-if-not-resolved="false"></xref>.
+
+    Failure impact: a null would be indistinguishable from a failed search.
+
+    Corrective action: validate the argument at the boundary.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void IsPresentIn_text_with_null_throws_ArgumentNullException()
+    content.vb: >-
+      <Fact>
+
+      Public Sub IsPresentIn_text_with_null_throws_ArgumentNullException()
+  overload: CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_text_with_null_throws_ArgumentNullException*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_bytes_reports_single_occurrence
+  commentId: M:CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_bytes_reports_single_occurrence
+  id: IsPresentIn_bytes_reports_single_occurrence
+  parent: CyberAus.Assurance.Tests.Verification.CanaryTests
+  langs:
+  - csharp
+  - vb
+  name: IsPresentIn_bytes_reports_single_occurrence()
+  nameWithType: CanaryTests.IsPresentIn_bytes_reports_single_occurrence()
+  fullName: CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_bytes_reports_single_occurrence()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Verification
+  summary: >-
+    Checks that the marker's UTF-8 bytes occurring once in a byte fixture
+
+    are reported present.
+  remarks: >-
+    Originating requirement: FR01 / V01. Method: embed the UTF-8 encoding
+
+    of the created value once among surrounding bytes. Expected outcome:
+
+    presence is reported. Failure impact: binary disclosure would be
+
+    missed. Corrective action: search the byte encoding as an ordinal
+
+    subsequence.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void IsPresentIn_bytes_reports_single_occurrence()
+    content.vb: >-
+      <Fact>
+
+      Public Sub IsPresentIn_bytes_reports_single_occurrence()
+  overload: CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_bytes_reports_single_occurrence*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_bytes_reports_repeated_occurrences
+  commentId: M:CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_bytes_reports_repeated_occurrences
+  id: IsPresentIn_bytes_reports_repeated_occurrences
+  parent: CyberAus.Assurance.Tests.Verification.CanaryTests
+  langs:
+  - csharp
+  - vb
+  name: IsPresentIn_bytes_reports_repeated_occurrences()
+  nameWithType: CanaryTests.IsPresentIn_bytes_reports_repeated_occurrences()
+  fullName: CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_bytes_reports_repeated_occurrences()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Verification
+  summary: >-
+    Checks that the marker's UTF-8 bytes occurring repeatedly in a byte
+
+    fixture are reported present.
+  remarks: >-
+    Originating requirement: FR01 / V01. Method: embed the UTF-8 encoding
+
+    twice among surrounding bytes. Expected outcome: presence is reported.
+
+    Failure impact: repeated binary disclosure would be missed.
+
+    Corrective action: report presence when the byte sequence occurs.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void IsPresentIn_bytes_reports_repeated_occurrences()
+    content.vb: >-
+      <Fact>
+
+      Public Sub IsPresentIn_bytes_reports_repeated_occurrences()
+  overload: CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_bytes_reports_repeated_occurrences*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_bytes_reports_absence_for_empty_unrelated_and_partial_content
+  commentId: M:CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_bytes_reports_absence_for_empty_unrelated_and_partial_content
+  id: IsPresentIn_bytes_reports_absence_for_empty_unrelated_and_partial_content
+  parent: CyberAus.Assurance.Tests.Verification.CanaryTests
+  langs:
+  - csharp
+  - vb
+  name: IsPresentIn_bytes_reports_absence_for_empty_unrelated_and_partial_content()
+  nameWithType: CanaryTests.IsPresentIn_bytes_reports_absence_for_empty_unrelated_and_partial_content()
+  fullName: CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_bytes_reports_absence_for_empty_unrelated_and_partial_content()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Verification
+  summary: Checks that empty, unrelated and partial byte fixtures report absence.
+  remarks: >-
+    Originating requirement: FR01 / V01. Method: search empty, unrelated
+
+    and truncated marker bytes. Expected outcome: absence for each.
+
+    Failure impact: a false positive would condemn a clean binary sample.
+
+    Corrective action: require the complete byte sequence to be present.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void IsPresentIn_bytes_reports_absence_for_empty_unrelated_and_partial_content()
+    content.vb: >-
+      <Fact>
+
+      Public Sub IsPresentIn_bytes_reports_absence_for_empty_unrelated_and_partial_content()
+  overload: CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_bytes_reports_absence_for_empty_unrelated_and_partial_content*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Verification.CanaryTests.Consumer_processing_control_requires_confirmation_before_absence_claim
+  commentId: M:CyberAus.Assurance.Tests.Verification.CanaryTests.Consumer_processing_control_requires_confirmation_before_absence_claim
+  id: Consumer_processing_control_requires_confirmation_before_absence_claim
+  parent: CyberAus.Assurance.Tests.Verification.CanaryTests
+  langs:
+  - csharp
+  - vb
+  name: Consumer_processing_control_requires_confirmation_before_absence_claim()
+  nameWithType: CanaryTests.Consumer_processing_control_requires_confirmation_before_absence_claim()
+  fullName: CyberAus.Assurance.Tests.Verification.CanaryTests.Consumer_processing_control_requires_confirmation_before_absence_claim()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Verification
+  summary: >-
+    Checks the positive processing control: a known processed record is
+
+    found while a clean sample is absent, and a missing processing
+
+    confirmation cannot support an absence claim (T013, SC01).
+  remarks: >-
+    Originating requirement: FR01 / V01, US1 scenario 3. Method: simulate
+
+    a consumer pipeline with a known processed record carrying the marker,
+
+    a clean sample, and a collection result whose processing confirmation
+
+    is missing. The consumer guard requires a processing confirmation and
+
+    successful collection before absence may support a claim. Expected
+
+    outcome: the positive control is found, the clean sample is absent,
+
+    the guarded claim holds only when confirmed, and the unconfirmed
+
+    absence cannot support a claim. Failure impact: without the positive
+
+    control, absence would be treated as protection even when nothing was
+
+    processed. Corrective action: keep the confirmation guard in the
+
+    consumer and assert the control, not just the absence.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void Consumer_processing_control_requires_confirmation_before_absence_claim()
+    content.vb: >-
+      <Fact>
+
+      Public Sub Consumer_processing_control_requires_confirmation_before_absence_claim()
+  overload: CyberAus.Assurance.Tests.Verification.CanaryTests.Consumer_processing_control_requires_confirmation_before_absence_claim*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+references:
+- uid: CyberAus.Assurance.Verification.Canary
+  commentId: T:CyberAus.Assurance.Verification.Canary
+  name: Canary
+  nameWithType: Canary
+  fullName: CyberAus.Assurance.Verification.Canary
+- uid: CyberAus.Assurance.Tests.Verification
+  commentId: N:CyberAus.Assurance.Tests.Verification
+  name: CyberAus.Assurance.Tests.Verification
+  nameWithType: CyberAus.Assurance.Tests.Verification
+  fullName: CyberAus.Assurance.Tests.Verification
+  spec.csharp:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Tests
+    name: Tests
+  - name: .
+  - uid: CyberAus.Assurance.Tests.Verification
+    name: Verification
+  spec.vb:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Tests
+    name: Tests
+  - name: .
+  - uid: CyberAus.Assurance.Tests.Verification
+    name: Verification
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: CyberAus.Assurance.Verification.Canary.Create
+  commentId: M:CyberAus.Assurance.Verification.Canary.Create
+  name: Create()
+  nameWithType: Canary.Create()
+  fullName: CyberAus.Assurance.Verification.Canary.Create()
+  spec.csharp:
+  - uid: CyberAus.Assurance.Verification.Canary.Create
+    name: Create
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: CyberAus.Assurance.Verification.Canary.Create
+    name: Create
+  - name: (
+  - name: )
+- uid: CyberAus.Assurance.Tests.Verification.CanaryTests.Create_default_uses_default_prefix_and_documented_value_format*
+  commentId: Overload:CyberAus.Assurance.Tests.Verification.CanaryTests.Create_default_uses_default_prefix_and_documented_value_format
+  href: CyberAus.Assurance.Tests.Verification.CanaryTests.html#CyberAus_Assurance_Tests_Verification_CanaryTests_Create_default_uses_default_prefix_and_documented_value_format
+  name: Create_default_uses_default_prefix_and_documented_value_format
+  nameWithType: CanaryTests.Create_default_uses_default_prefix_and_documented_value_format
+  fullName: CyberAus.Assurance.Tests.Verification.CanaryTests.Create_default_uses_default_prefix_and_documented_value_format
+- uid: CyberAus.Assurance.Tests.Verification.CanaryTests.Create_with_prefix_preserves_prefix_verbatim*
+  commentId: Overload:CyberAus.Assurance.Tests.Verification.CanaryTests.Create_with_prefix_preserves_prefix_verbatim
+  href: CyberAus.Assurance.Tests.Verification.CanaryTests.html#CyberAus_Assurance_Tests_Verification_CanaryTests_Create_with_prefix_preserves_prefix_verbatim_System_String_
+  name: Create_with_prefix_preserves_prefix_verbatim
+  nameWithType: CanaryTests.Create_with_prefix_preserves_prefix_verbatim
+  fullName: CyberAus.Assurance.Tests.Verification.CanaryTests.Create_with_prefix_preserves_prefix_verbatim
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: CyberAus.Assurance.Tests.Verification.CanaryTests.Create_two_canaries_with_same_prefix_are_distinguishable*
+  commentId: Overload:CyberAus.Assurance.Tests.Verification.CanaryTests.Create_two_canaries_with_same_prefix_are_distinguishable
+  href: CyberAus.Assurance.Tests.Verification.CanaryTests.html#CyberAus_Assurance_Tests_Verification_CanaryTests_Create_two_canaries_with_same_prefix_are_distinguishable
+  name: Create_two_canaries_with_same_prefix_are_distinguishable
+  nameWithType: CanaryTests.Create_two_canaries_with_same_prefix_are_distinguishable
+  fullName: CyberAus.Assurance.Tests.Verification.CanaryTests.Create_two_canaries_with_same_prefix_are_distinguishable
+- uid: System.ArgumentException
+  commentId: T:System.ArgumentException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.argumentexception
+  name: ArgumentException
+  nameWithType: ArgumentException
+  fullName: System.ArgumentException
+- uid: CyberAus.Assurance.Tests.Verification.CanaryTests.Create_with_invalid_prefix_throws_ArgumentException*
+  commentId: Overload:CyberAus.Assurance.Tests.Verification.CanaryTests.Create_with_invalid_prefix_throws_ArgumentException
+  href: CyberAus.Assurance.Tests.Verification.CanaryTests.html#CyberAus_Assurance_Tests_Verification_CanaryTests_Create_with_invalid_prefix_throws_ArgumentException_System_String_
+  name: Create_with_invalid_prefix_throws_ArgumentException
+  nameWithType: CanaryTests.Create_with_invalid_prefix_throws_ArgumentException
+  fullName: CyberAus.Assurance.Tests.Verification.CanaryTests.Create_with_invalid_prefix_throws_ArgumentException
+- uid: CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_text_reports_single_occurrence*
+  commentId: Overload:CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_text_reports_single_occurrence
+  href: CyberAus.Assurance.Tests.Verification.CanaryTests.html#CyberAus_Assurance_Tests_Verification_CanaryTests_IsPresentIn_text_reports_single_occurrence
+  name: IsPresentIn_text_reports_single_occurrence
+  nameWithType: CanaryTests.IsPresentIn_text_reports_single_occurrence
+  fullName: CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_text_reports_single_occurrence
+- uid: CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_text_reports_repeated_occurrences*
+  commentId: Overload:CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_text_reports_repeated_occurrences
+  href: CyberAus.Assurance.Tests.Verification.CanaryTests.html#CyberAus_Assurance_Tests_Verification_CanaryTests_IsPresentIn_text_reports_repeated_occurrences
+  name: IsPresentIn_text_reports_repeated_occurrences
+  nameWithType: CanaryTests.IsPresentIn_text_reports_repeated_occurrences
+  fullName: CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_text_reports_repeated_occurrences
+- uid: CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_text_reports_absence_for_empty_unrelated_and_fragment_content*
+  commentId: Overload:CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_text_reports_absence_for_empty_unrelated_and_fragment_content
+  href: CyberAus.Assurance.Tests.Verification.CanaryTests.html#CyberAus_Assurance_Tests_Verification_CanaryTests_IsPresentIn_text_reports_absence_for_empty_unrelated_and_fragment_content
+  name: IsPresentIn_text_reports_absence_for_empty_unrelated_and_fragment_content
+  nameWithType: CanaryTests.IsPresentIn_text_reports_absence_for_empty_unrelated_and_fragment_content
+  fullName: CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_text_reports_absence_for_empty_unrelated_and_fragment_content
+- uid: CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_text_is_ordinal_and_case_sensitive*
+  commentId: Overload:CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_text_is_ordinal_and_case_sensitive
+  href: CyberAus.Assurance.Tests.Verification.CanaryTests.html#CyberAus_Assurance_Tests_Verification_CanaryTests_IsPresentIn_text_is_ordinal_and_case_sensitive
+  name: IsPresentIn_text_is_ordinal_and_case_sensitive
+  nameWithType: CanaryTests.IsPresentIn_text_is_ordinal_and_case_sensitive
+  fullName: CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_text_is_ordinal_and_case_sensitive
+- uid: System.ArgumentNullException
+  commentId: T:System.ArgumentNullException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.argumentnullexception
+  name: ArgumentNullException
+  nameWithType: ArgumentNullException
+  fullName: System.ArgumentNullException
+- uid: CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_text_with_null_throws_ArgumentNullException*
+  commentId: Overload:CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_text_with_null_throws_ArgumentNullException
+  href: CyberAus.Assurance.Tests.Verification.CanaryTests.html#CyberAus_Assurance_Tests_Verification_CanaryTests_IsPresentIn_text_with_null_throws_ArgumentNullException
+  name: IsPresentIn_text_with_null_throws_ArgumentNullException
+  nameWithType: CanaryTests.IsPresentIn_text_with_null_throws_ArgumentNullException
+  fullName: CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_text_with_null_throws_ArgumentNullException
+- uid: CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_bytes_reports_single_occurrence*
+  commentId: Overload:CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_bytes_reports_single_occurrence
+  href: CyberAus.Assurance.Tests.Verification.CanaryTests.html#CyberAus_Assurance_Tests_Verification_CanaryTests_IsPresentIn_bytes_reports_single_occurrence
+  name: IsPresentIn_bytes_reports_single_occurrence
+  nameWithType: CanaryTests.IsPresentIn_bytes_reports_single_occurrence
+  fullName: CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_bytes_reports_single_occurrence
+- uid: CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_bytes_reports_repeated_occurrences*
+  commentId: Overload:CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_bytes_reports_repeated_occurrences
+  href: CyberAus.Assurance.Tests.Verification.CanaryTests.html#CyberAus_Assurance_Tests_Verification_CanaryTests_IsPresentIn_bytes_reports_repeated_occurrences
+  name: IsPresentIn_bytes_reports_repeated_occurrences
+  nameWithType: CanaryTests.IsPresentIn_bytes_reports_repeated_occurrences
+  fullName: CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_bytes_reports_repeated_occurrences
+- uid: CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_bytes_reports_absence_for_empty_unrelated_and_partial_content*
+  commentId: Overload:CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_bytes_reports_absence_for_empty_unrelated_and_partial_content
+  href: CyberAus.Assurance.Tests.Verification.CanaryTests.html#CyberAus_Assurance_Tests_Verification_CanaryTests_IsPresentIn_bytes_reports_absence_for_empty_unrelated_and_partial_content
+  name: IsPresentIn_bytes_reports_absence_for_empty_unrelated_and_partial_content
+  nameWithType: CanaryTests.IsPresentIn_bytes_reports_absence_for_empty_unrelated_and_partial_content
+  fullName: CyberAus.Assurance.Tests.Verification.CanaryTests.IsPresentIn_bytes_reports_absence_for_empty_unrelated_and_partial_content
+- uid: CyberAus.Assurance.Tests.Verification.CanaryTests.Consumer_processing_control_requires_confirmation_before_absence_claim*
+  commentId: Overload:CyberAus.Assurance.Tests.Verification.CanaryTests.Consumer_processing_control_requires_confirmation_before_absence_claim
+  href: CyberAus.Assurance.Tests.Verification.CanaryTests.html#CyberAus_Assurance_Tests_Verification_CanaryTests_Consumer_processing_control_requires_confirmation_before_absence_claim
+  name: Consumer_processing_control_requires_confirmation_before_absence_claim
+  nameWithType: CanaryTests.Consumer_processing_control_requires_confirmation_before_absence_claim
+  fullName: CyberAus.Assurance.Tests.Verification.CanaryTests.Consumer_processing_control_requires_confirmation_before_absence_claim

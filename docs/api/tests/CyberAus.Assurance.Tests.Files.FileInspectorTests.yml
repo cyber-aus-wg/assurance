@@ -1,0 +1,910 @@
+### YamlMime:ManagedReference
+items:
+- uid: CyberAus.Assurance.Tests.Files.FileInspectorTests
+  commentId: T:CyberAus.Assurance.Tests.Files.FileInspectorTests
+  id: FileInspectorTests
+  parent: CyberAus.Assurance.Tests.Files
+  children:
+  - CyberAus.Assurance.Tests.Files.FileInspectorTests.Dispose
+  - CyberAus.Assurance.Tests.Files.FileInspectorTests.GetEffectiveAccess_denies_owner_when_only_group_and_other_may_read
+  - CyberAus.Assurance.Tests.Files.FileInspectorTests.GetEffectiveAccess_follows_operations_for_read_only_file
+  - CyberAus.Assurance.Tests.Files.FileInspectorTests.GetEffectiveAccess_follows_operations_for_write_only_file
+  - CyberAus.Assurance.Tests.Files.FileInspectorTests.GetEffectiveAccess_in_inaccessible_directory_is_not_affirmative
+  - CyberAus.Assurance.Tests.Files.FileInspectorTests.GetEffectiveAccess_reports_directory_denials
+  - CyberAus.Assurance.Tests.Files.FileInspectorTests.GetEffectiveAccess_reports_execute_for_executable
+  - CyberAus.Assurance.Tests.Files.FileInspectorTests.GetOwnership_reports_current_account
+  - CyberAus.Assurance.Tests.Files.FileInspectorTests.GetPermissions_reports_set_mode
+  - CyberAus.Assurance.Tests.Files.FileInspectorTests.GetPermissions_reports_symbolic_link
+  - CyberAus.Assurance.Tests.Files.FileInspectorTests.Missing_path_fails_explicitly
+  langs:
+  - csharp
+  - vb
+  name: FileInspectorTests
+  nameWithType: FileInspectorTests
+  fullName: CyberAus.Assurance.Tests.Files.FileInspectorTests
+  type: Class
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Files
+  summary: Tests for <xref href="CyberAus.Assurance.Files.FileInspector" data-throw-if-not-resolved="false"></xref> against a controlled file tree.
+  remarks: >-
+    What is checked: permission attributes, ownership and effective access
+
+    established by real operations under the inspection identity.
+
+    Originating requirement: FR06 / I02. Verification method: create files
+
+    with known modes and verify attributes independently with
+
+    <xref href="System.IO.File.GetUnixFileMode(Microsoft.Win32.SafeHandles.SafeFileHandle)" data-throw-if-not-resolved="false"></xref>; attempt real reads and writes.
+
+    Expected outcome: metadata and effective access agree with the known
+
+    conditions, and missing paths fail explicitly. Failure impact: a
+
+    metadata-only access claim would misreport what an identity can do.
+
+    Corrective action: establish access by operating on the path.
+  example: []
+  syntax:
+    content: >-
+      [Trait("Requirement", "FR06")]
+
+      [Trait("Category", "Inspection")]
+
+      [Trait("TestType", "Integration")]
+
+      [Trait("Component", "FileInspector")]
+
+      [Trait("Platform", "Linux")]
+
+      public sealed class FileInspectorTests : IDisposable
+    content.vb: >-
+      <Trait("Requirement", "FR06")>
+
+      <Trait("Category", "Inspection")>
+
+      <Trait("TestType", "Integration")>
+
+      <Trait("Component", "FileInspector")>
+
+      <Trait("Platform", "Linux")>
+
+      Public NotInheritable Class FileInspectorTests Implements IDisposable
+  inheritance:
+  - System.Object
+  implements:
+  - System.IDisposable
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+  attributes:
+  - type: Xunit.TraitAttribute
+    ctor: Xunit.TraitAttribute.#ctor(System.String,System.String)
+    arguments:
+    - type: System.String
+      value: Requirement
+    - type: System.String
+      value: FR06
+  - type: Xunit.TraitAttribute
+    ctor: Xunit.TraitAttribute.#ctor(System.String,System.String)
+    arguments:
+    - type: System.String
+      value: Category
+    - type: System.String
+      value: Inspection
+  - type: Xunit.TraitAttribute
+    ctor: Xunit.TraitAttribute.#ctor(System.String,System.String)
+    arguments:
+    - type: System.String
+      value: TestType
+    - type: System.String
+      value: Integration
+  - type: Xunit.TraitAttribute
+    ctor: Xunit.TraitAttribute.#ctor(System.String,System.String)
+    arguments:
+    - type: System.String
+      value: Component
+    - type: System.String
+      value: FileInspector
+  - type: Xunit.TraitAttribute
+    ctor: Xunit.TraitAttribute.#ctor(System.String,System.String)
+    arguments:
+    - type: System.String
+      value: Platform
+    - type: System.String
+      value: Linux
+- uid: CyberAus.Assurance.Tests.Files.FileInspectorTests.Dispose
+  commentId: M:CyberAus.Assurance.Tests.Files.FileInspectorTests.Dispose
+  id: Dispose
+  parent: CyberAus.Assurance.Tests.Files.FileInspectorTests
+  langs:
+  - csharp
+  - vb
+  name: Dispose()
+  nameWithType: FileInspectorTests.Dispose()
+  fullName: CyberAus.Assurance.Tests.Files.FileInspectorTests.Dispose()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Files
+  summary: Releases the fixture tree.
+  example: []
+  syntax:
+    content: public void Dispose()
+    content.vb: Public Sub Dispose()
+  overload: CyberAus.Assurance.Tests.Files.FileInspectorTests.Dispose*
+  implements:
+  - System.IDisposable.Dispose
+- uid: CyberAus.Assurance.Tests.Files.FileInspectorTests.GetPermissions_reports_set_mode
+  commentId: M:CyberAus.Assurance.Tests.Files.FileInspectorTests.GetPermissions_reports_set_mode
+  id: GetPermissions_reports_set_mode
+  parent: CyberAus.Assurance.Tests.Files.FileInspectorTests
+  langs:
+  - csharp
+  - vb
+  name: GetPermissions_reports_set_mode()
+  nameWithType: FileInspectorTests.GetPermissions_reports_set_mode()
+  fullName: CyberAus.Assurance.Tests.Files.FileInspectorTests.GetPermissions_reports_set_mode()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Files
+  summary: Checks that permission attributes match the independently set mode.
+  remarks: >-
+    Originating requirement: FR06 / I02. Method: set mode 0640, then
+
+    inspect. Expected outcome: the reported mode equals the set mode
+
+    and the path is not a symbolic link. Failure impact: a misreported
+
+    mode would hide a real permission difference. Corrective action:
+
+    read the mode from the filesystem.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void GetPermissions_reports_set_mode()
+    content.vb: >-
+      <Fact>
+
+      Public Sub GetPermissions_reports_set_mode()
+  overload: CyberAus.Assurance.Tests.Files.FileInspectorTests.GetPermissions_reports_set_mode*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Files.FileInspectorTests.GetPermissions_reports_symbolic_link
+  commentId: M:CyberAus.Assurance.Tests.Files.FileInspectorTests.GetPermissions_reports_symbolic_link
+  id: GetPermissions_reports_symbolic_link
+  parent: CyberAus.Assurance.Tests.Files.FileInspectorTests
+  langs:
+  - csharp
+  - vb
+  name: GetPermissions_reports_symbolic_link()
+  nameWithType: FileInspectorTests.GetPermissions_reports_symbolic_link()
+  fullName: CyberAus.Assurance.Tests.Files.FileInspectorTests.GetPermissions_reports_symbolic_link()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Files
+  summary: Checks that a symbolic link is reported as such.
+  remarks: >-
+    Originating requirement: FR06 / I02. Method: create a link to a
+
+    fixture file and inspect the link. Expected outcome:
+
+    IsSymbolicLink is true. Failure impact: following the link would
+
+    attribute the target's properties to the link. Corrective action:
+
+    report the link itself.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void GetPermissions_reports_symbolic_link()
+    content.vb: >-
+      <Fact>
+
+      Public Sub GetPermissions_reports_symbolic_link()
+  overload: CyberAus.Assurance.Tests.Files.FileInspectorTests.GetPermissions_reports_symbolic_link*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Files.FileInspectorTests.GetOwnership_reports_current_account
+  commentId: M:CyberAus.Assurance.Tests.Files.FileInspectorTests.GetOwnership_reports_current_account
+  id: GetOwnership_reports_current_account
+  parent: CyberAus.Assurance.Tests.Files.FileInspectorTests
+  langs:
+  - csharp
+  - vb
+  name: GetOwnership_reports_current_account()
+  nameWithType: FileInspectorTests.GetOwnership_reports_current_account()
+  fullName: CyberAus.Assurance.Tests.Files.FileInspectorTests.GetOwnership_reports_current_account()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Files
+  summary: Checks that ownership reports the current account and numeric IDs.
+  remarks: >-
+    Originating requirement: FR06 / I02. Method: inspect a fixture file
+
+    and compare with the test process identity. Expected outcome: the
+
+    owner name and numeric IDs match the process identity. Failure
+
+    impact: a wrong owner would misattribute the file. Corrective
+
+    action: read ownership from the filesystem.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void GetOwnership_reports_current_account()
+    content.vb: >-
+      <Fact>
+
+      Public Sub GetOwnership_reports_current_account()
+  overload: CyberAus.Assurance.Tests.Files.FileInspectorTests.GetOwnership_reports_current_account*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Files.FileInspectorTests.Missing_path_fails_explicitly
+  commentId: M:CyberAus.Assurance.Tests.Files.FileInspectorTests.Missing_path_fails_explicitly
+  id: Missing_path_fails_explicitly
+  parent: CyberAus.Assurance.Tests.Files.FileInspectorTests
+  langs:
+  - csharp
+  - vb
+  name: Missing_path_fails_explicitly()
+  nameWithType: FileInspectorTests.Missing_path_fails_explicitly()
+  fullName: CyberAus.Assurance.Tests.Files.FileInspectorTests.Missing_path_fails_explicitly()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Files
+  summary: Checks that a missing path fails explicitly.
+  remarks: >-
+    Originating requirement: FR06 / I02. Method: inspect a path that
+
+    does not exist. Expected outcome: FileNotFoundException. Failure
+
+    impact: a defaulted observation would present a missing path as
+
+    inspected. Corrective action: fail explicitly.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void Missing_path_fails_explicitly()
+    content.vb: >-
+      <Fact>
+
+      Public Sub Missing_path_fails_explicitly()
+  overload: CyberAus.Assurance.Tests.Files.FileInspectorTests.Missing_path_fails_explicitly*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Files.FileInspectorTests.GetEffectiveAccess_follows_operations_for_read_only_file
+  commentId: M:CyberAus.Assurance.Tests.Files.FileInspectorTests.GetEffectiveAccess_follows_operations_for_read_only_file
+  id: GetEffectiveAccess_follows_operations_for_read_only_file
+  parent: CyberAus.Assurance.Tests.Files.FileInspectorTests
+  langs:
+  - csharp
+  - vb
+  name: GetEffectiveAccess_follows_operations_for_read_only_file()
+  nameWithType: FileInspectorTests.GetEffectiveAccess_follows_operations_for_read_only_file()
+  fullName: CyberAus.Assurance.Tests.Files.FileInspectorTests.GetEffectiveAccess_follows_operations_for_read_only_file()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Files
+  summary: >-
+    Checks that effective access follows real operations for a
+
+    read-only file.
+  remarks: >-
+    Originating requirement: FR06 / I02. Method: set mode 0400 and
+
+    inspect effective access. Expected outcome: CanRead true, CanWrite
+
+    false, CanExecute false, and the identity is the test process.
+
+    Failure impact: deriving access from a single attribute would
+
+    report write access that does not exist. Corrective action:
+
+    attempt the operations.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void GetEffectiveAccess_follows_operations_for_read_only_file()
+    content.vb: >-
+      <Fact>
+
+      Public Sub GetEffectiveAccess_follows_operations_for_read_only_file()
+  overload: CyberAus.Assurance.Tests.Files.FileInspectorTests.GetEffectiveAccess_follows_operations_for_read_only_file*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Files.FileInspectorTests.GetEffectiveAccess_follows_operations_for_write_only_file
+  commentId: M:CyberAus.Assurance.Tests.Files.FileInspectorTests.GetEffectiveAccess_follows_operations_for_write_only_file
+  id: GetEffectiveAccess_follows_operations_for_write_only_file
+  parent: CyberAus.Assurance.Tests.Files.FileInspectorTests
+  langs:
+  - csharp
+  - vb
+  name: GetEffectiveAccess_follows_operations_for_write_only_file()
+  nameWithType: FileInspectorTests.GetEffectiveAccess_follows_operations_for_write_only_file()
+  fullName: CyberAus.Assurance.Tests.Files.FileInspectorTests.GetEffectiveAccess_follows_operations_for_write_only_file()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Files
+  summary: Checks that a write-only file reports read denial and write success.
+  remarks: >-
+    Originating requirement: FR06 / I02. Method: set mode 0200 and
+
+    inspect effective access. Expected outcome: CanRead false, CanWrite
+
+    true. Failure impact: a metadata-only check could invert the
+
+    result. Corrective action: attempt the operations.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void GetEffectiveAccess_follows_operations_for_write_only_file()
+    content.vb: >-
+      <Fact>
+
+      Public Sub GetEffectiveAccess_follows_operations_for_write_only_file()
+  overload: CyberAus.Assurance.Tests.Files.FileInspectorTests.GetEffectiveAccess_follows_operations_for_write_only_file*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Files.FileInspectorTests.GetEffectiveAccess_reports_execute_for_executable
+  commentId: M:CyberAus.Assurance.Tests.Files.FileInspectorTests.GetEffectiveAccess_reports_execute_for_executable
+  id: GetEffectiveAccess_reports_execute_for_executable
+  parent: CyberAus.Assurance.Tests.Files.FileInspectorTests
+  langs:
+  - csharp
+  - vb
+  name: GetEffectiveAccess_reports_execute_for_executable()
+  nameWithType: FileInspectorTests.GetEffectiveAccess_reports_execute_for_executable()
+  fullName: CyberAus.Assurance.Tests.Files.FileInspectorTests.GetEffectiveAccess_reports_execute_for_executable()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Files
+  summary: Checks that an executable file reports execute access.
+  remarks: >-
+    Originating requirement: FR06 / I02. Method: set mode 0755 and
+
+    inspect effective access. Expected outcome: CanExecute true.
+
+    Failure impact: a missing execute bit would let an executable be
+
+    treated as data. Corrective action: evaluate the mode for the
+
+    current identity class.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void GetEffectiveAccess_reports_execute_for_executable()
+    content.vb: >-
+      <Fact>
+
+      Public Sub GetEffectiveAccess_reports_execute_for_executable()
+  overload: CyberAus.Assurance.Tests.Files.FileInspectorTests.GetEffectiveAccess_reports_execute_for_executable*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Files.FileInspectorTests.GetEffectiveAccess_denies_owner_when_only_group_and_other_may_read
+  commentId: M:CyberAus.Assurance.Tests.Files.FileInspectorTests.GetEffectiveAccess_denies_owner_when_only_group_and_other_may_read
+  id: GetEffectiveAccess_denies_owner_when_only_group_and_other_may_read
+  parent: CyberAus.Assurance.Tests.Files.FileInspectorTests
+  langs:
+  - csharp
+  - vb
+  name: GetEffectiveAccess_denies_owner_when_only_group_and_other_may_read()
+  nameWithType: FileInspectorTests.GetEffectiveAccess_denies_owner_when_only_group_and_other_may_read()
+  fullName: CyberAus.Assurance.Tests.Files.FileInspectorTests.GetEffectiveAccess_denies_owner_when_only_group_and_other_may_read()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Files
+  summary: Checks that group or other permission does not grant the owner access.
+  remarks: >-
+    Originating requirement: FR06 / I02. Method: set mode 0044 on a file
+
+    the test identity owns. Expected outcome: read and write denied even
+
+    though metadata shows read bits. Failure impact: metadata would
+
+    overstate access. Corrective action: attempt the operations.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void GetEffectiveAccess_denies_owner_when_only_group_and_other_may_read()
+    content.vb: >-
+      <Fact>
+
+      Public Sub GetEffectiveAccess_denies_owner_when_only_group_and_other_may_read()
+  overload: CyberAus.Assurance.Tests.Files.FileInspectorTests.GetEffectiveAccess_denies_owner_when_only_group_and_other_may_read*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Files.FileInspectorTests.GetEffectiveAccess_reports_directory_denials
+  commentId: M:CyberAus.Assurance.Tests.Files.FileInspectorTests.GetEffectiveAccess_reports_directory_denials
+  id: GetEffectiveAccess_reports_directory_denials
+  parent: CyberAus.Assurance.Tests.Files.FileInspectorTests
+  langs:
+  - csharp
+  - vb
+  name: GetEffectiveAccess_reports_directory_denials()
+  nameWithType: FileInspectorTests.GetEffectiveAccess_reports_directory_denials()
+  fullName: CyberAus.Assurance.Tests.Files.FileInspectorTests.GetEffectiveAccess_reports_directory_denials()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Files
+  summary: Checks directory read and write denial.
+  remarks: >-
+    Originating requirement: FR06 / I02. Method: a 0500 directory then a
+
+    0300 directory. Expected outcome: write denied then read denied.
+
+    Failure impact: directory access misreported. Corrective action:
+
+    probe by listing and creating.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void GetEffectiveAccess_reports_directory_denials()
+    content.vb: >-
+      <Fact>
+
+      Public Sub GetEffectiveAccess_reports_directory_denials()
+  overload: CyberAus.Assurance.Tests.Files.FileInspectorTests.GetEffectiveAccess_reports_directory_denials*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Files.FileInspectorTests.GetEffectiveAccess_in_inaccessible_directory_is_not_affirmative
+  commentId: M:CyberAus.Assurance.Tests.Files.FileInspectorTests.GetEffectiveAccess_in_inaccessible_directory_is_not_affirmative
+  id: GetEffectiveAccess_in_inaccessible_directory_is_not_affirmative
+  parent: CyberAus.Assurance.Tests.Files.FileInspectorTests
+  langs:
+  - csharp
+  - vb
+  name: GetEffectiveAccess_in_inaccessible_directory_is_not_affirmative()
+  nameWithType: FileInspectorTests.GetEffectiveAccess_in_inaccessible_directory_is_not_affirmative()
+  fullName: CyberAus.Assurance.Tests.Files.FileInspectorTests.GetEffectiveAccess_in_inaccessible_directory_is_not_affirmative()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Files
+  summary: Checks that an inaccessible parent yields denial or unknown, never access.
+  remarks: >-
+    Originating requirement: FR06 / I02. Method: a file inside a 0000
+
+    directory. Expected outcome: read is not true. Failure impact:
+
+    unreadable paths reported accessible. Corrective action: treat
+
+    failed probes as denied or unknown.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void GetEffectiveAccess_in_inaccessible_directory_is_not_affirmative()
+    content.vb: >-
+      <Fact>
+
+      Public Sub GetEffectiveAccess_in_inaccessible_directory_is_not_affirmative()
+  overload: CyberAus.Assurance.Tests.Files.FileInspectorTests.GetEffectiveAccess_in_inaccessible_directory_is_not_affirmative*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+references:
+- uid: CyberAus.Assurance.Files.FileInspector
+  commentId: T:CyberAus.Assurance.Files.FileInspector
+  name: FileInspector
+  nameWithType: FileInspector
+  fullName: CyberAus.Assurance.Files.FileInspector
+- uid: System.IO.File.GetUnixFileMode(Microsoft.Win32.SafeHandles.SafeFileHandle)
+  commentId: M:System.IO.File.GetUnixFileMode(Microsoft.Win32.SafeHandles.SafeFileHandle)
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.io.file.getunixfilemode#system-io-file-getunixfilemode(microsoft-win32-safehandles-safefilehandle)
+  name: GetUnixFileMode(SafeFileHandle)
+  nameWithType: File.GetUnixFileMode(SafeFileHandle)
+  fullName: System.IO.File.GetUnixFileMode(Microsoft.Win32.SafeHandles.SafeFileHandle)
+  spec.csharp:
+  - uid: System.IO.File.GetUnixFileMode(Microsoft.Win32.SafeHandles.SafeFileHandle)
+    name: GetUnixFileMode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.io.file.getunixfilemode#system-io-file-getunixfilemode(microsoft-win32-safehandles-safefilehandle)
+  - name: (
+  - uid: Microsoft.Win32.SafeHandles.SafeFileHandle
+    name: SafeFileHandle
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.win32.safehandles.safefilehandle
+  - name: )
+  spec.vb:
+  - uid: System.IO.File.GetUnixFileMode(Microsoft.Win32.SafeHandles.SafeFileHandle)
+    name: GetUnixFileMode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.io.file.getunixfilemode#system-io-file-getunixfilemode(microsoft-win32-safehandles-safefilehandle)
+  - name: (
+  - uid: Microsoft.Win32.SafeHandles.SafeFileHandle
+    name: SafeFileHandle
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.win32.safehandles.safefilehandle
+  - name: )
+- uid: CyberAus.Assurance.Tests.Files
+  commentId: N:CyberAus.Assurance.Tests.Files
+  name: CyberAus.Assurance.Tests.Files
+  nameWithType: CyberAus.Assurance.Tests.Files
+  fullName: CyberAus.Assurance.Tests.Files
+  spec.csharp:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Tests
+    name: Tests
+  - name: .
+  - uid: CyberAus.Assurance.Tests.Files
+    name: Files
+  spec.vb:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Tests
+    name: Tests
+  - name: .
+  - uid: CyberAus.Assurance.Tests.Files
+    name: Files
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.IDisposable
+  commentId: T:System.IDisposable
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.idisposable
+  name: IDisposable
+  nameWithType: IDisposable
+  fullName: System.IDisposable
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: CyberAus.Assurance.Tests.Files.FileInspectorTests.Dispose*
+  commentId: Overload:CyberAus.Assurance.Tests.Files.FileInspectorTests.Dispose
+  href: CyberAus.Assurance.Tests.Files.FileInspectorTests.html#CyberAus_Assurance_Tests_Files_FileInspectorTests_Dispose
+  name: Dispose
+  nameWithType: FileInspectorTests.Dispose
+  fullName: CyberAus.Assurance.Tests.Files.FileInspectorTests.Dispose
+- uid: System.IDisposable.Dispose
+  commentId: M:System.IDisposable.Dispose
+  parent: System.IDisposable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.idisposable.dispose
+  name: Dispose()
+  nameWithType: IDisposable.Dispose()
+  fullName: System.IDisposable.Dispose()
+  spec.csharp:
+  - uid: System.IDisposable.Dispose
+    name: Dispose
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.idisposable.dispose
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.IDisposable.Dispose
+    name: Dispose
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.idisposable.dispose
+  - name: (
+  - name: )
+- uid: CyberAus.Assurance.Tests.Files.FileInspectorTests.GetPermissions_reports_set_mode*
+  commentId: Overload:CyberAus.Assurance.Tests.Files.FileInspectorTests.GetPermissions_reports_set_mode
+  href: CyberAus.Assurance.Tests.Files.FileInspectorTests.html#CyberAus_Assurance_Tests_Files_FileInspectorTests_GetPermissions_reports_set_mode
+  name: GetPermissions_reports_set_mode
+  nameWithType: FileInspectorTests.GetPermissions_reports_set_mode
+  fullName: CyberAus.Assurance.Tests.Files.FileInspectorTests.GetPermissions_reports_set_mode
+- uid: CyberAus.Assurance.Tests.Files.FileInspectorTests.GetPermissions_reports_symbolic_link*
+  commentId: Overload:CyberAus.Assurance.Tests.Files.FileInspectorTests.GetPermissions_reports_symbolic_link
+  href: CyberAus.Assurance.Tests.Files.FileInspectorTests.html#CyberAus_Assurance_Tests_Files_FileInspectorTests_GetPermissions_reports_symbolic_link
+  name: GetPermissions_reports_symbolic_link
+  nameWithType: FileInspectorTests.GetPermissions_reports_symbolic_link
+  fullName: CyberAus.Assurance.Tests.Files.FileInspectorTests.GetPermissions_reports_symbolic_link
+- uid: CyberAus.Assurance.Tests.Files.FileInspectorTests.GetOwnership_reports_current_account*
+  commentId: Overload:CyberAus.Assurance.Tests.Files.FileInspectorTests.GetOwnership_reports_current_account
+  href: CyberAus.Assurance.Tests.Files.FileInspectorTests.html#CyberAus_Assurance_Tests_Files_FileInspectorTests_GetOwnership_reports_current_account
+  name: GetOwnership_reports_current_account
+  nameWithType: FileInspectorTests.GetOwnership_reports_current_account
+  fullName: CyberAus.Assurance.Tests.Files.FileInspectorTests.GetOwnership_reports_current_account
+- uid: CyberAus.Assurance.Tests.Files.FileInspectorTests.Missing_path_fails_explicitly*
+  commentId: Overload:CyberAus.Assurance.Tests.Files.FileInspectorTests.Missing_path_fails_explicitly
+  href: CyberAus.Assurance.Tests.Files.FileInspectorTests.html#CyberAus_Assurance_Tests_Files_FileInspectorTests_Missing_path_fails_explicitly
+  name: Missing_path_fails_explicitly
+  nameWithType: FileInspectorTests.Missing_path_fails_explicitly
+  fullName: CyberAus.Assurance.Tests.Files.FileInspectorTests.Missing_path_fails_explicitly
+- uid: CyberAus.Assurance.Tests.Files.FileInspectorTests.GetEffectiveAccess_follows_operations_for_read_only_file*
+  commentId: Overload:CyberAus.Assurance.Tests.Files.FileInspectorTests.GetEffectiveAccess_follows_operations_for_read_only_file
+  href: CyberAus.Assurance.Tests.Files.FileInspectorTests.html#CyberAus_Assurance_Tests_Files_FileInspectorTests_GetEffectiveAccess_follows_operations_for_read_only_file
+  name: GetEffectiveAccess_follows_operations_for_read_only_file
+  nameWithType: FileInspectorTests.GetEffectiveAccess_follows_operations_for_read_only_file
+  fullName: CyberAus.Assurance.Tests.Files.FileInspectorTests.GetEffectiveAccess_follows_operations_for_read_only_file
+- uid: CyberAus.Assurance.Tests.Files.FileInspectorTests.GetEffectiveAccess_follows_operations_for_write_only_file*
+  commentId: Overload:CyberAus.Assurance.Tests.Files.FileInspectorTests.GetEffectiveAccess_follows_operations_for_write_only_file
+  href: CyberAus.Assurance.Tests.Files.FileInspectorTests.html#CyberAus_Assurance_Tests_Files_FileInspectorTests_GetEffectiveAccess_follows_operations_for_write_only_file
+  name: GetEffectiveAccess_follows_operations_for_write_only_file
+  nameWithType: FileInspectorTests.GetEffectiveAccess_follows_operations_for_write_only_file
+  fullName: CyberAus.Assurance.Tests.Files.FileInspectorTests.GetEffectiveAccess_follows_operations_for_write_only_file
+- uid: CyberAus.Assurance.Tests.Files.FileInspectorTests.GetEffectiveAccess_reports_execute_for_executable*
+  commentId: Overload:CyberAus.Assurance.Tests.Files.FileInspectorTests.GetEffectiveAccess_reports_execute_for_executable
+  href: CyberAus.Assurance.Tests.Files.FileInspectorTests.html#CyberAus_Assurance_Tests_Files_FileInspectorTests_GetEffectiveAccess_reports_execute_for_executable
+  name: GetEffectiveAccess_reports_execute_for_executable
+  nameWithType: FileInspectorTests.GetEffectiveAccess_reports_execute_for_executable
+  fullName: CyberAus.Assurance.Tests.Files.FileInspectorTests.GetEffectiveAccess_reports_execute_for_executable
+- uid: CyberAus.Assurance.Tests.Files.FileInspectorTests.GetEffectiveAccess_denies_owner_when_only_group_and_other_may_read*
+  commentId: Overload:CyberAus.Assurance.Tests.Files.FileInspectorTests.GetEffectiveAccess_denies_owner_when_only_group_and_other_may_read
+  href: CyberAus.Assurance.Tests.Files.FileInspectorTests.html#CyberAus_Assurance_Tests_Files_FileInspectorTests_GetEffectiveAccess_denies_owner_when_only_group_and_other_may_read
+  name: GetEffectiveAccess_denies_owner_when_only_group_and_other_may_read
+  nameWithType: FileInspectorTests.GetEffectiveAccess_denies_owner_when_only_group_and_other_may_read
+  fullName: CyberAus.Assurance.Tests.Files.FileInspectorTests.GetEffectiveAccess_denies_owner_when_only_group_and_other_may_read
+- uid: CyberAus.Assurance.Tests.Files.FileInspectorTests.GetEffectiveAccess_reports_directory_denials*
+  commentId: Overload:CyberAus.Assurance.Tests.Files.FileInspectorTests.GetEffectiveAccess_reports_directory_denials
+  href: CyberAus.Assurance.Tests.Files.FileInspectorTests.html#CyberAus_Assurance_Tests_Files_FileInspectorTests_GetEffectiveAccess_reports_directory_denials
+  name: GetEffectiveAccess_reports_directory_denials
+  nameWithType: FileInspectorTests.GetEffectiveAccess_reports_directory_denials
+  fullName: CyberAus.Assurance.Tests.Files.FileInspectorTests.GetEffectiveAccess_reports_directory_denials
+- uid: CyberAus.Assurance.Tests.Files.FileInspectorTests.GetEffectiveAccess_in_inaccessible_directory_is_not_affirmative*
+  commentId: Overload:CyberAus.Assurance.Tests.Files.FileInspectorTests.GetEffectiveAccess_in_inaccessible_directory_is_not_affirmative
+  href: CyberAus.Assurance.Tests.Files.FileInspectorTests.html#CyberAus_Assurance_Tests_Files_FileInspectorTests_GetEffectiveAccess_in_inaccessible_directory_is_not_affirmative
+  name: GetEffectiveAccess_in_inaccessible_directory_is_not_affirmative
+  nameWithType: FileInspectorTests.GetEffectiveAccess_in_inaccessible_directory_is_not_affirmative
+  fullName: CyberAus.Assurance.Tests.Files.FileInspectorTests.GetEffectiveAccess_in_inaccessible_directory_is_not_affirmative

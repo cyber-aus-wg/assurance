@@ -1,0 +1,62 @@
+### YamlMime:TableOfContent
+items:
+- uid: CyberAus.Assurance.Tests.Certificates
+  name: CyberAus.Assurance.Tests.Certificates
+  type: Namespace
+  items:
+  - uid: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests
+    name: CertificateFixtureTests
+    type: Class
+  - uid: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests
+    name: CertificateInspectorTests
+    type: Class
+  - uid: CyberAus.Assurance.Tests.Certificates.CertificateObservationTests
+    name: CertificateObservationTests
+    type: Class
+- uid: CyberAus.Assurance.Tests.Containers
+  name: CyberAus.Assurance.Tests.Containers
+  type: Namespace
+  items:
+  - uid: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests
+    name: ContainerInspectorTests
+    type: Class
+  - uid: CyberAus.Assurance.Tests.Containers.ContainerObservationTests
+    name: ContainerObservationTests
+    type: Class
+- uid: CyberAus.Assurance.Tests.Files
+  name: CyberAus.Assurance.Tests.Files
+  type: Namespace
+  items:
+  - uid: CyberAus.Assurance.Tests.Files.FileInspectorTests
+    name: FileInspectorTests
+    type: Class
+  - uid: CyberAus.Assurance.Tests.Files.FileObservationTests
+    name: FileObservationTests
+    type: Class
+- uid: CyberAus.Assurance.Tests.Processes
+  name: CyberAus.Assurance.Tests.Processes
+  type: Namespace
+  items:
+  - uid: CyberAus.Assurance.Tests.Processes.ProcessIdentityTests
+    name: ProcessIdentityTests
+    type: Class
+  - uid: CyberAus.Assurance.Tests.Processes.ProcessInspectorTests
+    name: ProcessInspectorTests
+    type: Class
+- uid: CyberAus.Assurance.Tests.Verification
+  name: CyberAus.Assurance.Tests.Verification
+  type: Namespace
+  items:
+  - uid: CyberAus.Assurance.Tests.Verification.CanaryTests
+    name: CanaryTests
+    type: Class
+  - uid: CyberAus.Assurance.Tests.Verification.ConditionTests
+    name: ConditionTests
+    type: Class
+  - uid: CyberAus.Assurance.Tests.Verification.CoverageComparerTests
+    name: CoverageComparerTests
+    type: Class
+  - uid: CyberAus.Assurance.Tests.Verification.CoverageComparisonTests
+    name: CoverageComparisonTests
+    type: Class
+memberLayout: SamePage

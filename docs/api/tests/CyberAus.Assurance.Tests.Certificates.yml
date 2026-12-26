@@ -1,0 +1,37 @@
+### YamlMime:ManagedReference
+items:
+- uid: CyberAus.Assurance.Tests.Certificates
+  commentId: N:CyberAus.Assurance.Tests.Certificates
+  id: CyberAus.Assurance.Tests.Certificates
+  children:
+  - CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests
+  - CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests
+  - CyberAus.Assurance.Tests.Certificates.CertificateObservationTests
+  langs:
+  - csharp
+  - vb
+  name: CyberAus.Assurance.Tests.Certificates
+  nameWithType: CyberAus.Assurance.Tests.Certificates
+  fullName: CyberAus.Assurance.Tests.Certificates
+  type: Namespace
+  assemblies:
+  - CyberAus.Assurance.Tests
+references:
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests
+  commentId: T:CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests
+  href: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests.html
+  name: CertificateFixtureTests
+  nameWithType: CertificateFixtureTests
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateFixtureTests
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests
+  commentId: T:CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests
+  href: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests.html
+  name: CertificateInspectorTests
+  nameWithType: CertificateInspectorTests
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateInspectorTests
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateObservationTests
+  commentId: T:CyberAus.Assurance.Tests.Certificates.CertificateObservationTests
+  href: CyberAus.Assurance.Tests.Certificates.CertificateObservationTests.html
+  name: CertificateObservationTests
+  nameWithType: CertificateObservationTests
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateObservationTests

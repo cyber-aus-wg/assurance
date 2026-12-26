@@ -1,0 +1,893 @@
+### YamlMime:ManagedReference
+items:
+- uid: CyberAus.Assurance.Containers.ContainerSecurity
+  commentId: T:CyberAus.Assurance.Containers.ContainerSecurity
+  id: ContainerSecurity
+  parent: CyberAus.Assurance.Containers
+  children:
+  - CyberAus.Assurance.Containers.ContainerSecurity.#ctor(System.Boolean,System.Boolean,System.Boolean,System.Collections.Generic.IReadOnlyList{System.String},System.Collections.Generic.IReadOnlyList{System.String},System.Collections.Generic.IReadOnlyList{System.String},System.Boolean,System.Boolean)
+  - CyberAus.Assurance.Containers.ContainerSecurity.AddedCapabilities
+  - CyberAus.Assurance.Containers.ContainerSecurity.DroppedCapabilities
+  - CyberAus.Assurance.Containers.ContainerSecurity.Equals(CyberAus.Assurance.Containers.ContainerSecurity)
+  - CyberAus.Assurance.Containers.ContainerSecurity.GetHashCode
+  - CyberAus.Assurance.Containers.ContainerSecurity.HasReadOnlyRootFilesystem
+  - CyberAus.Assurance.Containers.ContainerSecurity.IsPrivileged
+  - CyberAus.Assurance.Containers.ContainerSecurity.PreventsPrivilegeEscalation
+  - CyberAus.Assurance.Containers.ContainerSecurity.SecurityOptions
+  - CyberAus.Assurance.Containers.ContainerSecurity.UsesHostNetwork
+  - CyberAus.Assurance.Containers.ContainerSecurity.UsesHostProcessNamespace
+  langs:
+  - csharp
+  - vb
+  name: ContainerSecurity
+  nameWithType: ContainerSecurity
+  fullName: CyberAus.Assurance.Containers.ContainerSecurity
+  type: Class
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Containers
+  summary: Security settings observed for a container.
+  example: []
+  syntax:
+    content: 'public sealed record ContainerSecurity : IEquatable<ContainerSecurity>'
+    content.vb: Public NotInheritable Class ContainerSecurity Implements IEquatable(Of ContainerSecurity)
+  inheritance:
+  - System.Object
+  implements:
+  - System.IEquatable{CyberAus.Assurance.Containers.ContainerSecurity}
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: CyberAus.Assurance.Containers.ContainerSecurity.#ctor(System.Boolean,System.Boolean,System.Boolean,System.Collections.Generic.IReadOnlyList{System.String},System.Collections.Generic.IReadOnlyList{System.String},System.Collections.Generic.IReadOnlyList{System.String},System.Boolean,System.Boolean)
+  commentId: M:CyberAus.Assurance.Containers.ContainerSecurity.#ctor(System.Boolean,System.Boolean,System.Boolean,System.Collections.Generic.IReadOnlyList{System.String},System.Collections.Generic.IReadOnlyList{System.String},System.Collections.Generic.IReadOnlyList{System.String},System.Boolean,System.Boolean)
+  id: '#ctor(System.Boolean,System.Boolean,System.Boolean,System.Collections.Generic.IReadOnlyList{System.String},System.Collections.Generic.IReadOnlyList{System.String},System.Collections.Generic.IReadOnlyList{System.String},System.Boolean,System.Boolean)'
+  parent: CyberAus.Assurance.Containers.ContainerSecurity
+  langs:
+  - csharp
+  - vb
+  name: ContainerSecurity(bool, bool, bool, IReadOnlyList<string>, IReadOnlyList<string>, IReadOnlyList<string>, bool, bool)
+  nameWithType: ContainerSecurity.ContainerSecurity(bool, bool, bool, IReadOnlyList<string>, IReadOnlyList<string>, IReadOnlyList<string>, bool, bool)
+  fullName: CyberAus.Assurance.Containers.ContainerSecurity.ContainerSecurity(bool, bool, bool, System.Collections.Generic.IReadOnlyList<string>, System.Collections.Generic.IReadOnlyList<string>, System.Collections.Generic.IReadOnlyList<string>, bool, bool)
+  type: Constructor
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Containers
+  summary: Initializes a new instance of the <xref href="CyberAus.Assurance.Containers.ContainerSecurity" data-throw-if-not-resolved="false"></xref> class.
+  example: []
+  syntax:
+    content: public ContainerSecurity(bool isPrivileged, bool hasReadOnlyRootFilesystem, bool preventsPrivilegeEscalation, IReadOnlyList<string> addedCapabilities, IReadOnlyList<string> droppedCapabilities, IReadOnlyList<string> securityOptions, bool usesHostNetwork, bool usesHostProcessNamespace)
+    parameters:
+    - id: isPrivileged
+      type: System.Boolean
+      description: Privileged execution setting.
+    - id: hasReadOnlyRootFilesystem
+      type: System.Boolean
+      description: Root filesystem write restriction.
+    - id: preventsPrivilegeEscalation
+      type: System.Boolean
+      description: Observed no-new-privileges setting.
+    - id: addedCapabilities
+      type: System.Collections.Generic.IReadOnlyList{System.String}
+      description: Explicit capability additions.
+    - id: droppedCapabilities
+      type: System.Collections.Generic.IReadOnlyList{System.String}
+      description: Explicit capability removals.
+    - id: securityOptions
+      type: System.Collections.Generic.IReadOnlyList{System.String}
+      description: Applied security options.
+    - id: usesHostNetwork
+      type: System.Boolean
+      description: Whether the host network namespace is shared.
+    - id: usesHostProcessNamespace
+      type: System.Boolean
+      description: Whether the host process namespace is shared.
+    content.vb: Public Sub New(isPrivileged As Boolean, hasReadOnlyRootFilesystem As Boolean, preventsPrivilegeEscalation As Boolean, addedCapabilities As IReadOnlyList(Of String), droppedCapabilities As IReadOnlyList(Of String), securityOptions As IReadOnlyList(Of String), usesHostNetwork As Boolean, usesHostProcessNamespace As Boolean)
+  overload: CyberAus.Assurance.Containers.ContainerSecurity.#ctor*
+  exceptions:
+  - type: System.ArgumentNullException
+    commentId: T:System.ArgumentNullException
+    description: A collection argument is null.
+  nameWithType.vb: ContainerSecurity.New(Boolean, Boolean, Boolean, IReadOnlyList(Of String), IReadOnlyList(Of String), IReadOnlyList(Of String), Boolean, Boolean)
+  fullName.vb: CyberAus.Assurance.Containers.ContainerSecurity.New(Boolean, Boolean, Boolean, System.Collections.Generic.IReadOnlyList(Of String), System.Collections.Generic.IReadOnlyList(Of String), System.Collections.Generic.IReadOnlyList(Of String), Boolean, Boolean)
+  name.vb: New(Boolean, Boolean, Boolean, IReadOnlyList(Of String), IReadOnlyList(Of String), IReadOnlyList(Of String), Boolean, Boolean)
+- uid: CyberAus.Assurance.Containers.ContainerSecurity.IsPrivileged
+  commentId: P:CyberAus.Assurance.Containers.ContainerSecurity.IsPrivileged
+  id: IsPrivileged
+  parent: CyberAus.Assurance.Containers.ContainerSecurity
+  langs:
+  - csharp
+  - vb
+  name: IsPrivileged
+  nameWithType: ContainerSecurity.IsPrivileged
+  fullName: CyberAus.Assurance.Containers.ContainerSecurity.IsPrivileged
+  type: Property
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Containers
+  summary: Gets the privileged execution setting.
+  example: []
+  syntax:
+    content: public bool IsPrivileged { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property IsPrivileged As Boolean
+  overload: CyberAus.Assurance.Containers.ContainerSecurity.IsPrivileged*
+- uid: CyberAus.Assurance.Containers.ContainerSecurity.HasReadOnlyRootFilesystem
+  commentId: P:CyberAus.Assurance.Containers.ContainerSecurity.HasReadOnlyRootFilesystem
+  id: HasReadOnlyRootFilesystem
+  parent: CyberAus.Assurance.Containers.ContainerSecurity
+  langs:
+  - csharp
+  - vb
+  name: HasReadOnlyRootFilesystem
+  nameWithType: ContainerSecurity.HasReadOnlyRootFilesystem
+  fullName: CyberAus.Assurance.Containers.ContainerSecurity.HasReadOnlyRootFilesystem
+  type: Property
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Containers
+  summary: Gets the root filesystem write restriction.
+  example: []
+  syntax:
+    content: public bool HasReadOnlyRootFilesystem { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property HasReadOnlyRootFilesystem As Boolean
+  overload: CyberAus.Assurance.Containers.ContainerSecurity.HasReadOnlyRootFilesystem*
+- uid: CyberAus.Assurance.Containers.ContainerSecurity.PreventsPrivilegeEscalation
+  commentId: P:CyberAus.Assurance.Containers.ContainerSecurity.PreventsPrivilegeEscalation
+  id: PreventsPrivilegeEscalation
+  parent: CyberAus.Assurance.Containers.ContainerSecurity
+  langs:
+  - csharp
+  - vb
+  name: PreventsPrivilegeEscalation
+  nameWithType: ContainerSecurity.PreventsPrivilegeEscalation
+  fullName: CyberAus.Assurance.Containers.ContainerSecurity.PreventsPrivilegeEscalation
+  type: Property
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Containers
+  summary: Gets the observed no-new-privileges setting.
+  example: []
+  syntax:
+    content: public bool PreventsPrivilegeEscalation { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property PreventsPrivilegeEscalation As Boolean
+  overload: CyberAus.Assurance.Containers.ContainerSecurity.PreventsPrivilegeEscalation*
+- uid: CyberAus.Assurance.Containers.ContainerSecurity.AddedCapabilities
+  commentId: P:CyberAus.Assurance.Containers.ContainerSecurity.AddedCapabilities
+  id: AddedCapabilities
+  parent: CyberAus.Assurance.Containers.ContainerSecurity
+  langs:
+  - csharp
+  - vb
+  name: AddedCapabilities
+  nameWithType: ContainerSecurity.AddedCapabilities
+  fullName: CyberAus.Assurance.Containers.ContainerSecurity.AddedCapabilities
+  type: Property
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Containers
+  summary: Gets the explicit capability additions.
+  example: []
+  syntax:
+    content: public IReadOnlyList<string> AddedCapabilities { get; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IReadOnlyList{System.String}
+    content.vb: Public ReadOnly Property AddedCapabilities As IReadOnlyList(Of String)
+  overload: CyberAus.Assurance.Containers.ContainerSecurity.AddedCapabilities*
+- uid: CyberAus.Assurance.Containers.ContainerSecurity.DroppedCapabilities
+  commentId: P:CyberAus.Assurance.Containers.ContainerSecurity.DroppedCapabilities
+  id: DroppedCapabilities
+  parent: CyberAus.Assurance.Containers.ContainerSecurity
+  langs:
+  - csharp
+  - vb
+  name: DroppedCapabilities
+  nameWithType: ContainerSecurity.DroppedCapabilities
+  fullName: CyberAus.Assurance.Containers.ContainerSecurity.DroppedCapabilities
+  type: Property
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Containers
+  summary: Gets the explicit capability removals.
+  example: []
+  syntax:
+    content: public IReadOnlyList<string> DroppedCapabilities { get; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IReadOnlyList{System.String}
+    content.vb: Public ReadOnly Property DroppedCapabilities As IReadOnlyList(Of String)
+  overload: CyberAus.Assurance.Containers.ContainerSecurity.DroppedCapabilities*
+- uid: CyberAus.Assurance.Containers.ContainerSecurity.SecurityOptions
+  commentId: P:CyberAus.Assurance.Containers.ContainerSecurity.SecurityOptions
+  id: SecurityOptions
+  parent: CyberAus.Assurance.Containers.ContainerSecurity
+  langs:
+  - csharp
+  - vb
+  name: SecurityOptions
+  nameWithType: ContainerSecurity.SecurityOptions
+  fullName: CyberAus.Assurance.Containers.ContainerSecurity.SecurityOptions
+  type: Property
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Containers
+  summary: Gets the applied security options.
+  example: []
+  syntax:
+    content: public IReadOnlyList<string> SecurityOptions { get; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IReadOnlyList{System.String}
+    content.vb: Public ReadOnly Property SecurityOptions As IReadOnlyList(Of String)
+  overload: CyberAus.Assurance.Containers.ContainerSecurity.SecurityOptions*
+- uid: CyberAus.Assurance.Containers.ContainerSecurity.UsesHostNetwork
+  commentId: P:CyberAus.Assurance.Containers.ContainerSecurity.UsesHostNetwork
+  id: UsesHostNetwork
+  parent: CyberAus.Assurance.Containers.ContainerSecurity
+  langs:
+  - csharp
+  - vb
+  name: UsesHostNetwork
+  nameWithType: ContainerSecurity.UsesHostNetwork
+  fullName: CyberAus.Assurance.Containers.ContainerSecurity.UsesHostNetwork
+  type: Property
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Containers
+  summary: Gets whether the host network namespace is shared.
+  example: []
+  syntax:
+    content: public bool UsesHostNetwork { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property UsesHostNetwork As Boolean
+  overload: CyberAus.Assurance.Containers.ContainerSecurity.UsesHostNetwork*
+- uid: CyberAus.Assurance.Containers.ContainerSecurity.UsesHostProcessNamespace
+  commentId: P:CyberAus.Assurance.Containers.ContainerSecurity.UsesHostProcessNamespace
+  id: UsesHostProcessNamespace
+  parent: CyberAus.Assurance.Containers.ContainerSecurity
+  langs:
+  - csharp
+  - vb
+  name: UsesHostProcessNamespace
+  nameWithType: ContainerSecurity.UsesHostProcessNamespace
+  fullName: CyberAus.Assurance.Containers.ContainerSecurity.UsesHostProcessNamespace
+  type: Property
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Containers
+  summary: Gets whether the host process namespace is shared.
+  example: []
+  syntax:
+    content: public bool UsesHostProcessNamespace { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property UsesHostProcessNamespace As Boolean
+  overload: CyberAus.Assurance.Containers.ContainerSecurity.UsesHostProcessNamespace*
+- uid: CyberAus.Assurance.Containers.ContainerSecurity.Equals(CyberAus.Assurance.Containers.ContainerSecurity)
+  commentId: M:CyberAus.Assurance.Containers.ContainerSecurity.Equals(CyberAus.Assurance.Containers.ContainerSecurity)
+  id: Equals(CyberAus.Assurance.Containers.ContainerSecurity)
+  parent: CyberAus.Assurance.Containers.ContainerSecurity
+  langs:
+  - csharp
+  - vb
+  name: Equals(ContainerSecurity?)
+  nameWithType: ContainerSecurity.Equals(ContainerSecurity?)
+  fullName: CyberAus.Assurance.Containers.ContainerSecurity.Equals(CyberAus.Assurance.Containers.ContainerSecurity?)
+  type: Method
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Containers
+  summary: Determines whether another security observation has the same values.
+  example: []
+  syntax:
+    content: public bool Equals(ContainerSecurity? other)
+    parameters:
+    - id: other
+      type: CyberAus.Assurance.Containers.ContainerSecurity
+      description: Observation to compare.
+    return:
+      type: System.Boolean
+      description: <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> when all values, including lists, are equal.
+    content.vb: Public Function Equals(other As ContainerSecurity) As Boolean
+  overload: CyberAus.Assurance.Containers.ContainerSecurity.Equals*
+  implements:
+  - System.IEquatable{CyberAus.Assurance.Containers.ContainerSecurity}.Equals(CyberAus.Assurance.Containers.ContainerSecurity)
+  nameWithType.vb: ContainerSecurity.Equals(ContainerSecurity)
+  fullName.vb: CyberAus.Assurance.Containers.ContainerSecurity.Equals(CyberAus.Assurance.Containers.ContainerSecurity)
+  name.vb: Equals(ContainerSecurity)
+- uid: CyberAus.Assurance.Containers.ContainerSecurity.GetHashCode
+  commentId: M:CyberAus.Assurance.Containers.ContainerSecurity.GetHashCode
+  id: GetHashCode
+  parent: CyberAus.Assurance.Containers.ContainerSecurity
+  langs:
+  - csharp
+  - vb
+  name: GetHashCode()
+  nameWithType: ContainerSecurity.GetHashCode()
+  fullName: CyberAus.Assurance.Containers.ContainerSecurity.GetHashCode()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Containers
+  summary: Returns a hash code consistent with value equality.
+  example: []
+  syntax:
+    content: public override int GetHashCode()
+    return:
+      type: System.Int32
+      description: A hash code for this observation.
+    content.vb: Public Overrides Function GetHashCode() As Integer
+  overridden: System.Object.GetHashCode
+  overload: CyberAus.Assurance.Containers.ContainerSecurity.GetHashCode*
+references:
+- uid: CyberAus.Assurance.Containers
+  commentId: N:CyberAus.Assurance.Containers
+  name: CyberAus.Assurance.Containers
+  nameWithType: CyberAus.Assurance.Containers
+  fullName: CyberAus.Assurance.Containers
+  spec.csharp:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Containers
+    name: Containers
+  spec.vb:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Containers
+    name: Containers
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.IEquatable{CyberAus.Assurance.Containers.ContainerSecurity}
+  commentId: T:System.IEquatable{CyberAus.Assurance.Containers.ContainerSecurity}
+  parent: System
+  definition: System.IEquatable`1
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<ContainerSecurity>
+  nameWithType: IEquatable<ContainerSecurity>
+  fullName: System.IEquatable<CyberAus.Assurance.Containers.ContainerSecurity>
+  nameWithType.vb: IEquatable(Of ContainerSecurity)
+  fullName.vb: System.IEquatable(Of CyberAus.Assurance.Containers.ContainerSecurity)
+  name.vb: IEquatable(Of ContainerSecurity)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - uid: CyberAus.Assurance.Containers.ContainerSecurity
+    name: ContainerSecurity
+    href: CyberAus.Assurance.Containers.ContainerSecurity.html
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: CyberAus.Assurance.Containers.ContainerSecurity
+    name: ContainerSecurity
+    href: CyberAus.Assurance.Containers.ContainerSecurity.html
+  - name: )
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.IEquatable`1
+  commentId: T:System.IEquatable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<T>
+  nameWithType: IEquatable<T>
+  fullName: System.IEquatable<T>
+  nameWithType.vb: IEquatable(Of T)
+  fullName.vb: System.IEquatable(Of T)
+  name.vb: IEquatable(Of T)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: CyberAus.Assurance.Containers.ContainerSecurity
+  commentId: T:CyberAus.Assurance.Containers.ContainerSecurity
+  parent: CyberAus.Assurance.Containers
+  href: CyberAus.Assurance.Containers.ContainerSecurity.html
+  name: ContainerSecurity
+  nameWithType: ContainerSecurity
+  fullName: CyberAus.Assurance.Containers.ContainerSecurity
+- uid: System.ArgumentNullException
+  commentId: T:System.ArgumentNullException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.argumentnullexception
+  name: ArgumentNullException
+  nameWithType: ArgumentNullException
+  fullName: System.ArgumentNullException
+- uid: CyberAus.Assurance.Containers.ContainerSecurity.#ctor*
+  commentId: Overload:CyberAus.Assurance.Containers.ContainerSecurity.#ctor
+  href: CyberAus.Assurance.Containers.ContainerSecurity.html#CyberAus_Assurance_Containers_ContainerSecurity__ctor_System_Boolean_System_Boolean_System_Boolean_System_Collections_Generic_IReadOnlyList_System_String__System_Collections_Generic_IReadOnlyList_System_String__System_Collections_Generic_IReadOnlyList_System_String__System_Boolean_System_Boolean_
+  name: ContainerSecurity
+  nameWithType: ContainerSecurity.ContainerSecurity
+  fullName: CyberAus.Assurance.Containers.ContainerSecurity.ContainerSecurity
+  nameWithType.vb: ContainerSecurity.New
+  fullName.vb: CyberAus.Assurance.Containers.ContainerSecurity.New
+  name.vb: New
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: System.Collections.Generic.IReadOnlyList{System.String}
+  commentId: T:System.Collections.Generic.IReadOnlyList{System.String}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<string>
+  nameWithType: IReadOnlyList<string>
+  fullName: System.Collections.Generic.IReadOnlyList<string>
+  nameWithType.vb: IReadOnlyList(Of String)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of String)
+  name.vb: IReadOnlyList(Of String)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: System.Collections.Generic.IReadOnlyList`1
+  commentId: T:System.Collections.Generic.IReadOnlyList`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<T>
+  nameWithType: IReadOnlyList<T>
+  fullName: System.Collections.Generic.IReadOnlyList<T>
+  nameWithType.vb: IReadOnlyList(Of T)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of T)
+  name.vb: IReadOnlyList(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: CyberAus.Assurance.Containers.ContainerSecurity.IsPrivileged*
+  commentId: Overload:CyberAus.Assurance.Containers.ContainerSecurity.IsPrivileged
+  href: CyberAus.Assurance.Containers.ContainerSecurity.html#CyberAus_Assurance_Containers_ContainerSecurity_IsPrivileged
+  name: IsPrivileged
+  nameWithType: ContainerSecurity.IsPrivileged
+  fullName: CyberAus.Assurance.Containers.ContainerSecurity.IsPrivileged
+- uid: CyberAus.Assurance.Containers.ContainerSecurity.HasReadOnlyRootFilesystem*
+  commentId: Overload:CyberAus.Assurance.Containers.ContainerSecurity.HasReadOnlyRootFilesystem
+  href: CyberAus.Assurance.Containers.ContainerSecurity.html#CyberAus_Assurance_Containers_ContainerSecurity_HasReadOnlyRootFilesystem
+  name: HasReadOnlyRootFilesystem
+  nameWithType: ContainerSecurity.HasReadOnlyRootFilesystem
+  fullName: CyberAus.Assurance.Containers.ContainerSecurity.HasReadOnlyRootFilesystem
+- uid: CyberAus.Assurance.Containers.ContainerSecurity.PreventsPrivilegeEscalation*
+  commentId: Overload:CyberAus.Assurance.Containers.ContainerSecurity.PreventsPrivilegeEscalation
+  href: CyberAus.Assurance.Containers.ContainerSecurity.html#CyberAus_Assurance_Containers_ContainerSecurity_PreventsPrivilegeEscalation
+  name: PreventsPrivilegeEscalation
+  nameWithType: ContainerSecurity.PreventsPrivilegeEscalation
+  fullName: CyberAus.Assurance.Containers.ContainerSecurity.PreventsPrivilegeEscalation
+- uid: CyberAus.Assurance.Containers.ContainerSecurity.AddedCapabilities*
+  commentId: Overload:CyberAus.Assurance.Containers.ContainerSecurity.AddedCapabilities
+  href: CyberAus.Assurance.Containers.ContainerSecurity.html#CyberAus_Assurance_Containers_ContainerSecurity_AddedCapabilities
+  name: AddedCapabilities
+  nameWithType: ContainerSecurity.AddedCapabilities
+  fullName: CyberAus.Assurance.Containers.ContainerSecurity.AddedCapabilities
+- uid: CyberAus.Assurance.Containers.ContainerSecurity.DroppedCapabilities*
+  commentId: Overload:CyberAus.Assurance.Containers.ContainerSecurity.DroppedCapabilities
+  href: CyberAus.Assurance.Containers.ContainerSecurity.html#CyberAus_Assurance_Containers_ContainerSecurity_DroppedCapabilities
+  name: DroppedCapabilities
+  nameWithType: ContainerSecurity.DroppedCapabilities
+  fullName: CyberAus.Assurance.Containers.ContainerSecurity.DroppedCapabilities
+- uid: CyberAus.Assurance.Containers.ContainerSecurity.SecurityOptions*
+  commentId: Overload:CyberAus.Assurance.Containers.ContainerSecurity.SecurityOptions
+  href: CyberAus.Assurance.Containers.ContainerSecurity.html#CyberAus_Assurance_Containers_ContainerSecurity_SecurityOptions
+  name: SecurityOptions
+  nameWithType: ContainerSecurity.SecurityOptions
+  fullName: CyberAus.Assurance.Containers.ContainerSecurity.SecurityOptions
+- uid: CyberAus.Assurance.Containers.ContainerSecurity.UsesHostNetwork*
+  commentId: Overload:CyberAus.Assurance.Containers.ContainerSecurity.UsesHostNetwork
+  href: CyberAus.Assurance.Containers.ContainerSecurity.html#CyberAus_Assurance_Containers_ContainerSecurity_UsesHostNetwork
+  name: UsesHostNetwork
+  nameWithType: ContainerSecurity.UsesHostNetwork
+  fullName: CyberAus.Assurance.Containers.ContainerSecurity.UsesHostNetwork
+- uid: CyberAus.Assurance.Containers.ContainerSecurity.UsesHostProcessNamespace*
+  commentId: Overload:CyberAus.Assurance.Containers.ContainerSecurity.UsesHostProcessNamespace
+  href: CyberAus.Assurance.Containers.ContainerSecurity.html#CyberAus_Assurance_Containers_ContainerSecurity_UsesHostProcessNamespace
+  name: UsesHostProcessNamespace
+  nameWithType: ContainerSecurity.UsesHostProcessNamespace
+  fullName: CyberAus.Assurance.Containers.ContainerSecurity.UsesHostProcessNamespace
+- uid: CyberAus.Assurance.Containers.ContainerSecurity.Equals*
+  commentId: Overload:CyberAus.Assurance.Containers.ContainerSecurity.Equals
+  href: CyberAus.Assurance.Containers.ContainerSecurity.html#CyberAus_Assurance_Containers_ContainerSecurity_Equals_CyberAus_Assurance_Containers_ContainerSecurity_
+  name: Equals
+  nameWithType: ContainerSecurity.Equals
+  fullName: CyberAus.Assurance.Containers.ContainerSecurity.Equals
+- uid: System.IEquatable{CyberAus.Assurance.Containers.ContainerSecurity}.Equals(CyberAus.Assurance.Containers.ContainerSecurity)
+  commentId: M:System.IEquatable{CyberAus.Assurance.Containers.ContainerSecurity}.Equals(CyberAus.Assurance.Containers.ContainerSecurity)
+  parent: System.IEquatable{CyberAus.Assurance.Containers.ContainerSecurity}
+  definition: System.IEquatable`1.Equals(`0)
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1.equals
+  name: Equals(ContainerSecurity)
+  nameWithType: IEquatable<ContainerSecurity>.Equals(ContainerSecurity)
+  fullName: System.IEquatable<CyberAus.Assurance.Containers.ContainerSecurity>.Equals(CyberAus.Assurance.Containers.ContainerSecurity)
+  nameWithType.vb: IEquatable(Of ContainerSecurity).Equals(ContainerSecurity)
+  fullName.vb: System.IEquatable(Of CyberAus.Assurance.Containers.ContainerSecurity).Equals(CyberAus.Assurance.Containers.ContainerSecurity)
+  spec.csharp:
+  - uid: System.IEquatable{CyberAus.Assurance.Containers.ContainerSecurity}.Equals(CyberAus.Assurance.Containers.ContainerSecurity)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1.equals
+  - name: (
+  - uid: CyberAus.Assurance.Containers.ContainerSecurity
+    name: ContainerSecurity
+    href: CyberAus.Assurance.Containers.ContainerSecurity.html
+  - name: )
+  spec.vb:
+  - uid: System.IEquatable{CyberAus.Assurance.Containers.ContainerSecurity}.Equals(CyberAus.Assurance.Containers.ContainerSecurity)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1.equals
+  - name: (
+  - uid: CyberAus.Assurance.Containers.ContainerSecurity
+    name: ContainerSecurity
+    href: CyberAus.Assurance.Containers.ContainerSecurity.html
+  - name: )
+- uid: System.IEquatable`1.Equals(`0)
+  commentId: M:System.IEquatable`1.Equals(`0)
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1.equals
+  name: Equals(T)
+  nameWithType: IEquatable<T>.Equals(T)
+  fullName: System.IEquatable<T>.Equals(T)
+  nameWithType.vb: IEquatable(Of T).Equals(T)
+  fullName.vb: System.IEquatable(Of T).Equals(T)
+  spec.csharp:
+  - uid: System.IEquatable`1.Equals(`0)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1.equals
+  - name: (
+  - name: T
+  - name: )
+  spec.vb:
+  - uid: System.IEquatable`1.Equals(`0)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1.equals
+  - name: (
+  - name: T
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: CyberAus.Assurance.Containers.ContainerSecurity.GetHashCode*
+  commentId: Overload:CyberAus.Assurance.Containers.ContainerSecurity.GetHashCode
+  href: CyberAus.Assurance.Containers.ContainerSecurity.html#CyberAus_Assurance_Containers_ContainerSecurity_GetHashCode
+  name: GetHashCode
+  nameWithType: ContainerSecurity.GetHashCode
+  fullName: CyberAus.Assurance.Containers.ContainerSecurity.GetHashCode
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer

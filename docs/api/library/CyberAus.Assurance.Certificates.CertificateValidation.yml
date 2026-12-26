@@ -1,0 +1,878 @@
+### YamlMime:ManagedReference
+items:
+- uid: CyberAus.Assurance.Certificates.CertificateValidation
+  commentId: T:CyberAus.Assurance.Certificates.CertificateValidation
+  id: CertificateValidation
+  parent: CyberAus.Assurance.Certificates
+  children:
+  - CyberAus.Assurance.Certificates.CertificateValidation.#ctor(System.Boolean,System.Boolean,System.Boolean,System.Boolean,System.Net.Security.SslPolicyErrors,System.Collections.Generic.IReadOnlyList{System.Security.Cryptography.X509Certificates.X509ChainStatus})
+  - CyberAus.Assurance.Certificates.CertificateValidation.ChainStatus
+  - CyberAus.Assurance.Certificates.CertificateValidation.Equals(CyberAus.Assurance.Certificates.CertificateValidation)
+  - CyberAus.Assurance.Certificates.CertificateValidation.Errors
+  - CyberAus.Assurance.Certificates.CertificateValidation.GetHashCode
+  - CyberAus.Assurance.Certificates.CertificateValidation.IsExpired
+  - CyberAus.Assurance.Certificates.CertificateValidation.IsNotYetValid
+  - CyberAus.Assurance.Certificates.CertificateValidation.IsTrusted
+  - CyberAus.Assurance.Certificates.CertificateValidation.MatchesHostname
+  langs:
+  - csharp
+  - vb
+  name: CertificateValidation
+  nameWithType: CertificateValidation
+  fullName: CyberAus.Assurance.Certificates.CertificateValidation
+  type: Class
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Certificates
+  summary: The result of validating a certificate against a policy.
+  remarks: >-
+    Each condition is reported independently: trust, expiry, future
+
+    validity, hostname matching, TLS policy errors and chain status never
+
+    imply one another.
+  example: []
+  syntax:
+    content: 'public sealed record CertificateValidation : IEquatable<CertificateValidation>'
+    content.vb: Public NotInheritable Class CertificateValidation Implements IEquatable(Of CertificateValidation)
+  inheritance:
+  - System.Object
+  implements:
+  - System.IEquatable{CyberAus.Assurance.Certificates.CertificateValidation}
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: CyberAus.Assurance.Certificates.CertificateValidation.#ctor(System.Boolean,System.Boolean,System.Boolean,System.Boolean,System.Net.Security.SslPolicyErrors,System.Collections.Generic.IReadOnlyList{System.Security.Cryptography.X509Certificates.X509ChainStatus})
+  commentId: M:CyberAus.Assurance.Certificates.CertificateValidation.#ctor(System.Boolean,System.Boolean,System.Boolean,System.Boolean,System.Net.Security.SslPolicyErrors,System.Collections.Generic.IReadOnlyList{System.Security.Cryptography.X509Certificates.X509ChainStatus})
+  id: '#ctor(System.Boolean,System.Boolean,System.Boolean,System.Boolean,System.Net.Security.SslPolicyErrors,System.Collections.Generic.IReadOnlyList{System.Security.Cryptography.X509Certificates.X509ChainStatus})'
+  parent: CyberAus.Assurance.Certificates.CertificateValidation
+  langs:
+  - csharp
+  - vb
+  name: CertificateValidation(bool, bool, bool, bool, SslPolicyErrors, IReadOnlyList<X509ChainStatus>)
+  nameWithType: CertificateValidation.CertificateValidation(bool, bool, bool, bool, SslPolicyErrors, IReadOnlyList<X509ChainStatus>)
+  fullName: CyberAus.Assurance.Certificates.CertificateValidation.CertificateValidation(bool, bool, bool, bool, System.Net.Security.SslPolicyErrors, System.Collections.Generic.IReadOnlyList<System.Security.Cryptography.X509Certificates.X509ChainStatus>)
+  type: Constructor
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Certificates
+  summary: Initializes a new instance of the <xref href="CyberAus.Assurance.Certificates.CertificateValidation" data-throw-if-not-resolved="false"></xref> class.
+  example: []
+  syntax:
+    content: public CertificateValidation(bool isTrusted, bool isExpired, bool isNotYetValid, bool matchesHostname, SslPolicyErrors errors, IReadOnlyList<X509ChainStatus> chainStatus)
+    parameters:
+    - id: isTrusted
+      type: System.Boolean
+      description: Trust result under the supplied policy.
+    - id: isExpired
+      type: System.Boolean
+      description: Whether the certificate has expired.
+    - id: isNotYetValid
+      type: System.Boolean
+      description: Whether the validity period is still in the future.
+    - id: matchesHostname
+      type: System.Boolean
+      description: Hostname verification result.
+    - id: errors
+      type: System.Net.Security.SslPolicyErrors
+      description: TLS policy errors observed during validation.
+    - id: chainStatus
+      type: System.Collections.Generic.IReadOnlyList{System.Security.Cryptography.X509Certificates.X509ChainStatus}
+      description: Individual chain validation observations.
+    content.vb: Public Sub New(isTrusted As Boolean, isExpired As Boolean, isNotYetValid As Boolean, matchesHostname As Boolean, errors As SslPolicyErrors, chainStatus As IReadOnlyList(Of X509ChainStatus))
+  overload: CyberAus.Assurance.Certificates.CertificateValidation.#ctor*
+  exceptions:
+  - type: System.ArgumentNullException
+    commentId: T:System.ArgumentNullException
+    description: <code class="paramref">chainStatus</code> is null.
+  nameWithType.vb: CertificateValidation.New(Boolean, Boolean, Boolean, Boolean, SslPolicyErrors, IReadOnlyList(Of X509ChainStatus))
+  fullName.vb: CyberAus.Assurance.Certificates.CertificateValidation.New(Boolean, Boolean, Boolean, Boolean, System.Net.Security.SslPolicyErrors, System.Collections.Generic.IReadOnlyList(Of System.Security.Cryptography.X509Certificates.X509ChainStatus))
+  name.vb: New(Boolean, Boolean, Boolean, Boolean, SslPolicyErrors, IReadOnlyList(Of X509ChainStatus))
+- uid: CyberAus.Assurance.Certificates.CertificateValidation.IsTrusted
+  commentId: P:CyberAus.Assurance.Certificates.CertificateValidation.IsTrusted
+  id: IsTrusted
+  parent: CyberAus.Assurance.Certificates.CertificateValidation
+  langs:
+  - csharp
+  - vb
+  name: IsTrusted
+  nameWithType: CertificateValidation.IsTrusted
+  fullName: CyberAus.Assurance.Certificates.CertificateValidation.IsTrusted
+  type: Property
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Certificates
+  summary: Gets the trust result under the supplied policy.
+  example: []
+  syntax:
+    content: public bool IsTrusted { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property IsTrusted As Boolean
+  overload: CyberAus.Assurance.Certificates.CertificateValidation.IsTrusted*
+- uid: CyberAus.Assurance.Certificates.CertificateValidation.IsExpired
+  commentId: P:CyberAus.Assurance.Certificates.CertificateValidation.IsExpired
+  id: IsExpired
+  parent: CyberAus.Assurance.Certificates.CertificateValidation
+  langs:
+  - csharp
+  - vb
+  name: IsExpired
+  nameWithType: CertificateValidation.IsExpired
+  fullName: CyberAus.Assurance.Certificates.CertificateValidation.IsExpired
+  type: Property
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Certificates
+  summary: Gets whether the certificate has expired.
+  example: []
+  syntax:
+    content: public bool IsExpired { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property IsExpired As Boolean
+  overload: CyberAus.Assurance.Certificates.CertificateValidation.IsExpired*
+- uid: CyberAus.Assurance.Certificates.CertificateValidation.IsNotYetValid
+  commentId: P:CyberAus.Assurance.Certificates.CertificateValidation.IsNotYetValid
+  id: IsNotYetValid
+  parent: CyberAus.Assurance.Certificates.CertificateValidation
+  langs:
+  - csharp
+  - vb
+  name: IsNotYetValid
+  nameWithType: CertificateValidation.IsNotYetValid
+  fullName: CyberAus.Assurance.Certificates.CertificateValidation.IsNotYetValid
+  type: Property
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Certificates
+  summary: Gets whether the validity period is still in the future.
+  example: []
+  syntax:
+    content: public bool IsNotYetValid { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property IsNotYetValid As Boolean
+  overload: CyberAus.Assurance.Certificates.CertificateValidation.IsNotYetValid*
+- uid: CyberAus.Assurance.Certificates.CertificateValidation.MatchesHostname
+  commentId: P:CyberAus.Assurance.Certificates.CertificateValidation.MatchesHostname
+  id: MatchesHostname
+  parent: CyberAus.Assurance.Certificates.CertificateValidation
+  langs:
+  - csharp
+  - vb
+  name: MatchesHostname
+  nameWithType: CertificateValidation.MatchesHostname
+  fullName: CyberAus.Assurance.Certificates.CertificateValidation.MatchesHostname
+  type: Property
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Certificates
+  summary: Gets the hostname verification result.
+  example: []
+  syntax:
+    content: public bool MatchesHostname { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property MatchesHostname As Boolean
+  overload: CyberAus.Assurance.Certificates.CertificateValidation.MatchesHostname*
+- uid: CyberAus.Assurance.Certificates.CertificateValidation.Errors
+  commentId: P:CyberAus.Assurance.Certificates.CertificateValidation.Errors
+  id: Errors
+  parent: CyberAus.Assurance.Certificates.CertificateValidation
+  langs:
+  - csharp
+  - vb
+  name: Errors
+  nameWithType: CertificateValidation.Errors
+  fullName: CyberAus.Assurance.Certificates.CertificateValidation.Errors
+  type: Property
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Certificates
+  summary: Gets the TLS policy errors observed during validation.
+  example: []
+  syntax:
+    content: public SslPolicyErrors Errors { get; }
+    parameters: []
+    return:
+      type: System.Net.Security.SslPolicyErrors
+    content.vb: Public ReadOnly Property Errors As SslPolicyErrors
+  overload: CyberAus.Assurance.Certificates.CertificateValidation.Errors*
+- uid: CyberAus.Assurance.Certificates.CertificateValidation.ChainStatus
+  commentId: P:CyberAus.Assurance.Certificates.CertificateValidation.ChainStatus
+  id: ChainStatus
+  parent: CyberAus.Assurance.Certificates.CertificateValidation
+  langs:
+  - csharp
+  - vb
+  name: ChainStatus
+  nameWithType: CertificateValidation.ChainStatus
+  fullName: CyberAus.Assurance.Certificates.CertificateValidation.ChainStatus
+  type: Property
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Certificates
+  summary: Gets the individual chain validation observations.
+  example: []
+  syntax:
+    content: public IReadOnlyList<X509ChainStatus> ChainStatus { get; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IReadOnlyList{System.Security.Cryptography.X509Certificates.X509ChainStatus}
+    content.vb: Public ReadOnly Property ChainStatus As IReadOnlyList(Of X509ChainStatus)
+  overload: CyberAus.Assurance.Certificates.CertificateValidation.ChainStatus*
+- uid: CyberAus.Assurance.Certificates.CertificateValidation.Equals(CyberAus.Assurance.Certificates.CertificateValidation)
+  commentId: M:CyberAus.Assurance.Certificates.CertificateValidation.Equals(CyberAus.Assurance.Certificates.CertificateValidation)
+  id: Equals(CyberAus.Assurance.Certificates.CertificateValidation)
+  parent: CyberAus.Assurance.Certificates.CertificateValidation
+  langs:
+  - csharp
+  - vb
+  name: Equals(CertificateValidation?)
+  nameWithType: CertificateValidation.Equals(CertificateValidation?)
+  fullName: CyberAus.Assurance.Certificates.CertificateValidation.Equals(CyberAus.Assurance.Certificates.CertificateValidation?)
+  type: Method
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Certificates
+  summary: Determines whether another validation has the same observed values.
+  example: []
+  syntax:
+    content: public bool Equals(CertificateValidation? other)
+    parameters:
+    - id: other
+      type: CyberAus.Assurance.Certificates.CertificateValidation
+      description: Validation to compare.
+    return:
+      type: System.Boolean
+      description: <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> when all values, including chain statuses, are equal.
+    content.vb: Public Function Equals(other As CertificateValidation) As Boolean
+  overload: CyberAus.Assurance.Certificates.CertificateValidation.Equals*
+  implements:
+  - System.IEquatable{CyberAus.Assurance.Certificates.CertificateValidation}.Equals(CyberAus.Assurance.Certificates.CertificateValidation)
+  nameWithType.vb: CertificateValidation.Equals(CertificateValidation)
+  fullName.vb: CyberAus.Assurance.Certificates.CertificateValidation.Equals(CyberAus.Assurance.Certificates.CertificateValidation)
+  name.vb: Equals(CertificateValidation)
+- uid: CyberAus.Assurance.Certificates.CertificateValidation.GetHashCode
+  commentId: M:CyberAus.Assurance.Certificates.CertificateValidation.GetHashCode
+  id: GetHashCode
+  parent: CyberAus.Assurance.Certificates.CertificateValidation
+  langs:
+  - csharp
+  - vb
+  name: GetHashCode()
+  nameWithType: CertificateValidation.GetHashCode()
+  fullName: CyberAus.Assurance.Certificates.CertificateValidation.GetHashCode()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Certificates
+  summary: Returns a hash code consistent with value equality.
+  example: []
+  syntax:
+    content: public override int GetHashCode()
+    return:
+      type: System.Int32
+      description: A hash code for this validation.
+    content.vb: Public Overrides Function GetHashCode() As Integer
+  overridden: System.Object.GetHashCode
+  overload: CyberAus.Assurance.Certificates.CertificateValidation.GetHashCode*
+references:
+- uid: CyberAus.Assurance.Certificates
+  commentId: N:CyberAus.Assurance.Certificates
+  name: CyberAus.Assurance.Certificates
+  nameWithType: CyberAus.Assurance.Certificates
+  fullName: CyberAus.Assurance.Certificates
+  spec.csharp:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Certificates
+    name: Certificates
+  spec.vb:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Certificates
+    name: Certificates
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.IEquatable{CyberAus.Assurance.Certificates.CertificateValidation}
+  commentId: T:System.IEquatable{CyberAus.Assurance.Certificates.CertificateValidation}
+  parent: System
+  definition: System.IEquatable`1
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<CertificateValidation>
+  nameWithType: IEquatable<CertificateValidation>
+  fullName: System.IEquatable<CyberAus.Assurance.Certificates.CertificateValidation>
+  nameWithType.vb: IEquatable(Of CertificateValidation)
+  fullName.vb: System.IEquatable(Of CyberAus.Assurance.Certificates.CertificateValidation)
+  name.vb: IEquatable(Of CertificateValidation)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - uid: CyberAus.Assurance.Certificates.CertificateValidation
+    name: CertificateValidation
+    href: CyberAus.Assurance.Certificates.CertificateValidation.html
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: CyberAus.Assurance.Certificates.CertificateValidation
+    name: CertificateValidation
+    href: CyberAus.Assurance.Certificates.CertificateValidation.html
+  - name: )
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.IEquatable`1
+  commentId: T:System.IEquatable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<T>
+  nameWithType: IEquatable<T>
+  fullName: System.IEquatable<T>
+  nameWithType.vb: IEquatable(Of T)
+  fullName.vb: System.IEquatable(Of T)
+  name.vb: IEquatable(Of T)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: CyberAus.Assurance.Certificates.CertificateValidation
+  commentId: T:CyberAus.Assurance.Certificates.CertificateValidation
+  parent: CyberAus.Assurance.Certificates
+  href: CyberAus.Assurance.Certificates.CertificateValidation.html
+  name: CertificateValidation
+  nameWithType: CertificateValidation
+  fullName: CyberAus.Assurance.Certificates.CertificateValidation
+- uid: System.ArgumentNullException
+  commentId: T:System.ArgumentNullException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.argumentnullexception
+  name: ArgumentNullException
+  nameWithType: ArgumentNullException
+  fullName: System.ArgumentNullException
+- uid: CyberAus.Assurance.Certificates.CertificateValidation.#ctor*
+  commentId: Overload:CyberAus.Assurance.Certificates.CertificateValidation.#ctor
+  href: CyberAus.Assurance.Certificates.CertificateValidation.html#CyberAus_Assurance_Certificates_CertificateValidation__ctor_System_Boolean_System_Boolean_System_Boolean_System_Boolean_System_Net_Security_SslPolicyErrors_System_Collections_Generic_IReadOnlyList_System_Security_Cryptography_X509Certificates_X509ChainStatus__
+  name: CertificateValidation
+  nameWithType: CertificateValidation.CertificateValidation
+  fullName: CyberAus.Assurance.Certificates.CertificateValidation.CertificateValidation
+  nameWithType.vb: CertificateValidation.New
+  fullName.vb: CyberAus.Assurance.Certificates.CertificateValidation.New
+  name.vb: New
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: System.Net.Security.SslPolicyErrors
+  commentId: T:System.Net.Security.SslPolicyErrors
+  parent: System.Net.Security
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.net.security.sslpolicyerrors
+  name: SslPolicyErrors
+  nameWithType: SslPolicyErrors
+  fullName: System.Net.Security.SslPolicyErrors
+- uid: System.Collections.Generic.IReadOnlyList{System.Security.Cryptography.X509Certificates.X509ChainStatus}
+  commentId: T:System.Collections.Generic.IReadOnlyList{System.Security.Cryptography.X509Certificates.X509ChainStatus}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<X509ChainStatus>
+  nameWithType: IReadOnlyList<X509ChainStatus>
+  fullName: System.Collections.Generic.IReadOnlyList<System.Security.Cryptography.X509Certificates.X509ChainStatus>
+  nameWithType.vb: IReadOnlyList(Of X509ChainStatus)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of System.Security.Cryptography.X509Certificates.X509ChainStatus)
+  name.vb: IReadOnlyList(Of X509ChainStatus)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: System.Security.Cryptography.X509Certificates.X509ChainStatus
+    name: X509ChainStatus
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.security.cryptography.x509certificates.x509chainstatus
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Security.Cryptography.X509Certificates.X509ChainStatus
+    name: X509ChainStatus
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.security.cryptography.x509certificates.x509chainstatus
+  - name: )
+- uid: System.Net.Security
+  commentId: N:System.Net.Security
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Net.Security
+  nameWithType: System.Net.Security
+  fullName: System.Net.Security
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Net
+    name: Net
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.net
+  - name: .
+  - uid: System.Net.Security
+    name: Security
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.net.security
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Net
+    name: Net
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.net
+  - name: .
+  - uid: System.Net.Security
+    name: Security
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.net.security
+- uid: System.Collections.Generic.IReadOnlyList`1
+  commentId: T:System.Collections.Generic.IReadOnlyList`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<T>
+  nameWithType: IReadOnlyList<T>
+  fullName: System.Collections.Generic.IReadOnlyList<T>
+  nameWithType.vb: IReadOnlyList(Of T)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of T)
+  name.vb: IReadOnlyList(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: CyberAus.Assurance.Certificates.CertificateValidation.IsTrusted*
+  commentId: Overload:CyberAus.Assurance.Certificates.CertificateValidation.IsTrusted
+  href: CyberAus.Assurance.Certificates.CertificateValidation.html#CyberAus_Assurance_Certificates_CertificateValidation_IsTrusted
+  name: IsTrusted
+  nameWithType: CertificateValidation.IsTrusted
+  fullName: CyberAus.Assurance.Certificates.CertificateValidation.IsTrusted
+- uid: CyberAus.Assurance.Certificates.CertificateValidation.IsExpired*
+  commentId: Overload:CyberAus.Assurance.Certificates.CertificateValidation.IsExpired
+  href: CyberAus.Assurance.Certificates.CertificateValidation.html#CyberAus_Assurance_Certificates_CertificateValidation_IsExpired
+  name: IsExpired
+  nameWithType: CertificateValidation.IsExpired
+  fullName: CyberAus.Assurance.Certificates.CertificateValidation.IsExpired
+- uid: CyberAus.Assurance.Certificates.CertificateValidation.IsNotYetValid*
+  commentId: Overload:CyberAus.Assurance.Certificates.CertificateValidation.IsNotYetValid
+  href: CyberAus.Assurance.Certificates.CertificateValidation.html#CyberAus_Assurance_Certificates_CertificateValidation_IsNotYetValid
+  name: IsNotYetValid
+  nameWithType: CertificateValidation.IsNotYetValid
+  fullName: CyberAus.Assurance.Certificates.CertificateValidation.IsNotYetValid
+- uid: CyberAus.Assurance.Certificates.CertificateValidation.MatchesHostname*
+  commentId: Overload:CyberAus.Assurance.Certificates.CertificateValidation.MatchesHostname
+  href: CyberAus.Assurance.Certificates.CertificateValidation.html#CyberAus_Assurance_Certificates_CertificateValidation_MatchesHostname
+  name: MatchesHostname
+  nameWithType: CertificateValidation.MatchesHostname
+  fullName: CyberAus.Assurance.Certificates.CertificateValidation.MatchesHostname
+- uid: CyberAus.Assurance.Certificates.CertificateValidation.Errors*
+  commentId: Overload:CyberAus.Assurance.Certificates.CertificateValidation.Errors
+  href: CyberAus.Assurance.Certificates.CertificateValidation.html#CyberAus_Assurance_Certificates_CertificateValidation_Errors
+  name: Errors
+  nameWithType: CertificateValidation.Errors
+  fullName: CyberAus.Assurance.Certificates.CertificateValidation.Errors
+- uid: CyberAus.Assurance.Certificates.CertificateValidation.ChainStatus*
+  commentId: Overload:CyberAus.Assurance.Certificates.CertificateValidation.ChainStatus
+  href: CyberAus.Assurance.Certificates.CertificateValidation.html#CyberAus_Assurance_Certificates_CertificateValidation_ChainStatus
+  name: ChainStatus
+  nameWithType: CertificateValidation.ChainStatus
+  fullName: CyberAus.Assurance.Certificates.CertificateValidation.ChainStatus
+- uid: CyberAus.Assurance.Certificates.CertificateValidation.Equals*
+  commentId: Overload:CyberAus.Assurance.Certificates.CertificateValidation.Equals
+  href: CyberAus.Assurance.Certificates.CertificateValidation.html#CyberAus_Assurance_Certificates_CertificateValidation_Equals_CyberAus_Assurance_Certificates_CertificateValidation_
+  name: Equals
+  nameWithType: CertificateValidation.Equals
+  fullName: CyberAus.Assurance.Certificates.CertificateValidation.Equals
+- uid: System.IEquatable{CyberAus.Assurance.Certificates.CertificateValidation}.Equals(CyberAus.Assurance.Certificates.CertificateValidation)
+  commentId: M:System.IEquatable{CyberAus.Assurance.Certificates.CertificateValidation}.Equals(CyberAus.Assurance.Certificates.CertificateValidation)
+  parent: System.IEquatable{CyberAus.Assurance.Certificates.CertificateValidation}
+  definition: System.IEquatable`1.Equals(`0)
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1.equals
+  name: Equals(CertificateValidation)
+  nameWithType: IEquatable<CertificateValidation>.Equals(CertificateValidation)
+  fullName: System.IEquatable<CyberAus.Assurance.Certificates.CertificateValidation>.Equals(CyberAus.Assurance.Certificates.CertificateValidation)
+  nameWithType.vb: IEquatable(Of CertificateValidation).Equals(CertificateValidation)
+  fullName.vb: System.IEquatable(Of CyberAus.Assurance.Certificates.CertificateValidation).Equals(CyberAus.Assurance.Certificates.CertificateValidation)
+  spec.csharp:
+  - uid: System.IEquatable{CyberAus.Assurance.Certificates.CertificateValidation}.Equals(CyberAus.Assurance.Certificates.CertificateValidation)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1.equals
+  - name: (
+  - uid: CyberAus.Assurance.Certificates.CertificateValidation
+    name: CertificateValidation
+    href: CyberAus.Assurance.Certificates.CertificateValidation.html
+  - name: )
+  spec.vb:
+  - uid: System.IEquatable{CyberAus.Assurance.Certificates.CertificateValidation}.Equals(CyberAus.Assurance.Certificates.CertificateValidation)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1.equals
+  - name: (
+  - uid: CyberAus.Assurance.Certificates.CertificateValidation
+    name: CertificateValidation
+    href: CyberAus.Assurance.Certificates.CertificateValidation.html
+  - name: )
+- uid: System.IEquatable`1.Equals(`0)
+  commentId: M:System.IEquatable`1.Equals(`0)
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1.equals
+  name: Equals(T)
+  nameWithType: IEquatable<T>.Equals(T)
+  fullName: System.IEquatable<T>.Equals(T)
+  nameWithType.vb: IEquatable(Of T).Equals(T)
+  fullName.vb: System.IEquatable(Of T).Equals(T)
+  spec.csharp:
+  - uid: System.IEquatable`1.Equals(`0)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1.equals
+  - name: (
+  - name: T
+  - name: )
+  spec.vb:
+  - uid: System.IEquatable`1.Equals(`0)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1.equals
+  - name: (
+  - name: T
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: CyberAus.Assurance.Certificates.CertificateValidation.GetHashCode*
+  commentId: Overload:CyberAus.Assurance.Certificates.CertificateValidation.GetHashCode
+  href: CyberAus.Assurance.Certificates.CertificateValidation.html#CyberAus_Assurance_Certificates_CertificateValidation_GetHashCode
+  name: GetHashCode
+  nameWithType: CertificateValidation.GetHashCode
+  fullName: CyberAus.Assurance.Certificates.CertificateValidation.GetHashCode
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer

@@ -1,0 +1,221 @@
+### YamlMime:ManagedReference
+items:
+- uid: CyberAus.Assurance.Containers.ContainerState
+  commentId: T:CyberAus.Assurance.Containers.ContainerState
+  id: ContainerState
+  parent: CyberAus.Assurance.Containers
+  children:
+  - CyberAus.Assurance.Containers.ContainerState.Created
+  - CyberAus.Assurance.Containers.ContainerState.Dead
+  - CyberAus.Assurance.Containers.ContainerState.Exited
+  - CyberAus.Assurance.Containers.ContainerState.Paused
+  - CyberAus.Assurance.Containers.ContainerState.Removing
+  - CyberAus.Assurance.Containers.ContainerState.Restarting
+  - CyberAus.Assurance.Containers.ContainerState.Running
+  - CyberAus.Assurance.Containers.ContainerState.Unknown
+  langs:
+  - csharp
+  - vb
+  name: ContainerState
+  nameWithType: ContainerState
+  fullName: CyberAus.Assurance.Containers.ContainerState
+  type: Enum
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Containers
+  summary: Lifecycle state observed for a container.
+  example: []
+  syntax:
+    content: public enum ContainerState
+    content.vb: Public Enum ContainerState
+- uid: CyberAus.Assurance.Containers.ContainerState.Created
+  commentId: F:CyberAus.Assurance.Containers.ContainerState.Created
+  id: Created
+  parent: CyberAus.Assurance.Containers.ContainerState
+  langs:
+  - csharp
+  - vb
+  name: Created
+  nameWithType: ContainerState.Created
+  fullName: CyberAus.Assurance.Containers.ContainerState.Created
+  type: Field
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Containers
+  summary: The container has been created but not started.
+  example: []
+  syntax:
+    content: Created = 0
+    return:
+      type: CyberAus.Assurance.Containers.ContainerState
+- uid: CyberAus.Assurance.Containers.ContainerState.Restarting
+  commentId: F:CyberAus.Assurance.Containers.ContainerState.Restarting
+  id: Restarting
+  parent: CyberAus.Assurance.Containers.ContainerState
+  langs:
+  - csharp
+  - vb
+  name: Restarting
+  nameWithType: ContainerState.Restarting
+  fullName: CyberAus.Assurance.Containers.ContainerState.Restarting
+  type: Field
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Containers
+  summary: The container is restarting.
+  example: []
+  syntax:
+    content: Restarting = 1
+    return:
+      type: CyberAus.Assurance.Containers.ContainerState
+- uid: CyberAus.Assurance.Containers.ContainerState.Running
+  commentId: F:CyberAus.Assurance.Containers.ContainerState.Running
+  id: Running
+  parent: CyberAus.Assurance.Containers.ContainerState
+  langs:
+  - csharp
+  - vb
+  name: Running
+  nameWithType: ContainerState.Running
+  fullName: CyberAus.Assurance.Containers.ContainerState.Running
+  type: Field
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Containers
+  summary: The container is running.
+  example: []
+  syntax:
+    content: Running = 2
+    return:
+      type: CyberAus.Assurance.Containers.ContainerState
+- uid: CyberAus.Assurance.Containers.ContainerState.Paused
+  commentId: F:CyberAus.Assurance.Containers.ContainerState.Paused
+  id: Paused
+  parent: CyberAus.Assurance.Containers.ContainerState
+  langs:
+  - csharp
+  - vb
+  name: Paused
+  nameWithType: ContainerState.Paused
+  fullName: CyberAus.Assurance.Containers.ContainerState.Paused
+  type: Field
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Containers
+  summary: The container is paused.
+  example: []
+  syntax:
+    content: Paused = 3
+    return:
+      type: CyberAus.Assurance.Containers.ContainerState
+- uid: CyberAus.Assurance.Containers.ContainerState.Dead
+  commentId: F:CyberAus.Assurance.Containers.ContainerState.Dead
+  id: Dead
+  parent: CyberAus.Assurance.Containers.ContainerState
+  langs:
+  - csharp
+  - vb
+  name: Dead
+  nameWithType: ContainerState.Dead
+  fullName: CyberAus.Assurance.Containers.ContainerState.Dead
+  type: Field
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Containers
+  summary: The container is dead.
+  example: []
+  syntax:
+    content: Dead = 4
+    return:
+      type: CyberAus.Assurance.Containers.ContainerState
+- uid: CyberAus.Assurance.Containers.ContainerState.Exited
+  commentId: F:CyberAus.Assurance.Containers.ContainerState.Exited
+  id: Exited
+  parent: CyberAus.Assurance.Containers.ContainerState
+  langs:
+  - csharp
+  - vb
+  name: Exited
+  nameWithType: ContainerState.Exited
+  fullName: CyberAus.Assurance.Containers.ContainerState.Exited
+  type: Field
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Containers
+  summary: The container has exited.
+  example: []
+  syntax:
+    content: Exited = 5
+    return:
+      type: CyberAus.Assurance.Containers.ContainerState
+- uid: CyberAus.Assurance.Containers.ContainerState.Removing
+  commentId: F:CyberAus.Assurance.Containers.ContainerState.Removing
+  id: Removing
+  parent: CyberAus.Assurance.Containers.ContainerState
+  langs:
+  - csharp
+  - vb
+  name: Removing
+  nameWithType: ContainerState.Removing
+  fullName: CyberAus.Assurance.Containers.ContainerState.Removing
+  type: Field
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Containers
+  summary: The container is being removed.
+  example: []
+  syntax:
+    content: Removing = 6
+    return:
+      type: CyberAus.Assurance.Containers.ContainerState
+- uid: CyberAus.Assurance.Containers.ContainerState.Unknown
+  commentId: F:CyberAus.Assurance.Containers.ContainerState.Unknown
+  id: Unknown
+  parent: CyberAus.Assurance.Containers.ContainerState
+  langs:
+  - csharp
+  - vb
+  name: Unknown
+  nameWithType: ContainerState.Unknown
+  fullName: CyberAus.Assurance.Containers.ContainerState.Unknown
+  type: Field
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Containers
+  summary: The observed status is not recognised.
+  example: []
+  syntax:
+    content: Unknown = 7
+    return:
+      type: CyberAus.Assurance.Containers.ContainerState
+references:
+- uid: CyberAus.Assurance.Containers
+  commentId: N:CyberAus.Assurance.Containers
+  name: CyberAus.Assurance.Containers
+  nameWithType: CyberAus.Assurance.Containers
+  fullName: CyberAus.Assurance.Containers
+  spec.csharp:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Containers
+    name: Containers
+  spec.vb:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Containers
+    name: Containers
+- uid: CyberAus.Assurance.Containers.ContainerState
+  commentId: T:CyberAus.Assurance.Containers.ContainerState
+  parent: CyberAus.Assurance.Containers
+  href: CyberAus.Assurance.Containers.ContainerState.html
+  name: ContainerState
+  nameWithType: ContainerState
+  fullName: CyberAus.Assurance.Containers.ContainerState

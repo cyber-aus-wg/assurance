@@ -1,0 +1,650 @@
+### YamlMime:ManagedReference
+items:
+- uid: CyberAus.Assurance.Files.FileAccessObservation
+  commentId: T:CyberAus.Assurance.Files.FileAccessObservation
+  id: FileAccessObservation
+  parent: CyberAus.Assurance.Files
+  children:
+  - CyberAus.Assurance.Files.FileAccessObservation.#ctor(System.String,CyberAus.Assurance.Processes.ProcessIdentity,System.Nullable{System.Boolean},System.Nullable{System.Boolean},System.Nullable{System.Boolean})
+  - CyberAus.Assurance.Files.FileAccessObservation.CanExecute
+  - CyberAus.Assurance.Files.FileAccessObservation.CanRead
+  - CyberAus.Assurance.Files.FileAccessObservation.CanWrite
+  - CyberAus.Assurance.Files.FileAccessObservation.Identity
+  - CyberAus.Assurance.Files.FileAccessObservation.Path
+  langs:
+  - csharp
+  - vb
+  name: FileAccessObservation
+  nameWithType: FileAccessObservation
+  fullName: CyberAus.Assurance.Files.FileAccessObservation
+  type: Class
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Files
+  summary: Effective access observed for a path under an identity.
+  example: []
+  syntax:
+    content: 'public sealed record FileAccessObservation : IEquatable<FileAccessObservation>'
+    content.vb: Public NotInheritable Class FileAccessObservation Implements IEquatable(Of FileAccessObservation)
+  inheritance:
+  - System.Object
+  implements:
+  - System.IEquatable{CyberAus.Assurance.Files.FileAccessObservation}
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: CyberAus.Assurance.Files.FileAccessObservation.#ctor(System.String,CyberAus.Assurance.Processes.ProcessIdentity,System.Nullable{System.Boolean},System.Nullable{System.Boolean},System.Nullable{System.Boolean})
+  commentId: M:CyberAus.Assurance.Files.FileAccessObservation.#ctor(System.String,CyberAus.Assurance.Processes.ProcessIdentity,System.Nullable{System.Boolean},System.Nullable{System.Boolean},System.Nullable{System.Boolean})
+  id: '#ctor(System.String,CyberAus.Assurance.Processes.ProcessIdentity,System.Nullable{System.Boolean},System.Nullable{System.Boolean},System.Nullable{System.Boolean})'
+  parent: CyberAus.Assurance.Files.FileAccessObservation
+  langs:
+  - csharp
+  - vb
+  name: FileAccessObservation(string, ProcessIdentity, bool?, bool?, bool?)
+  nameWithType: FileAccessObservation.FileAccessObservation(string, ProcessIdentity, bool?, bool?, bool?)
+  fullName: CyberAus.Assurance.Files.FileAccessObservation.FileAccessObservation(string, CyberAus.Assurance.Processes.ProcessIdentity, bool?, bool?, bool?)
+  type: Constructor
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Files
+  summary: Initializes a new instance of the <xref href="CyberAus.Assurance.Files.FileAccessObservation" data-throw-if-not-resolved="false"></xref> class.
+  example: []
+  syntax:
+    content: public FileAccessObservation(string path, ProcessIdentity identity, bool? canRead, bool? canWrite, bool? canExecute)
+    parameters:
+    - id: path
+      type: System.String
+      description: Path whose effective access was checked.
+    - id: identity
+      type: CyberAus.Assurance.Processes.ProcessIdentity
+      description: Identity under which access was established.
+    - id: canRead
+      type: System.Nullable{System.Boolean}
+      description: Read access allowed, denied or unknown.
+    - id: canWrite
+      type: System.Nullable{System.Boolean}
+      description: Write access allowed, denied or unknown.
+    - id: canExecute
+      type: System.Nullable{System.Boolean}
+      description: Execute access allowed, denied or unknown.
+    content.vb: Public Sub New(path As String, identity As ProcessIdentity, canRead As Boolean?, canWrite As Boolean?, canExecute As Boolean?)
+  overload: CyberAus.Assurance.Files.FileAccessObservation.#ctor*
+  exceptions:
+  - type: System.ArgumentException
+    commentId: T:System.ArgumentException
+    description: <code class="paramref">path</code> is null, empty or whitespace.
+  - type: System.ArgumentNullException
+    commentId: T:System.ArgumentNullException
+    description: <code class="paramref">identity</code> is null.
+  nameWithType.vb: FileAccessObservation.New(String, ProcessIdentity, Boolean?, Boolean?, Boolean?)
+  fullName.vb: CyberAus.Assurance.Files.FileAccessObservation.New(String, CyberAus.Assurance.Processes.ProcessIdentity, Boolean?, Boolean?, Boolean?)
+  name.vb: New(String, ProcessIdentity, Boolean?, Boolean?, Boolean?)
+- uid: CyberAus.Assurance.Files.FileAccessObservation.Path
+  commentId: P:CyberAus.Assurance.Files.FileAccessObservation.Path
+  id: Path
+  parent: CyberAus.Assurance.Files.FileAccessObservation
+  langs:
+  - csharp
+  - vb
+  name: Path
+  nameWithType: FileAccessObservation.Path
+  fullName: CyberAus.Assurance.Files.FileAccessObservation.Path
+  type: Property
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Files
+  summary: Gets the path whose effective access was checked.
+  example: []
+  syntax:
+    content: public string Path { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public ReadOnly Property Path As String
+  overload: CyberAus.Assurance.Files.FileAccessObservation.Path*
+- uid: CyberAus.Assurance.Files.FileAccessObservation.Identity
+  commentId: P:CyberAus.Assurance.Files.FileAccessObservation.Identity
+  id: Identity
+  parent: CyberAus.Assurance.Files.FileAccessObservation
+  langs:
+  - csharp
+  - vb
+  name: Identity
+  nameWithType: FileAccessObservation.Identity
+  fullName: CyberAus.Assurance.Files.FileAccessObservation.Identity
+  type: Property
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Files
+  summary: Gets the identity under which access was established.
+  example: []
+  syntax:
+    content: public ProcessIdentity Identity { get; }
+    parameters: []
+    return:
+      type: CyberAus.Assurance.Processes.ProcessIdentity
+    content.vb: Public ReadOnly Property Identity As ProcessIdentity
+  overload: CyberAus.Assurance.Files.FileAccessObservation.Identity*
+- uid: CyberAus.Assurance.Files.FileAccessObservation.CanRead
+  commentId: P:CyberAus.Assurance.Files.FileAccessObservation.CanRead
+  id: CanRead
+  parent: CyberAus.Assurance.Files.FileAccessObservation
+  langs:
+  - csharp
+  - vb
+  name: CanRead
+  nameWithType: FileAccessObservation.CanRead
+  fullName: CyberAus.Assurance.Files.FileAccessObservation.CanRead
+  type: Property
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Files
+  summary: 'Gets read access: allowed, denied or unknown.'
+  example: []
+  syntax:
+    content: public bool? CanRead { get; }
+    parameters: []
+    return:
+      type: System.Nullable{System.Boolean}
+    content.vb: Public ReadOnly Property CanRead As Boolean?
+  overload: CyberAus.Assurance.Files.FileAccessObservation.CanRead*
+- uid: CyberAus.Assurance.Files.FileAccessObservation.CanWrite
+  commentId: P:CyberAus.Assurance.Files.FileAccessObservation.CanWrite
+  id: CanWrite
+  parent: CyberAus.Assurance.Files.FileAccessObservation
+  langs:
+  - csharp
+  - vb
+  name: CanWrite
+  nameWithType: FileAccessObservation.CanWrite
+  fullName: CyberAus.Assurance.Files.FileAccessObservation.CanWrite
+  type: Property
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Files
+  summary: 'Gets write access: allowed, denied or unknown.'
+  example: []
+  syntax:
+    content: public bool? CanWrite { get; }
+    parameters: []
+    return:
+      type: System.Nullable{System.Boolean}
+    content.vb: Public ReadOnly Property CanWrite As Boolean?
+  overload: CyberAus.Assurance.Files.FileAccessObservation.CanWrite*
+- uid: CyberAus.Assurance.Files.FileAccessObservation.CanExecute
+  commentId: P:CyberAus.Assurance.Files.FileAccessObservation.CanExecute
+  id: CanExecute
+  parent: CyberAus.Assurance.Files.FileAccessObservation
+  langs:
+  - csharp
+  - vb
+  name: CanExecute
+  nameWithType: FileAccessObservation.CanExecute
+  fullName: CyberAus.Assurance.Files.FileAccessObservation.CanExecute
+  type: Property
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Files
+  summary: 'Gets execute access: allowed, denied or unknown.'
+  example: []
+  syntax:
+    content: public bool? CanExecute { get; }
+    parameters: []
+    return:
+      type: System.Nullable{System.Boolean}
+    content.vb: Public ReadOnly Property CanExecute As Boolean?
+  overload: CyberAus.Assurance.Files.FileAccessObservation.CanExecute*
+references:
+- uid: CyberAus.Assurance.Files
+  commentId: N:CyberAus.Assurance.Files
+  name: CyberAus.Assurance.Files
+  nameWithType: CyberAus.Assurance.Files
+  fullName: CyberAus.Assurance.Files
+  spec.csharp:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Files
+    name: Files
+  spec.vb:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Files
+    name: Files
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.IEquatable{CyberAus.Assurance.Files.FileAccessObservation}
+  commentId: T:System.IEquatable{CyberAus.Assurance.Files.FileAccessObservation}
+  parent: System
+  definition: System.IEquatable`1
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<FileAccessObservation>
+  nameWithType: IEquatable<FileAccessObservation>
+  fullName: System.IEquatable<CyberAus.Assurance.Files.FileAccessObservation>
+  nameWithType.vb: IEquatable(Of FileAccessObservation)
+  fullName.vb: System.IEquatable(Of CyberAus.Assurance.Files.FileAccessObservation)
+  name.vb: IEquatable(Of FileAccessObservation)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - uid: CyberAus.Assurance.Files.FileAccessObservation
+    name: FileAccessObservation
+    href: CyberAus.Assurance.Files.FileAccessObservation.html
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: CyberAus.Assurance.Files.FileAccessObservation
+    name: FileAccessObservation
+    href: CyberAus.Assurance.Files.FileAccessObservation.html
+  - name: )
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.IEquatable`1
+  commentId: T:System.IEquatable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<T>
+  nameWithType: IEquatable<T>
+  fullName: System.IEquatable<T>
+  nameWithType.vb: IEquatable(Of T)
+  fullName.vb: System.IEquatable(Of T)
+  name.vb: IEquatable(Of T)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: CyberAus.Assurance.Files.FileAccessObservation
+  commentId: T:CyberAus.Assurance.Files.FileAccessObservation
+  parent: CyberAus.Assurance.Files
+  href: CyberAus.Assurance.Files.FileAccessObservation.html
+  name: FileAccessObservation
+  nameWithType: FileAccessObservation
+  fullName: CyberAus.Assurance.Files.FileAccessObservation
+- uid: System.ArgumentException
+  commentId: T:System.ArgumentException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.argumentexception
+  name: ArgumentException
+  nameWithType: ArgumentException
+  fullName: System.ArgumentException
+- uid: System.ArgumentNullException
+  commentId: T:System.ArgumentNullException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.argumentnullexception
+  name: ArgumentNullException
+  nameWithType: ArgumentNullException
+  fullName: System.ArgumentNullException
+- uid: CyberAus.Assurance.Files.FileAccessObservation.#ctor*
+  commentId: Overload:CyberAus.Assurance.Files.FileAccessObservation.#ctor
+  href: CyberAus.Assurance.Files.FileAccessObservation.html#CyberAus_Assurance_Files_FileAccessObservation__ctor_System_String_CyberAus_Assurance_Processes_ProcessIdentity_System_Nullable_System_Boolean__System_Nullable_System_Boolean__System_Nullable_System_Boolean__
+  name: FileAccessObservation
+  nameWithType: FileAccessObservation.FileAccessObservation
+  fullName: CyberAus.Assurance.Files.FileAccessObservation.FileAccessObservation
+  nameWithType.vb: FileAccessObservation.New
+  fullName.vb: CyberAus.Assurance.Files.FileAccessObservation.New
+  name.vb: New
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: CyberAus.Assurance.Processes.ProcessIdentity
+  commentId: T:CyberAus.Assurance.Processes.ProcessIdentity
+  parent: CyberAus.Assurance.Processes
+  href: CyberAus.Assurance.Processes.ProcessIdentity.html
+  name: ProcessIdentity
+  nameWithType: ProcessIdentity
+  fullName: CyberAus.Assurance.Processes.ProcessIdentity
+- uid: System.Nullable{System.Boolean}
+  commentId: T:System.Nullable{System.Boolean}
+  parent: System
+  definition: System.Nullable`1
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool?
+  nameWithType: bool?
+  fullName: bool?
+  nameWithType.vb: Boolean?
+  fullName.vb: Boolean?
+  name.vb: Boolean?
+  spec.csharp:
+  - uid: System.Boolean
+    name: bool
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: '?'
+  spec.vb:
+  - uid: System.Boolean
+    name: Boolean
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: '?'
+- uid: CyberAus.Assurance.Processes
+  commentId: N:CyberAus.Assurance.Processes
+  name: CyberAus.Assurance.Processes
+  nameWithType: CyberAus.Assurance.Processes
+  fullName: CyberAus.Assurance.Processes
+  spec.csharp:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Processes
+    name: Processes
+  spec.vb:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Processes
+    name: Processes
+- uid: System.Nullable`1
+  commentId: T:System.Nullable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  name: Nullable<T>
+  nameWithType: Nullable<T>
+  fullName: System.Nullable<T>
+  nameWithType.vb: Nullable(Of T)
+  fullName.vb: System.Nullable(Of T)
+  name.vb: Nullable(Of T)
+  spec.csharp:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: CyberAus.Assurance.Files.FileAccessObservation.Path*
+  commentId: Overload:CyberAus.Assurance.Files.FileAccessObservation.Path
+  href: CyberAus.Assurance.Files.FileAccessObservation.html#CyberAus_Assurance_Files_FileAccessObservation_Path
+  name: Path
+  nameWithType: FileAccessObservation.Path
+  fullName: CyberAus.Assurance.Files.FileAccessObservation.Path
+- uid: CyberAus.Assurance.Files.FileAccessObservation.Identity*
+  commentId: Overload:CyberAus.Assurance.Files.FileAccessObservation.Identity
+  href: CyberAus.Assurance.Files.FileAccessObservation.html#CyberAus_Assurance_Files_FileAccessObservation_Identity
+  name: Identity
+  nameWithType: FileAccessObservation.Identity
+  fullName: CyberAus.Assurance.Files.FileAccessObservation.Identity
+- uid: CyberAus.Assurance.Files.FileAccessObservation.CanRead*
+  commentId: Overload:CyberAus.Assurance.Files.FileAccessObservation.CanRead
+  href: CyberAus.Assurance.Files.FileAccessObservation.html#CyberAus_Assurance_Files_FileAccessObservation_CanRead
+  name: CanRead
+  nameWithType: FileAccessObservation.CanRead
+  fullName: CyberAus.Assurance.Files.FileAccessObservation.CanRead
+- uid: CyberAus.Assurance.Files.FileAccessObservation.CanWrite*
+  commentId: Overload:CyberAus.Assurance.Files.FileAccessObservation.CanWrite
+  href: CyberAus.Assurance.Files.FileAccessObservation.html#CyberAus_Assurance_Files_FileAccessObservation_CanWrite
+  name: CanWrite
+  nameWithType: FileAccessObservation.CanWrite
+  fullName: CyberAus.Assurance.Files.FileAccessObservation.CanWrite
+- uid: CyberAus.Assurance.Files.FileAccessObservation.CanExecute*
+  commentId: Overload:CyberAus.Assurance.Files.FileAccessObservation.CanExecute
+  href: CyberAus.Assurance.Files.FileAccessObservation.html#CyberAus_Assurance_Files_FileAccessObservation_CanExecute
+  name: CanExecute
+  nameWithType: FileAccessObservation.CanExecute
+  fullName: CyberAus.Assurance.Files.FileAccessObservation.CanExecute

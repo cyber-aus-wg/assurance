@@ -1,0 +1,1011 @@
+### YamlMime:ManagedReference
+items:
+- uid: CyberAus.Assurance.Tests.Verification.ConditionTests
+  commentId: T:CyberAus.Assurance.Tests.Verification.ConditionTests
+  id: ConditionTests
+  parent: CyberAus.Assurance.Tests.Verification
+  children:
+  - CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_bool_cancel_during_wait_raises_OperationCanceledException
+  - CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_bool_eventual_success_polls_until_satisfied
+  - CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_bool_immediate_success_evaluates_once_without_sleep
+  - CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_bool_observer_exception_propagates_unwrapped
+  - CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_bool_pre_cancelled_token_cancels_without_evaluating
+  - CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_bool_timeout_reports_timeout_and_last_state
+  - CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_generic_returns_first_satisfying_observation_without_extra_fetch
+  - CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_generic_timeout_reports_last_observation
+  - CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_with_invalid_bounds_throws_ArgumentOutOfRangeException(System.Int64,System.Int64)
+  - CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_with_null_delegate_throws_ArgumentNullException
+  langs:
+  - csharp
+  - vb
+  name: ConditionTests
+  nameWithType: ConditionTests
+  fullName: CyberAus.Assurance.Tests.Verification.ConditionTests
+  type: Class
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Verification
+  summary: Tests for the bounded waits in <xref href="CyberAus.Assurance.Verification.Condition" data-throw-if-not-resolved="false"></xref>.
+  remarks: >-
+    What is checked: immediate success without sleep, eventual success
+
+    returning the first satisfying observation with no extra fetch, timeout
+
+    with last-state diagnostics, cancellation, unwrapped observer exception
+
+    propagation and argument validation, all under simulated time
+
+    (T018, FR03, V03). Why it exists: waiting must distinguish a satisfied
+
+    condition, an expiry and a cancellation, and must not fetch a second
+
+    value after the satisfying observation. Verification method: a
+
+    <xref href="Microsoft.Extensions.Time.Testing.FakeTimeProvider" data-throw-if-not-resolved="false"></xref> is advanced in a bounded loop until the
+
+    wait completes. Expected outcome: each outcome remains distinguishable
+
+    and the returned value is exactly the first satisfying observation.
+
+    Failure impact: a wait that re-fetches or swallows an observer error
+
+    could certify a state that was never observed. Corrective action: fix
+
+    the loop so it returns the satisfying observation and propagates
+
+    observer exceptions unchanged.
+  example: []
+  syntax:
+    content: >-
+      [Trait("Requirement", "FR03")]
+
+      [Trait("Category", "Verification")]
+
+      [Trait("TestType", "Unit")]
+
+      [Trait("Component", "Condition")]
+
+      [Trait("Platform", "SimulatedTime")]
+
+      public sealed class ConditionTests
+    content.vb: >-
+      <Trait("Requirement", "FR03")>
+
+      <Trait("Category", "Verification")>
+
+      <Trait("TestType", "Unit")>
+
+      <Trait("Component", "Condition")>
+
+      <Trait("Platform", "SimulatedTime")>
+
+      Public NotInheritable Class ConditionTests
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+  attributes:
+  - type: Xunit.TraitAttribute
+    ctor: Xunit.TraitAttribute.#ctor(System.String,System.String)
+    arguments:
+    - type: System.String
+      value: Requirement
+    - type: System.String
+      value: FR03
+  - type: Xunit.TraitAttribute
+    ctor: Xunit.TraitAttribute.#ctor(System.String,System.String)
+    arguments:
+    - type: System.String
+      value: Category
+    - type: System.String
+      value: Verification
+  - type: Xunit.TraitAttribute
+    ctor: Xunit.TraitAttribute.#ctor(System.String,System.String)
+    arguments:
+    - type: System.String
+      value: TestType
+    - type: System.String
+      value: Unit
+  - type: Xunit.TraitAttribute
+    ctor: Xunit.TraitAttribute.#ctor(System.String,System.String)
+    arguments:
+    - type: System.String
+      value: Component
+    - type: System.String
+      value: Condition
+  - type: Xunit.TraitAttribute
+    ctor: Xunit.TraitAttribute.#ctor(System.String,System.String)
+    arguments:
+    - type: System.String
+      value: Platform
+    - type: System.String
+      value: SimulatedTime
+- uid: CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_bool_immediate_success_evaluates_once_without_sleep
+  commentId: M:CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_bool_immediate_success_evaluates_once_without_sleep
+  id: WaitAsync_bool_immediate_success_evaluates_once_without_sleep
+  parent: CyberAus.Assurance.Tests.Verification.ConditionTests
+  langs:
+  - csharp
+  - vb
+  name: WaitAsync_bool_immediate_success_evaluates_once_without_sleep()
+  nameWithType: ConditionTests.WaitAsync_bool_immediate_success_evaluates_once_without_sleep()
+  fullName: CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_bool_immediate_success_evaluates_once_without_sleep()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Verification
+  summary: >-
+    Checks that an already-satisfied boolean predicate completes
+
+    immediately, with exactly one evaluation and no simulated time spent.
+  remarks: >-
+    Originating requirement: FR03 / V03 (US3 scenario 1). Method: wait
+
+    with a predicate true on first evaluation under a fake clock.
+
+    Expected outcome: completion with one evaluation and the clock
+
+    unchanged. Failure impact: an initial sleep would slow every wait
+
+    and mask already-satisfied states. Corrective action: evaluate
+
+    immediately before any delay.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public Task WaitAsync_bool_immediate_success_evaluates_once_without_sleep()
+    return:
+      type: System.Threading.Tasks.Task
+    content.vb: >-
+      <Fact>
+
+      Public Function WaitAsync_bool_immediate_success_evaluates_once_without_sleep() As Task
+  overload: CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_bool_immediate_success_evaluates_once_without_sleep*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_bool_eventual_success_polls_until_satisfied
+  commentId: M:CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_bool_eventual_success_polls_until_satisfied
+  id: WaitAsync_bool_eventual_success_polls_until_satisfied
+  parent: CyberAus.Assurance.Tests.Verification.ConditionTests
+  langs:
+  - csharp
+  - vb
+  name: WaitAsync_bool_eventual_success_polls_until_satisfied()
+  nameWithType: ConditionTests.WaitAsync_bool_eventual_success_polls_until_satisfied()
+  fullName: CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_bool_eventual_success_polls_until_satisfied()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Verification
+  summary: >-
+    Checks that an eventually satisfied boolean predicate completes
+
+    after simulated intervals.
+  remarks: >-
+    Originating requirement: FR03 / V03. Method: predicate returns true
+
+    on the third evaluation under a fake clock. Expected outcome:
+
+    completion after three evaluations. Failure impact: polling would
+
+    stop early or never observe the transition. Corrective action:
+
+    re-evaluate at each interval until satisfied or expired.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public Task WaitAsync_bool_eventual_success_polls_until_satisfied()
+    return:
+      type: System.Threading.Tasks.Task
+    content.vb: >-
+      <Fact>
+
+      Public Function WaitAsync_bool_eventual_success_polls_until_satisfied() As Task
+  overload: CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_bool_eventual_success_polls_until_satisfied*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_generic_returns_first_satisfying_observation_without_extra_fetch
+  commentId: M:CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_generic_returns_first_satisfying_observation_without_extra_fetch
+  id: WaitAsync_generic_returns_first_satisfying_observation_without_extra_fetch
+  parent: CyberAus.Assurance.Tests.Verification.ConditionTests
+  langs:
+  - csharp
+  - vb
+  name: WaitAsync_generic_returns_first_satisfying_observation_without_extra_fetch()
+  nameWithType: ConditionTests.WaitAsync_generic_returns_first_satisfying_observation_without_extra_fetch()
+  fullName: CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_generic_returns_first_satisfying_observation_without_extra_fetch()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Verification
+  summary: >-
+    Checks that the generic wait returns the first satisfying
+
+    observation and performs no extra fetch afterwards.
+  remarks: >-
+    Originating requirement: FR03 / V03 (US3 scenario 2, SC03). Method:
+
+    observations 1, 2, 3 with predicate <code>x &gt;= 3</code>; a fourth
+
+    fetch would return 4, also satisfying. Expected outcome: the
+
+    returned value is 3 and the observer was called exactly three times.
+
+    Failure impact: re-fetching could return a different, later state
+
+    than the one that satisfied the wait. Corrective action: return the
+
+    satisfying observation directly.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public Task WaitAsync_generic_returns_first_satisfying_observation_without_extra_fetch()
+    return:
+      type: System.Threading.Tasks.Task
+    content.vb: >-
+      <Fact>
+
+      Public Function WaitAsync_generic_returns_first_satisfying_observation_without_extra_fetch() As Task
+  overload: CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_generic_returns_first_satisfying_observation_without_extra_fetch*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_bool_timeout_reports_timeout_and_last_state
+  commentId: M:CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_bool_timeout_reports_timeout_and_last_state
+  id: WaitAsync_bool_timeout_reports_timeout_and_last_state
+  parent: CyberAus.Assurance.Tests.Verification.ConditionTests
+  langs:
+  - csharp
+  - vb
+  name: WaitAsync_bool_timeout_reports_timeout_and_last_state()
+  nameWithType: ConditionTests.WaitAsync_bool_timeout_reports_timeout_and_last_state()
+  fullName: CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_bool_timeout_reports_timeout_and_last_state()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Verification
+  summary: >-
+    Checks that a boolean wait expiring raises <xref href="System.TimeoutException" data-throw-if-not-resolved="false"></xref>
+
+    naming the timeout and the last predicate result.
+  remarks: >-
+    Originating requirement: FR03 / V03 (US3 scenario 3). Method: a
+
+    predicate that never holds, timeout 3 seconds, interval 1 second.
+
+    Expected outcome: TimeoutException whose message names the timeout
+
+    and the last observed predicate result. Failure impact: an expiry
+
+    indistinguishable from failure would hide the last known state.
+
+    Corrective action: include safe last-state diagnostics in the
+
+    timeout exception.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public Task WaitAsync_bool_timeout_reports_timeout_and_last_state()
+    return:
+      type: System.Threading.Tasks.Task
+    content.vb: >-
+      <Fact>
+
+      Public Function WaitAsync_bool_timeout_reports_timeout_and_last_state() As Task
+  overload: CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_bool_timeout_reports_timeout_and_last_state*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_generic_timeout_reports_last_observation
+  commentId: M:CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_generic_timeout_reports_last_observation
+  id: WaitAsync_generic_timeout_reports_last_observation
+  parent: CyberAus.Assurance.Tests.Verification.ConditionTests
+  langs:
+  - csharp
+  - vb
+  name: WaitAsync_generic_timeout_reports_last_observation()
+  nameWithType: ConditionTests.WaitAsync_generic_timeout_reports_last_observation()
+  fullName: CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_generic_timeout_reports_last_observation()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Verification
+  summary: >-
+    Checks that a generic wait expiring raises <xref href="System.TimeoutException" data-throw-if-not-resolved="false"></xref>
+
+    naming the timeout, the observation type and the last observed value.
+  remarks: >-
+    Originating requirement: FR03 / V03. Method: observations 1, 2, 3
+
+    with an unsatisfiable predicate, timeout 2 seconds, interval 1
+
+    second. Expected outcome: TimeoutException describing the last
+
+    observed value. Failure impact: the caller could not tell what was
+
+    last seen when the wait expired. Corrective action: include the
+
+    observation type and value in the timeout diagnostics.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public Task WaitAsync_generic_timeout_reports_last_observation()
+    return:
+      type: System.Threading.Tasks.Task
+    content.vb: >-
+      <Fact>
+
+      Public Function WaitAsync_generic_timeout_reports_last_observation() As Task
+  overload: CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_generic_timeout_reports_last_observation*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_bool_pre_cancelled_token_cancels_without_evaluating
+  commentId: M:CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_bool_pre_cancelled_token_cancels_without_evaluating
+  id: WaitAsync_bool_pre_cancelled_token_cancels_without_evaluating
+  parent: CyberAus.Assurance.Tests.Verification.ConditionTests
+  langs:
+  - csharp
+  - vb
+  name: WaitAsync_bool_pre_cancelled_token_cancels_without_evaluating()
+  nameWithType: ConditionTests.WaitAsync_bool_pre_cancelled_token_cancels_without_evaluating()
+  fullName: CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_bool_pre_cancelled_token_cancels_without_evaluating()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Verification
+  summary: >-
+    Checks that a pre-cancelled token raises
+
+    <xref href="System.OperationCanceledException" data-throw-if-not-resolved="false"></xref> without evaluating the
+
+    predicate.
+  remarks: >-
+    Originating requirement: FR03 / V03. Method: wait with an already
+
+    cancelled token. Expected outcome: OperationCanceledException and
+
+    zero evaluations. Failure impact: an evaluation after cancellation
+
+    could observe a state the caller no longer wants. Corrective
+
+    action: honour cancellation before the first evaluation.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public Task WaitAsync_bool_pre_cancelled_token_cancels_without_evaluating()
+    return:
+      type: System.Threading.Tasks.Task
+    content.vb: >-
+      <Fact>
+
+      Public Function WaitAsync_bool_pre_cancelled_token_cancels_without_evaluating() As Task
+  overload: CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_bool_pre_cancelled_token_cancels_without_evaluating*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_bool_cancel_during_wait_raises_OperationCanceledException
+  commentId: M:CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_bool_cancel_during_wait_raises_OperationCanceledException
+  id: WaitAsync_bool_cancel_during_wait_raises_OperationCanceledException
+  parent: CyberAus.Assurance.Tests.Verification.ConditionTests
+  langs:
+  - csharp
+  - vb
+  name: WaitAsync_bool_cancel_during_wait_raises_OperationCanceledException()
+  nameWithType: ConditionTests.WaitAsync_bool_cancel_during_wait_raises_OperationCanceledException()
+  fullName: CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_bool_cancel_during_wait_raises_OperationCanceledException()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Verification
+  summary: >-
+    Checks that cancelling during a wait raises
+
+    <xref href="System.OperationCanceledException" data-throw-if-not-resolved="false"></xref> distinct from a timeout.
+  remarks: >-
+    Originating requirement: FR03 / V03. Method: start a wait with a
+
+    long timeout under a fake clock, cancel the token, then drive
+
+    simulated time. Expected outcome: OperationCanceledException.
+
+    Failure impact: cancellation reported as timeout would misstate why
+
+    the wait ended. Corrective action: let cancellation interrupt the
+
+    delay and propagate as OperationCanceledException.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public Task WaitAsync_bool_cancel_during_wait_raises_OperationCanceledException()
+    return:
+      type: System.Threading.Tasks.Task
+    content.vb: >-
+      <Fact>
+
+      Public Function WaitAsync_bool_cancel_during_wait_raises_OperationCanceledException() As Task
+  overload: CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_bool_cancel_during_wait_raises_OperationCanceledException*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_bool_observer_exception_propagates_unwrapped
+  commentId: M:CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_bool_observer_exception_propagates_unwrapped
+  id: WaitAsync_bool_observer_exception_propagates_unwrapped
+  parent: CyberAus.Assurance.Tests.Verification.ConditionTests
+  langs:
+  - csharp
+  - vb
+  name: WaitAsync_bool_observer_exception_propagates_unwrapped()
+  nameWithType: ConditionTests.WaitAsync_bool_observer_exception_propagates_unwrapped()
+  fullName: CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_bool_observer_exception_propagates_unwrapped()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Verification
+  summary: >-
+    Checks that an observer exception propagates unwrapped and is not
+
+    retried as a later success.
+  remarks: >-
+    Originating requirement: FR03 / V03 (constitution III). Method: a
+
+    predicate that throws on first evaluation. Expected outcome: the
+
+    original InvalidOperationException propagates with exactly one
+
+    evaluation. Failure impact: hiding dependency failures behind
+
+    retries would mask real observation errors. Corrective action:
+
+    propagate observer exceptions unchanged.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public Task WaitAsync_bool_observer_exception_propagates_unwrapped()
+    return:
+      type: System.Threading.Tasks.Task
+    content.vb: >-
+      <Fact>
+
+      Public Function WaitAsync_bool_observer_exception_propagates_unwrapped() As Task
+  overload: CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_bool_observer_exception_propagates_unwrapped*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_with_invalid_bounds_throws_ArgumentOutOfRangeException(System.Int64,System.Int64)
+  commentId: M:CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_with_invalid_bounds_throws_ArgumentOutOfRangeException(System.Int64,System.Int64)
+  id: WaitAsync_with_invalid_bounds_throws_ArgumentOutOfRangeException(System.Int64,System.Int64)
+  parent: CyberAus.Assurance.Tests.Verification.ConditionTests
+  langs:
+  - csharp
+  - vb
+  name: WaitAsync_with_invalid_bounds_throws_ArgumentOutOfRangeException(long, long)
+  nameWithType: ConditionTests.WaitAsync_with_invalid_bounds_throws_ArgumentOutOfRangeException(long, long)
+  fullName: CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_with_invalid_bounds_throws_ArgumentOutOfRangeException(long, long)
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Verification
+  summary: >-
+    Checks that a negative timeout or a non-positive interval throws
+
+    <xref href="System.ArgumentOutOfRangeException" data-throw-if-not-resolved="false"></xref>.
+  remarks: >-
+    Originating requirement: FR03 / V03. Method: wait with each invalid
+
+    bound. Expected outcome: ArgumentOutOfRangeException. Failure
+
+    impact: a negative bound or zero interval would spin or expire
+
+    unpredictably. Corrective action: validate the bounds at the
+
+    boundary.
+  example: []
+  syntax:
+    content: >-
+      [Theory]
+
+      [InlineData(new object[] { -1, 1000 })]
+
+      [InlineData(new object[] { 1000, 0 })]
+
+      [InlineData(new object[] { 1000, -1 })]
+
+      public Task WaitAsync_with_invalid_bounds_throws_ArgumentOutOfRangeException(long timeoutMilliseconds, long intervalMilliseconds)
+    parameters:
+    - id: timeoutMilliseconds
+      type: System.Int64
+    - id: intervalMilliseconds
+      type: System.Int64
+    return:
+      type: System.Threading.Tasks.Task
+    content.vb: >-
+      <Theory>
+
+      <InlineData(New Object() { -1, 1000 })>
+
+      <InlineData(New Object() { 1000, 0 })>
+
+      <InlineData(New Object() { 1000, -1 })>
+
+      Public Function WaitAsync_with_invalid_bounds_throws_ArgumentOutOfRangeException(timeoutMilliseconds As Long, intervalMilliseconds As Long) As Task
+  overload: CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_with_invalid_bounds_throws_ArgumentOutOfRangeException*
+  attributes:
+  - type: Xunit.TheoryAttribute
+    ctor: Xunit.TheoryAttribute.#ctor
+    arguments: []
+  nameWithType.vb: ConditionTests.WaitAsync_with_invalid_bounds_throws_ArgumentOutOfRangeException(Long, Long)
+  fullName.vb: CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_with_invalid_bounds_throws_ArgumentOutOfRangeException(Long, Long)
+  name.vb: WaitAsync_with_invalid_bounds_throws_ArgumentOutOfRangeException(Long, Long)
+- uid: CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_with_null_delegate_throws_ArgumentNullException
+  commentId: M:CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_with_null_delegate_throws_ArgumentNullException
+  id: WaitAsync_with_null_delegate_throws_ArgumentNullException
+  parent: CyberAus.Assurance.Tests.Verification.ConditionTests
+  langs:
+  - csharp
+  - vb
+  name: WaitAsync_with_null_delegate_throws_ArgumentNullException()
+  nameWithType: ConditionTests.WaitAsync_with_null_delegate_throws_ArgumentNullException()
+  fullName: CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_with_null_delegate_throws_ArgumentNullException()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Verification
+  summary: >-
+    Checks that a null predicate or observer throws
+
+    <xref href="System.ArgumentNullException" data-throw-if-not-resolved="false"></xref>.
+  remarks: >-
+    Originating requirement: FR03 / V03. Method: wait with a null
+
+    predicate or observer. Expected outcome: ArgumentNullException.
+
+    Failure impact: a null would fail later as a confusing error.
+
+    Corrective action: validate delegates at the boundary.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public Task WaitAsync_with_null_delegate_throws_ArgumentNullException()
+    return:
+      type: System.Threading.Tasks.Task
+    content.vb: >-
+      <Fact>
+
+      Public Function WaitAsync_with_null_delegate_throws_ArgumentNullException() As Task
+  overload: CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_with_null_delegate_throws_ArgumentNullException*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+references:
+- uid: CyberAus.Assurance.Verification.Condition
+  commentId: T:CyberAus.Assurance.Verification.Condition
+  name: Condition
+  nameWithType: Condition
+  fullName: CyberAus.Assurance.Verification.Condition
+- uid: Microsoft.Extensions.Time.Testing.FakeTimeProvider
+  commentId: T:Microsoft.Extensions.Time.Testing.FakeTimeProvider
+  isExternal: true
+  name: FakeTimeProvider
+  nameWithType: FakeTimeProvider
+  fullName: Microsoft.Extensions.Time.Testing.FakeTimeProvider
+- uid: CyberAus.Assurance.Tests.Verification
+  commentId: N:CyberAus.Assurance.Tests.Verification
+  name: CyberAus.Assurance.Tests.Verification
+  nameWithType: CyberAus.Assurance.Tests.Verification
+  fullName: CyberAus.Assurance.Tests.Verification
+  spec.csharp:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Tests
+    name: Tests
+  - name: .
+  - uid: CyberAus.Assurance.Tests.Verification
+    name: Verification
+  spec.vb:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Tests
+    name: Tests
+  - name: .
+  - uid: CyberAus.Assurance.Tests.Verification
+    name: Verification
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_bool_immediate_success_evaluates_once_without_sleep*
+  commentId: Overload:CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_bool_immediate_success_evaluates_once_without_sleep
+  href: CyberAus.Assurance.Tests.Verification.ConditionTests.html#CyberAus_Assurance_Tests_Verification_ConditionTests_WaitAsync_bool_immediate_success_evaluates_once_without_sleep
+  name: WaitAsync_bool_immediate_success_evaluates_once_without_sleep
+  nameWithType: ConditionTests.WaitAsync_bool_immediate_success_evaluates_once_without_sleep
+  fullName: CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_bool_immediate_success_evaluates_once_without_sleep
+- uid: System.Threading.Tasks.Task
+  commentId: T:System.Threading.Tasks.Task
+  parent: System.Threading.Tasks
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task
+  name: Task
+  nameWithType: Task
+  fullName: System.Threading.Tasks.Task
+- uid: System.Threading.Tasks
+  commentId: N:System.Threading.Tasks
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Threading.Tasks
+  nameWithType: System.Threading.Tasks
+  fullName: System.Threading.Tasks
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+- uid: CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_bool_eventual_success_polls_until_satisfied*
+  commentId: Overload:CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_bool_eventual_success_polls_until_satisfied
+  href: CyberAus.Assurance.Tests.Verification.ConditionTests.html#CyberAus_Assurance_Tests_Verification_ConditionTests_WaitAsync_bool_eventual_success_polls_until_satisfied
+  name: WaitAsync_bool_eventual_success_polls_until_satisfied
+  nameWithType: ConditionTests.WaitAsync_bool_eventual_success_polls_until_satisfied
+  fullName: CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_bool_eventual_success_polls_until_satisfied
+- uid: CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_generic_returns_first_satisfying_observation_without_extra_fetch*
+  commentId: Overload:CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_generic_returns_first_satisfying_observation_without_extra_fetch
+  href: CyberAus.Assurance.Tests.Verification.ConditionTests.html#CyberAus_Assurance_Tests_Verification_ConditionTests_WaitAsync_generic_returns_first_satisfying_observation_without_extra_fetch
+  name: WaitAsync_generic_returns_first_satisfying_observation_without_extra_fetch
+  nameWithType: ConditionTests.WaitAsync_generic_returns_first_satisfying_observation_without_extra_fetch
+  fullName: CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_generic_returns_first_satisfying_observation_without_extra_fetch
+- uid: System.TimeoutException
+  commentId: T:System.TimeoutException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.timeoutexception
+  name: TimeoutException
+  nameWithType: TimeoutException
+  fullName: System.TimeoutException
+- uid: CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_bool_timeout_reports_timeout_and_last_state*
+  commentId: Overload:CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_bool_timeout_reports_timeout_and_last_state
+  href: CyberAus.Assurance.Tests.Verification.ConditionTests.html#CyberAus_Assurance_Tests_Verification_ConditionTests_WaitAsync_bool_timeout_reports_timeout_and_last_state
+  name: WaitAsync_bool_timeout_reports_timeout_and_last_state
+  nameWithType: ConditionTests.WaitAsync_bool_timeout_reports_timeout_and_last_state
+  fullName: CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_bool_timeout_reports_timeout_and_last_state
+- uid: CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_generic_timeout_reports_last_observation*
+  commentId: Overload:CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_generic_timeout_reports_last_observation
+  href: CyberAus.Assurance.Tests.Verification.ConditionTests.html#CyberAus_Assurance_Tests_Verification_ConditionTests_WaitAsync_generic_timeout_reports_last_observation
+  name: WaitAsync_generic_timeout_reports_last_observation
+  nameWithType: ConditionTests.WaitAsync_generic_timeout_reports_last_observation
+  fullName: CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_generic_timeout_reports_last_observation
+- uid: System.OperationCanceledException
+  commentId: T:System.OperationCanceledException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.operationcanceledexception
+  name: OperationCanceledException
+  nameWithType: OperationCanceledException
+  fullName: System.OperationCanceledException
+- uid: CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_bool_pre_cancelled_token_cancels_without_evaluating*
+  commentId: Overload:CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_bool_pre_cancelled_token_cancels_without_evaluating
+  href: CyberAus.Assurance.Tests.Verification.ConditionTests.html#CyberAus_Assurance_Tests_Verification_ConditionTests_WaitAsync_bool_pre_cancelled_token_cancels_without_evaluating
+  name: WaitAsync_bool_pre_cancelled_token_cancels_without_evaluating
+  nameWithType: ConditionTests.WaitAsync_bool_pre_cancelled_token_cancels_without_evaluating
+  fullName: CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_bool_pre_cancelled_token_cancels_without_evaluating
+- uid: CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_bool_cancel_during_wait_raises_OperationCanceledException*
+  commentId: Overload:CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_bool_cancel_during_wait_raises_OperationCanceledException
+  href: CyberAus.Assurance.Tests.Verification.ConditionTests.html#CyberAus_Assurance_Tests_Verification_ConditionTests_WaitAsync_bool_cancel_during_wait_raises_OperationCanceledException
+  name: WaitAsync_bool_cancel_during_wait_raises_OperationCanceledException
+  nameWithType: ConditionTests.WaitAsync_bool_cancel_during_wait_raises_OperationCanceledException
+  fullName: CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_bool_cancel_during_wait_raises_OperationCanceledException
+- uid: CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_bool_observer_exception_propagates_unwrapped*
+  commentId: Overload:CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_bool_observer_exception_propagates_unwrapped
+  href: CyberAus.Assurance.Tests.Verification.ConditionTests.html#CyberAus_Assurance_Tests_Verification_ConditionTests_WaitAsync_bool_observer_exception_propagates_unwrapped
+  name: WaitAsync_bool_observer_exception_propagates_unwrapped
+  nameWithType: ConditionTests.WaitAsync_bool_observer_exception_propagates_unwrapped
+  fullName: CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_bool_observer_exception_propagates_unwrapped
+- uid: System.ArgumentOutOfRangeException
+  commentId: T:System.ArgumentOutOfRangeException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception
+  name: ArgumentOutOfRangeException
+  nameWithType: ArgumentOutOfRangeException
+  fullName: System.ArgumentOutOfRangeException
+- uid: CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_with_invalid_bounds_throws_ArgumentOutOfRangeException*
+  commentId: Overload:CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_with_invalid_bounds_throws_ArgumentOutOfRangeException
+  href: CyberAus.Assurance.Tests.Verification.ConditionTests.html#CyberAus_Assurance_Tests_Verification_ConditionTests_WaitAsync_with_invalid_bounds_throws_ArgumentOutOfRangeException_System_Int64_System_Int64_
+  name: WaitAsync_with_invalid_bounds_throws_ArgumentOutOfRangeException
+  nameWithType: ConditionTests.WaitAsync_with_invalid_bounds_throws_ArgumentOutOfRangeException
+  fullName: CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_with_invalid_bounds_throws_ArgumentOutOfRangeException
+- uid: System.Int64
+  commentId: T:System.Int64
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int64
+  name: long
+  nameWithType: long
+  fullName: long
+  nameWithType.vb: Long
+  fullName.vb: Long
+  name.vb: Long
+- uid: System.ArgumentNullException
+  commentId: T:System.ArgumentNullException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.argumentnullexception
+  name: ArgumentNullException
+  nameWithType: ArgumentNullException
+  fullName: System.ArgumentNullException
+- uid: CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_with_null_delegate_throws_ArgumentNullException*
+  commentId: Overload:CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_with_null_delegate_throws_ArgumentNullException
+  href: CyberAus.Assurance.Tests.Verification.ConditionTests.html#CyberAus_Assurance_Tests_Verification_ConditionTests_WaitAsync_with_null_delegate_throws_ArgumentNullException
+  name: WaitAsync_with_null_delegate_throws_ArgumentNullException
+  nameWithType: ConditionTests.WaitAsync_with_null_delegate_throws_ArgumentNullException
+  fullName: CyberAus.Assurance.Tests.Verification.ConditionTests.WaitAsync_with_null_delegate_throws_ArgumentNullException

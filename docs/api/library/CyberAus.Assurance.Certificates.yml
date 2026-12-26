@@ -1,0 +1,69 @@
+### YamlMime:ManagedReference
+items:
+- uid: CyberAus.Assurance.Certificates
+  commentId: N:CyberAus.Assurance.Certificates
+  id: CyberAus.Assurance.Certificates
+  children:
+  - CyberAus.Assurance.Certificates.CertificateFixture
+  - CyberAus.Assurance.Certificates.CertificateInspector
+  - CyberAus.Assurance.Certificates.CertificatePolicy
+  - CyberAus.Assurance.Certificates.CertificateValidation
+  langs:
+  - csharp
+  - vb
+  name: CyberAus.Assurance.Certificates
+  nameWithType: CyberAus.Assurance.Certificates
+  fullName: CyberAus.Assurance.Certificates
+  type: Namespace
+  assemblies:
+  - CyberAus.Assurance
+references:
+- uid: CyberAus.Assurance.Certificates.CertificateFixture
+  commentId: T:CyberAus.Assurance.Certificates.CertificateFixture
+  href: CyberAus.Assurance.Certificates.CertificateFixture.html
+  name: CertificateFixture
+  nameWithType: CertificateFixture
+  fullName: CyberAus.Assurance.Certificates.CertificateFixture
+- uid: CyberAus.Assurance.Certificates.CertificateInspector
+  commentId: T:CyberAus.Assurance.Certificates.CertificateInspector
+  href: CyberAus.Assurance.Certificates.CertificateInspector.html
+  name: CertificateInspector
+  nameWithType: CertificateInspector
+  fullName: CyberAus.Assurance.Certificates.CertificateInspector
+- uid: CyberAus.Assurance.Certificates.CertificateValidation
+  commentId: T:CyberAus.Assurance.Certificates.CertificateValidation
+  parent: CyberAus.Assurance.Certificates
+  href: CyberAus.Assurance.Certificates.CertificateValidation.html
+  name: CertificateValidation
+  nameWithType: CertificateValidation
+  fullName: CyberAus.Assurance.Certificates.CertificateValidation
+- uid: CyberAus.Assurance.Certificates.CertificatePolicy
+  commentId: T:CyberAus.Assurance.Certificates.CertificatePolicy
+  parent: CyberAus.Assurance.Certificates
+  href: CyberAus.Assurance.Certificates.CertificatePolicy.html
+  name: CertificatePolicy
+  nameWithType: CertificatePolicy
+  fullName: CyberAus.Assurance.Certificates.CertificatePolicy
+- uid: CyberAus.Assurance.Certificates
+  commentId: N:CyberAus.Assurance.Certificates
+  name: CyberAus.Assurance.Certificates
+  nameWithType: CyberAus.Assurance.Certificates
+  fullName: CyberAus.Assurance.Certificates
+  spec.csharp:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Certificates
+    name: Certificates
+  spec.vb:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Certificates
+    name: Certificates

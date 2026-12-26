@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Restore, build, test, document, pack
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore (once per candidate)
+        run: dotnet restore CyberAus.Assurance.slnx
+
+      - name: Build (once per candidate)
+        run: dotnet build CyberAus.Assurance.slnx --no-restore --configuration Release
+
+      - name: Inspect dependencies and source risks
+        run: |
+          dotnet list CyberAus.Assurance.slnx package --vulnerable --include-transitive
+          dotnet list src/CyberAus.Assurance/CyberAus.Assurance.csproj reference
+
+      - name: Test with native and JUnit results
+        # A failing test run fails this step; artifact upload below still runs.
+        run: |
+          dotnet test tests/CyberAus.Assurance.Tests/CyberAus.Assurance.Tests.csproj \
+            --no-build --configuration Release \
+            --logger 'trx;LogFileName=assurance-tests.trx' \
+            --logger 'junit' \
+            --results-directory TestResults
+
+      - name: Upload test results (success and failure)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: TestResults/
+          if-no-files-found: error
+
+      - name: Generate documentation
+        run: |
+          dotnet tool restore
+          dotnet docfx docs/docfx.json
+
+      - name: Pack validated output (no rebuild)
+        run: dotnet pack src/CyberAus.Assurance/CyberAus.Assurance.csproj --no-build --configuration Release --output artifacts
+
+      - name: Upload package
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nuget-package
+          path: artifacts/
+          if-no-files-found: ignore

@@ -1,0 +1,87 @@
+### YamlMime:ManagedReference
+items:
+- uid: CyberAus.Assurance.Verification
+  commentId: N:CyberAus.Assurance.Verification
+  id: CyberAus.Assurance.Verification
+  children:
+  - CyberAus.Assurance.Verification.Canary
+  - CyberAus.Assurance.Verification.Condition
+  - CyberAus.Assurance.Verification.CoverageComparer
+  - CyberAus.Assurance.Verification.CoverageComparison`1
+  langs:
+  - csharp
+  - vb
+  name: CyberAus.Assurance.Verification
+  nameWithType: CyberAus.Assurance.Verification
+  fullName: CyberAus.Assurance.Verification
+  type: Namespace
+  assemblies:
+  - CyberAus.Assurance
+references:
+- uid: CyberAus.Assurance.Verification.Canary
+  commentId: T:CyberAus.Assurance.Verification.Canary
+  parent: CyberAus.Assurance.Verification
+  href: CyberAus.Assurance.Verification.Canary.html
+  name: Canary
+  nameWithType: Canary
+  fullName: CyberAus.Assurance.Verification.Canary
+- uid: CyberAus.Assurance.Verification.Condition
+  commentId: T:CyberAus.Assurance.Verification.Condition
+  href: CyberAus.Assurance.Verification.Condition.html
+  name: Condition
+  nameWithType: Condition
+  fullName: CyberAus.Assurance.Verification.Condition
+- uid: CyberAus.Assurance.Verification.CoverageComparer
+  commentId: T:CyberAus.Assurance.Verification.CoverageComparer
+  href: CyberAus.Assurance.Verification.CoverageComparer.html
+  name: CoverageComparer
+  nameWithType: CoverageComparer
+  fullName: CyberAus.Assurance.Verification.CoverageComparer
+- uid: CyberAus.Assurance.Verification.CoverageComparison`1
+  commentId: T:CyberAus.Assurance.Verification.CoverageComparison`1
+  href: CyberAus.Assurance.Verification.CoverageComparison-1.html
+  name: CoverageComparison<T>
+  nameWithType: CoverageComparison<T>
+  fullName: CyberAus.Assurance.Verification.CoverageComparison<T>
+  nameWithType.vb: CoverageComparison(Of T)
+  fullName.vb: CyberAus.Assurance.Verification.CoverageComparison(Of T)
+  name.vb: CoverageComparison(Of T)
+  spec.csharp:
+  - uid: CyberAus.Assurance.Verification.CoverageComparison`1
+    name: CoverageComparison
+    href: CyberAus.Assurance.Verification.CoverageComparison-1.html
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: CyberAus.Assurance.Verification.CoverageComparison`1
+    name: CoverageComparison
+    href: CyberAus.Assurance.Verification.CoverageComparison-1.html
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: CyberAus.Assurance.Verification
+  commentId: N:CyberAus.Assurance.Verification
+  name: CyberAus.Assurance.Verification
+  nameWithType: CyberAus.Assurance.Verification
+  fullName: CyberAus.Assurance.Verification
+  spec.csharp:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Verification
+    name: Verification
+  spec.vb:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Verification
+    name: Verification

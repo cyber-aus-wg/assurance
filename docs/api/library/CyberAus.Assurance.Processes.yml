@@ -1,0 +1,54 @@
+### YamlMime:ManagedReference
+items:
+- uid: CyberAus.Assurance.Processes
+  commentId: N:CyberAus.Assurance.Processes
+  id: CyberAus.Assurance.Processes
+  children:
+  - CyberAus.Assurance.Processes.ProcessIdentity
+  - CyberAus.Assurance.Processes.ProcessInspector
+  langs:
+  - csharp
+  - vb
+  name: CyberAus.Assurance.Processes
+  nameWithType: CyberAus.Assurance.Processes
+  fullName: CyberAus.Assurance.Processes
+  type: Namespace
+  assemblies:
+  - CyberAus.Assurance
+references:
+- uid: CyberAus.Assurance.Processes.ProcessIdentity
+  commentId: T:CyberAus.Assurance.Processes.ProcessIdentity
+  parent: CyberAus.Assurance.Processes
+  href: CyberAus.Assurance.Processes.ProcessIdentity.html
+  name: ProcessIdentity
+  nameWithType: ProcessIdentity
+  fullName: CyberAus.Assurance.Processes.ProcessIdentity
+- uid: CyberAus.Assurance.Processes.ProcessInspector
+  commentId: T:CyberAus.Assurance.Processes.ProcessInspector
+  href: CyberAus.Assurance.Processes.ProcessInspector.html
+  name: ProcessInspector
+  nameWithType: ProcessInspector
+  fullName: CyberAus.Assurance.Processes.ProcessInspector
+- uid: CyberAus.Assurance.Processes
+  commentId: N:CyberAus.Assurance.Processes
+  name: CyberAus.Assurance.Processes
+  nameWithType: CyberAus.Assurance.Processes
+  fullName: CyberAus.Assurance.Processes
+  spec.csharp:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Processes
+    name: Processes
+  spec.vb:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Processes
+    name: Processes

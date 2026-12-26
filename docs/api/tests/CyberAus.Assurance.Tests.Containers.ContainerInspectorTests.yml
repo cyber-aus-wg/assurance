@@ -1,0 +1,984 @@
+### YamlMime:ManagedReference
+items:
+- uid: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests
+  commentId: T:CyberAus.Assurance.Tests.Containers.ContainerInspectorTests
+  id: ContainerInspectorTests
+  parent: CyberAus.Assurance.Tests.Containers
+  children:
+  - CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.DisposeAsync
+  - CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetContainerAsync_reports_known_configuration_by_name_and_id
+  - CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetContainerAsync_reports_unstarted_container_without_start_time
+  - CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetEffectiveUserAsync_differs_from_configured_user_when_entrypoint_drops_privileges
+  - CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetEffectiveUserAsync_does_not_substitute_configured_user
+  - CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetEffectiveUserAsync_reports_runtime_identity
+  - CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetMountsAsync_reports_read_only_writable_and_empty
+  - CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetSecurityAsync_distinguishes_hardened_and_privileged_containers
+  - CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.Health_failure_timeout_cancellation_and_unconfigured_wait_fail_explicitly
+  - CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.Health_reports_none_then_starting_then_healthy
+  - CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.InitializeAsync
+  - CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.Missing_container_unavailable_runtime_and_blank_name_fail_explicitly
+  langs:
+  - csharp
+  - vb
+  name: ContainerInspectorTests
+  nameWithType: ContainerInspectorTests
+  fullName: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests
+  type: Class
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Containers
+  summary: Tests for <xref href="CyberAus.Assurance.Containers.ContainerInspector" data-throw-if-not-resolved="false"></xref> against disposable Docker containers.
+  remarks: >-
+    What is checked: container information, security settings, health,
+
+    mounts and effective identity (FR08, I04–I08) against containers created
+
+    here with known configuration, verified with independent runtime
+
+    inspection. Requires a local Docker daemon and the <code>alpine:3.21</code>
+
+    image; Linux only. Expected outcome: observations equal the fixture
+
+    configuration, failures never become empty or safe defaults. Failure
+
+    impact: misread container state could certify an insecure deployment.
+
+    Corrective action: read each setting from its own runtime source. Every
+
+    container is force-removed on disposal, including after failures.
+  example: []
+  syntax:
+    content: >-
+      [Trait("Requirement", "FR08")]
+
+      [Trait("Category", "Inspection")]
+
+      [Trait("TestType", "Integration")]
+
+      [Trait("Component", "ContainerInspector")]
+
+      [Trait("Platform", "Linux")]
+
+      public sealed class ContainerInspectorTests : IAsyncLifetime
+    content.vb: >-
+      <Trait("Requirement", "FR08")>
+
+      <Trait("Category", "Inspection")>
+
+      <Trait("TestType", "Integration")>
+
+      <Trait("Component", "ContainerInspector")>
+
+      <Trait("Platform", "Linux")>
+
+      Public NotInheritable Class ContainerInspectorTests Implements IAsyncLifetime
+  inheritance:
+  - System.Object
+  implements:
+  - Xunit.IAsyncLifetime
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+  attributes:
+  - type: Xunit.TraitAttribute
+    ctor: Xunit.TraitAttribute.#ctor(System.String,System.String)
+    arguments:
+    - type: System.String
+      value: Requirement
+    - type: System.String
+      value: FR08
+  - type: Xunit.TraitAttribute
+    ctor: Xunit.TraitAttribute.#ctor(System.String,System.String)
+    arguments:
+    - type: System.String
+      value: Category
+    - type: System.String
+      value: Inspection
+  - type: Xunit.TraitAttribute
+    ctor: Xunit.TraitAttribute.#ctor(System.String,System.String)
+    arguments:
+    - type: System.String
+      value: TestType
+    - type: System.String
+      value: Integration
+  - type: Xunit.TraitAttribute
+    ctor: Xunit.TraitAttribute.#ctor(System.String,System.String)
+    arguments:
+    - type: System.String
+      value: Component
+    - type: System.String
+      value: ContainerInspector
+  - type: Xunit.TraitAttribute
+    ctor: Xunit.TraitAttribute.#ctor(System.String,System.String)
+    arguments:
+    - type: System.String
+      value: Platform
+    - type: System.String
+      value: Linux
+- uid: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.InitializeAsync
+  commentId: M:CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.InitializeAsync
+  id: InitializeAsync
+  parent: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests
+  langs:
+  - csharp
+  - vb
+  name: InitializeAsync()
+  nameWithType: ContainerInspectorTests.InitializeAsync()
+  fullName: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.InitializeAsync()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Containers
+  summary: Called immediately after the class has been created, before it is used.
+  example: []
+  syntax:
+    content: public Task InitializeAsync()
+    return:
+      type: System.Threading.Tasks.Task
+    content.vb: Public Function InitializeAsync() As Task
+  overload: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.InitializeAsync*
+  implements:
+  - Xunit.IAsyncLifetime.InitializeAsync
+- uid: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.DisposeAsync
+  commentId: M:CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.DisposeAsync
+  id: DisposeAsync
+  parent: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests
+  langs:
+  - csharp
+  - vb
+  name: DisposeAsync()
+  nameWithType: ContainerInspectorTests.DisposeAsync()
+  fullName: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.DisposeAsync()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Containers
+  summary: Force-removes every fixture container and temporary directory.
+  example: []
+  syntax:
+    content: public Task DisposeAsync()
+    return:
+      type: System.Threading.Tasks.Task
+      description: A task that completes when cleanup ends.
+    content.vb: Public Function DisposeAsync() As Task
+  overload: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.DisposeAsync*
+  implements:
+  - Xunit.IAsyncLifetime.DisposeAsync
+- uid: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetContainerAsync_reports_known_configuration_by_name_and_id
+  commentId: M:CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetContainerAsync_reports_known_configuration_by_name_and_id
+  id: GetContainerAsync_reports_known_configuration_by_name_and_id
+  parent: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests
+  langs:
+  - csharp
+  - vb
+  name: GetContainerAsync_reports_known_configuration_by_name_and_id()
+  nameWithType: ContainerInspectorTests.GetContainerAsync_reports_known_configuration_by_name_and_id()
+  fullName: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetContainerAsync_reports_known_configuration_by_name_and_id()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Containers
+  summary: Checks container information against independent runtime data.
+  remarks: >-
+    Method: create a named container with a user and compare lookups by
+
+    name and id with the image id from the image API. Expected outcome:
+
+    matching identity, image, state, user and zero restarts.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public Task GetContainerAsync_reports_known_configuration_by_name_and_id()
+    return:
+      type: System.Threading.Tasks.Task
+      description: A task that completes when the check ends.
+    content.vb: >-
+      <Fact>
+
+      Public Function GetContainerAsync_reports_known_configuration_by_name_and_id() As Task
+  overload: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetContainerAsync_reports_known_configuration_by_name_and_id*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetContainerAsync_reports_unstarted_container_without_start_time
+  commentId: M:CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetContainerAsync_reports_unstarted_container_without_start_time
+  id: GetContainerAsync_reports_unstarted_container_without_start_time
+  parent: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests
+  langs:
+  - csharp
+  - vb
+  name: GetContainerAsync_reports_unstarted_container_without_start_time()
+  nameWithType: ContainerInspectorTests.GetContainerAsync_reports_unstarted_container_without_start_time()
+  fullName: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetContainerAsync_reports_unstarted_container_without_start_time()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Containers
+  summary: Checks a created-but-not-started container reports no start time or user.
+  remarks: >-
+    Method: create without starting. Expected outcome: Created state, no
+
+    start time, null configured user.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public Task GetContainerAsync_reports_unstarted_container_without_start_time()
+    return:
+      type: System.Threading.Tasks.Task
+      description: A task that completes when the check ends.
+    content.vb: >-
+      <Fact>
+
+      Public Function GetContainerAsync_reports_unstarted_container_without_start_time() As Task
+  overload: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetContainerAsync_reports_unstarted_container_without_start_time*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.Missing_container_unavailable_runtime_and_blank_name_fail_explicitly
+  commentId: M:CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.Missing_container_unavailable_runtime_and_blank_name_fail_explicitly
+  id: Missing_container_unavailable_runtime_and_blank_name_fail_explicitly
+  parent: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests
+  langs:
+  - csharp
+  - vb
+  name: Missing_container_unavailable_runtime_and_blank_name_fail_explicitly()
+  nameWithType: ContainerInspectorTests.Missing_container_unavailable_runtime_and_blank_name_fail_explicitly()
+  fullName: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.Missing_container_unavailable_runtime_and_blank_name_fail_explicitly()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Containers
+  summary: Checks missing container, unavailable runtime and invalid input fail explicitly.
+  remarks: >-
+    Method: query an absent name, use a client for a non-existent socket
+
+    and pass a blank name. Expected outcome: not-found, a connection
+
+    failure that is not a not-found, and ArgumentException.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public Task Missing_container_unavailable_runtime_and_blank_name_fail_explicitly()
+    return:
+      type: System.Threading.Tasks.Task
+      description: A task that completes when the check ends.
+    content.vb: >-
+      <Fact>
+
+      Public Function Missing_container_unavailable_runtime_and_blank_name_fail_explicitly() As Task
+  overload: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.Missing_container_unavailable_runtime_and_blank_name_fail_explicitly*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetSecurityAsync_distinguishes_hardened_and_privileged_containers
+  commentId: M:CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetSecurityAsync_distinguishes_hardened_and_privileged_containers
+  id: GetSecurityAsync_distinguishes_hardened_and_privileged_containers
+  parent: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests
+  langs:
+  - csharp
+  - vb
+  name: GetSecurityAsync_distinguishes_hardened_and_privileged_containers()
+  nameWithType: ContainerInspectorTests.GetSecurityAsync_distinguishes_hardened_and_privileged_containers()
+  fullName: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetSecurityAsync_distinguishes_hardened_and_privileged_containers()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Containers
+  summary: Checks contrasting security configurations.
+  remarks: >-
+    Method: inspect a hardened container (read-only root, dropped and
+
+    added capabilities, no-new-privileges) and a privileged host-namespace
+
+    container. Expected outcome: each setting matches how it was created.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public Task GetSecurityAsync_distinguishes_hardened_and_privileged_containers()
+    return:
+      type: System.Threading.Tasks.Task
+      description: A task that completes when the check ends.
+    content.vb: >-
+      <Fact>
+
+      Public Function GetSecurityAsync_distinguishes_hardened_and_privileged_containers() As Task
+  overload: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetSecurityAsync_distinguishes_hardened_and_privileged_containers*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.Health_reports_none_then_starting_then_healthy
+  commentId: M:CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.Health_reports_none_then_starting_then_healthy
+  id: Health_reports_none_then_starting_then_healthy
+  parent: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests
+  langs:
+  - csharp
+  - vb
+  name: Health_reports_none_then_starting_then_healthy()
+  nameWithType: ContainerInspectorTests.Health_reports_none_then_starting_then_healthy()
+  fullName: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.Health_reports_none_then_starting_then_healthy()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Containers
+  summary: Checks health states and a real transition to healthy.
+  remarks: >-
+    Method: a container whose check passes once a file appears. Expected
+
+    outcome: no check reports None; the checked container is Starting
+
+    then Healthy through WaitForHealthAsync with a last check time.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public Task Health_reports_none_then_starting_then_healthy()
+    return:
+      type: System.Threading.Tasks.Task
+      description: A task that completes when the check ends.
+    content.vb: >-
+      <Fact>
+
+      Public Function Health_reports_none_then_starting_then_healthy() As Task
+  overload: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.Health_reports_none_then_starting_then_healthy*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.Health_failure_timeout_cancellation_and_unconfigured_wait_fail_explicitly
+  commentId: M:CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.Health_failure_timeout_cancellation_and_unconfigured_wait_fail_explicitly
+  id: Health_failure_timeout_cancellation_and_unconfigured_wait_fail_explicitly
+  parent: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests
+  langs:
+  - csharp
+  - vb
+  name: Health_failure_timeout_cancellation_and_unconfigured_wait_fail_explicitly()
+  nameWithType: ContainerInspectorTests.Health_failure_timeout_cancellation_and_unconfigured_wait_fail_explicitly()
+  fullName: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.Health_failure_timeout_cancellation_and_unconfigured_wait_fail_explicitly()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Containers
+  summary: Checks unhealthy, stopped, timeout, cancellation and unconfigured waiting.
+  remarks: >-
+    Method: a permanently failing check, an exited container and a
+
+    container without a check. Expected outcome: Unhealthy with failures;
+
+    the wait times out rather than succeeding; cancellation propagates;
+
+    waiting on an unconfigured check is an explicit error.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public Task Health_failure_timeout_cancellation_and_unconfigured_wait_fail_explicitly()
+    return:
+      type: System.Threading.Tasks.Task
+      description: A task that completes when the check ends.
+    content.vb: >-
+      <Fact>
+
+      Public Function Health_failure_timeout_cancellation_and_unconfigured_wait_fail_explicitly() As Task
+  overload: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.Health_failure_timeout_cancellation_and_unconfigured_wait_fail_explicitly*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetMountsAsync_reports_read_only_writable_and_empty
+  commentId: M:CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetMountsAsync_reports_read_only_writable_and_empty
+  id: GetMountsAsync_reports_read_only_writable_and_empty
+  parent: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests
+  langs:
+  - csharp
+  - vb
+  name: GetMountsAsync_reports_read_only_writable_and_empty()
+  nameWithType: ContainerInspectorTests.GetMountsAsync_reports_read_only_writable_and_empty()
+  fullName: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetMountsAsync_reports_read_only_writable_and_empty()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Containers
+  summary: Checks mount observations including an empty list.
+  remarks: >-
+    Method: bind-mount one read-only and one writable directory, and a
+
+    container with none. Expected outcome: both mounts with correct
+
+    modes; a genuinely empty list for the other; an unexpected mount is
+
+    visible to the caller.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public Task GetMountsAsync_reports_read_only_writable_and_empty()
+    return:
+      type: System.Threading.Tasks.Task
+      description: A task that completes when the check ends.
+    content.vb: >-
+      <Fact>
+
+      Public Function GetMountsAsync_reports_read_only_writable_and_empty() As Task
+  overload: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetMountsAsync_reports_read_only_writable_and_empty*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetEffectiveUserAsync_reports_runtime_identity
+  commentId: M:CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetEffectiveUserAsync_reports_runtime_identity
+  id: GetEffectiveUserAsync_reports_runtime_identity
+  parent: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests
+  langs:
+  - csharp
+  - vb
+  name: GetEffectiveUserAsync_reports_runtime_identity()
+  nameWithType: ContainerInspectorTests.GetEffectiveUserAsync_reports_runtime_identity()
+  fullName: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetEffectiveUserAsync_reports_runtime_identity()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Containers
+  summary: Checks effective identity for root and non-root containers.
+  remarks: >-
+    Method: containers run as root and as 1234:4321. Expected outcome: numeric ids match what was
+
+    configured and elevation is derived from the effective uid.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public Task GetEffectiveUserAsync_reports_runtime_identity()
+    return:
+      type: System.Threading.Tasks.Task
+      description: A task that completes when the check ends.
+    content.vb: >-
+      <Fact>
+
+      Public Function GetEffectiveUserAsync_reports_runtime_identity() As Task
+  overload: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetEffectiveUserAsync_reports_runtime_identity*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetEffectiveUserAsync_does_not_substitute_configured_user
+  commentId: M:CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetEffectiveUserAsync_does_not_substitute_configured_user
+  id: GetEffectiveUserAsync_does_not_substitute_configured_user
+  parent: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests
+  langs:
+  - csharp
+  - vb
+  name: GetEffectiveUserAsync_does_not_substitute_configured_user()
+  nameWithType: ContainerInspectorTests.GetEffectiveUserAsync_does_not_substitute_configured_user()
+  fullName: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetEffectiveUserAsync_does_not_substitute_configured_user()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Containers
+  summary: Checks configuration is never substituted for an unobtainable runtime identity.
+  remarks: >-
+    Method: a stopped container with a readable configured user. Expected
+
+    outcome: configuration is available but the effective identity fails
+
+    explicitly. Failure impact: a configured value would stand in for an
+
+    unverified runtime identity.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public Task GetEffectiveUserAsync_does_not_substitute_configured_user()
+    return:
+      type: System.Threading.Tasks.Task
+      description: A task that completes when the check ends.
+    content.vb: >-
+      <Fact>
+
+      Public Function GetEffectiveUserAsync_does_not_substitute_configured_user() As Task
+  overload: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetEffectiveUserAsync_does_not_substitute_configured_user*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetEffectiveUserAsync_differs_from_configured_user_when_entrypoint_drops_privileges
+  commentId: M:CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetEffectiveUserAsync_differs_from_configured_user_when_entrypoint_drops_privileges
+  id: GetEffectiveUserAsync_differs_from_configured_user_when_entrypoint_drops_privileges
+  parent: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests
+  langs:
+  - csharp
+  - vb
+  name: GetEffectiveUserAsync_differs_from_configured_user_when_entrypoint_drops_privileges()
+  nameWithType: ContainerInspectorTests.GetEffectiveUserAsync_differs_from_configured_user_when_entrypoint_drops_privileges()
+  fullName: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetEffectiveUserAsync_differs_from_configured_user_when_entrypoint_drops_privileges()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Containers
+  summary: Checks a deliberate difference between configured and effective identity.
+  remarks: >-
+    Method: configure root but have the entrypoint drop to nobody
+
+    before running the main process. Expected outcome: the configured
+
+    user is empty while the effective identity is the dropped, non-root
+
+    one. Failure impact: reporting configuration would call a
+
+    privilege-dropping container root, or the reverse. Corrective
+
+    action: read the identity of the running init process.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public Task GetEffectiveUserAsync_differs_from_configured_user_when_entrypoint_drops_privileges()
+    return:
+      type: System.Threading.Tasks.Task
+      description: A task that completes when the check ends.
+    content.vb: >-
+      <Fact>
+
+      Public Function GetEffectiveUserAsync_differs_from_configured_user_when_entrypoint_drops_privileges() As Task
+  overload: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetEffectiveUserAsync_differs_from_configured_user_when_entrypoint_drops_privileges*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+references:
+- uid: CyberAus.Assurance.Containers.ContainerInspector
+  commentId: T:CyberAus.Assurance.Containers.ContainerInspector
+  name: ContainerInspector
+  nameWithType: ContainerInspector
+  fullName: CyberAus.Assurance.Containers.ContainerInspector
+- uid: CyberAus.Assurance.Tests.Containers
+  commentId: N:CyberAus.Assurance.Tests.Containers
+  name: CyberAus.Assurance.Tests.Containers
+  nameWithType: CyberAus.Assurance.Tests.Containers
+  fullName: CyberAus.Assurance.Tests.Containers
+  spec.csharp:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Tests
+    name: Tests
+  - name: .
+  - uid: CyberAus.Assurance.Tests.Containers
+    name: Containers
+  spec.vb:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Tests
+    name: Tests
+  - name: .
+  - uid: CyberAus.Assurance.Tests.Containers
+    name: Containers
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: Xunit.IAsyncLifetime
+  commentId: T:Xunit.IAsyncLifetime
+  parent: Xunit
+  isExternal: true
+  name: IAsyncLifetime
+  nameWithType: IAsyncLifetime
+  fullName: Xunit.IAsyncLifetime
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: Xunit
+  commentId: N:Xunit
+  isExternal: true
+  name: Xunit
+  nameWithType: Xunit
+  fullName: Xunit
+- uid: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.InitializeAsync*
+  commentId: Overload:CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.InitializeAsync
+  href: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.html#CyberAus_Assurance_Tests_Containers_ContainerInspectorTests_InitializeAsync
+  name: InitializeAsync
+  nameWithType: ContainerInspectorTests.InitializeAsync
+  fullName: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.InitializeAsync
+- uid: Xunit.IAsyncLifetime.InitializeAsync
+  commentId: M:Xunit.IAsyncLifetime.InitializeAsync
+  parent: Xunit.IAsyncLifetime
+  isExternal: true
+  name: InitializeAsync()
+  nameWithType: IAsyncLifetime.InitializeAsync()
+  fullName: Xunit.IAsyncLifetime.InitializeAsync()
+  spec.csharp:
+  - uid: Xunit.IAsyncLifetime.InitializeAsync
+    name: InitializeAsync
+    isExternal: true
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: Xunit.IAsyncLifetime.InitializeAsync
+    name: InitializeAsync
+    isExternal: true
+  - name: (
+  - name: )
+- uid: System.Threading.Tasks.Task
+  commentId: T:System.Threading.Tasks.Task
+  parent: System.Threading.Tasks
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task
+  name: Task
+  nameWithType: Task
+  fullName: System.Threading.Tasks.Task
+- uid: System.Threading.Tasks
+  commentId: N:System.Threading.Tasks
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Threading.Tasks
+  nameWithType: System.Threading.Tasks
+  fullName: System.Threading.Tasks
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+- uid: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.DisposeAsync*
+  commentId: Overload:CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.DisposeAsync
+  href: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.html#CyberAus_Assurance_Tests_Containers_ContainerInspectorTests_DisposeAsync
+  name: DisposeAsync
+  nameWithType: ContainerInspectorTests.DisposeAsync
+  fullName: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.DisposeAsync
+- uid: Xunit.IAsyncLifetime.DisposeAsync
+  commentId: M:Xunit.IAsyncLifetime.DisposeAsync
+  parent: Xunit.IAsyncLifetime
+  isExternal: true
+  name: DisposeAsync()
+  nameWithType: IAsyncLifetime.DisposeAsync()
+  fullName: Xunit.IAsyncLifetime.DisposeAsync()
+  spec.csharp:
+  - uid: Xunit.IAsyncLifetime.DisposeAsync
+    name: DisposeAsync
+    isExternal: true
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: Xunit.IAsyncLifetime.DisposeAsync
+    name: DisposeAsync
+    isExternal: true
+  - name: (
+  - name: )
+- uid: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetContainerAsync_reports_known_configuration_by_name_and_id*
+  commentId: Overload:CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetContainerAsync_reports_known_configuration_by_name_and_id
+  href: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.html#CyberAus_Assurance_Tests_Containers_ContainerInspectorTests_GetContainerAsync_reports_known_configuration_by_name_and_id
+  name: GetContainerAsync_reports_known_configuration_by_name_and_id
+  nameWithType: ContainerInspectorTests.GetContainerAsync_reports_known_configuration_by_name_and_id
+  fullName: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetContainerAsync_reports_known_configuration_by_name_and_id
+- uid: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetContainerAsync_reports_unstarted_container_without_start_time*
+  commentId: Overload:CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetContainerAsync_reports_unstarted_container_without_start_time
+  href: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.html#CyberAus_Assurance_Tests_Containers_ContainerInspectorTests_GetContainerAsync_reports_unstarted_container_without_start_time
+  name: GetContainerAsync_reports_unstarted_container_without_start_time
+  nameWithType: ContainerInspectorTests.GetContainerAsync_reports_unstarted_container_without_start_time
+  fullName: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetContainerAsync_reports_unstarted_container_without_start_time
+- uid: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.Missing_container_unavailable_runtime_and_blank_name_fail_explicitly*
+  commentId: Overload:CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.Missing_container_unavailable_runtime_and_blank_name_fail_explicitly
+  href: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.html#CyberAus_Assurance_Tests_Containers_ContainerInspectorTests_Missing_container_unavailable_runtime_and_blank_name_fail_explicitly
+  name: Missing_container_unavailable_runtime_and_blank_name_fail_explicitly
+  nameWithType: ContainerInspectorTests.Missing_container_unavailable_runtime_and_blank_name_fail_explicitly
+  fullName: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.Missing_container_unavailable_runtime_and_blank_name_fail_explicitly
+- uid: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetSecurityAsync_distinguishes_hardened_and_privileged_containers*
+  commentId: Overload:CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetSecurityAsync_distinguishes_hardened_and_privileged_containers
+  href: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.html#CyberAus_Assurance_Tests_Containers_ContainerInspectorTests_GetSecurityAsync_distinguishes_hardened_and_privileged_containers
+  name: GetSecurityAsync_distinguishes_hardened_and_privileged_containers
+  nameWithType: ContainerInspectorTests.GetSecurityAsync_distinguishes_hardened_and_privileged_containers
+  fullName: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetSecurityAsync_distinguishes_hardened_and_privileged_containers
+- uid: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.Health_reports_none_then_starting_then_healthy*
+  commentId: Overload:CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.Health_reports_none_then_starting_then_healthy
+  href: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.html#CyberAus_Assurance_Tests_Containers_ContainerInspectorTests_Health_reports_none_then_starting_then_healthy
+  name: Health_reports_none_then_starting_then_healthy
+  nameWithType: ContainerInspectorTests.Health_reports_none_then_starting_then_healthy
+  fullName: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.Health_reports_none_then_starting_then_healthy
+- uid: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.Health_failure_timeout_cancellation_and_unconfigured_wait_fail_explicitly*
+  commentId: Overload:CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.Health_failure_timeout_cancellation_and_unconfigured_wait_fail_explicitly
+  href: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.html#CyberAus_Assurance_Tests_Containers_ContainerInspectorTests_Health_failure_timeout_cancellation_and_unconfigured_wait_fail_explicitly
+  name: Health_failure_timeout_cancellation_and_unconfigured_wait_fail_explicitly
+  nameWithType: ContainerInspectorTests.Health_failure_timeout_cancellation_and_unconfigured_wait_fail_explicitly
+  fullName: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.Health_failure_timeout_cancellation_and_unconfigured_wait_fail_explicitly
+- uid: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetMountsAsync_reports_read_only_writable_and_empty*
+  commentId: Overload:CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetMountsAsync_reports_read_only_writable_and_empty
+  href: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.html#CyberAus_Assurance_Tests_Containers_ContainerInspectorTests_GetMountsAsync_reports_read_only_writable_and_empty
+  name: GetMountsAsync_reports_read_only_writable_and_empty
+  nameWithType: ContainerInspectorTests.GetMountsAsync_reports_read_only_writable_and_empty
+  fullName: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetMountsAsync_reports_read_only_writable_and_empty
+- uid: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetEffectiveUserAsync_reports_runtime_identity*
+  commentId: Overload:CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetEffectiveUserAsync_reports_runtime_identity
+  href: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.html#CyberAus_Assurance_Tests_Containers_ContainerInspectorTests_GetEffectiveUserAsync_reports_runtime_identity
+  name: GetEffectiveUserAsync_reports_runtime_identity
+  nameWithType: ContainerInspectorTests.GetEffectiveUserAsync_reports_runtime_identity
+  fullName: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetEffectiveUserAsync_reports_runtime_identity
+- uid: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetEffectiveUserAsync_does_not_substitute_configured_user*
+  commentId: Overload:CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetEffectiveUserAsync_does_not_substitute_configured_user
+  href: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.html#CyberAus_Assurance_Tests_Containers_ContainerInspectorTests_GetEffectiveUserAsync_does_not_substitute_configured_user
+  name: GetEffectiveUserAsync_does_not_substitute_configured_user
+  nameWithType: ContainerInspectorTests.GetEffectiveUserAsync_does_not_substitute_configured_user
+  fullName: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetEffectiveUserAsync_does_not_substitute_configured_user
+- uid: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetEffectiveUserAsync_differs_from_configured_user_when_entrypoint_drops_privileges*
+  commentId: Overload:CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetEffectiveUserAsync_differs_from_configured_user_when_entrypoint_drops_privileges
+  href: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.html#CyberAus_Assurance_Tests_Containers_ContainerInspectorTests_GetEffectiveUserAsync_differs_from_configured_user_when_entrypoint_drops_privileges
+  name: GetEffectiveUserAsync_differs_from_configured_user_when_entrypoint_drops_privileges
+  nameWithType: ContainerInspectorTests.GetEffectiveUserAsync_differs_from_configured_user_when_entrypoint_drops_privileges
+  fullName: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.GetEffectiveUserAsync_differs_from_configured_user_when_entrypoint_drops_privileges

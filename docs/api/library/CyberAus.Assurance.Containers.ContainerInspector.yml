@@ -1,0 +1,1115 @@
+### YamlMime:ManagedReference
+items:
+- uid: CyberAus.Assurance.Containers.ContainerInspector
+  commentId: T:CyberAus.Assurance.Containers.ContainerInspector
+  id: ContainerInspector
+  parent: CyberAus.Assurance.Containers
+  children:
+  - CyberAus.Assurance.Containers.ContainerInspector.#ctor
+  - CyberAus.Assurance.Containers.ContainerInspector.#ctor(Docker.DotNet.IDockerClient)
+  - CyberAus.Assurance.Containers.ContainerInspector.Dispose
+  - CyberAus.Assurance.Containers.ContainerInspector.GetContainerAsync(System.String,System.Threading.CancellationToken)
+  - CyberAus.Assurance.Containers.ContainerInspector.GetEffectiveUserAsync(System.String,System.Threading.CancellationToken)
+  - CyberAus.Assurance.Containers.ContainerInspector.GetHealthAsync(System.String,System.Threading.CancellationToken)
+  - CyberAus.Assurance.Containers.ContainerInspector.GetMountsAsync(System.String,System.Threading.CancellationToken)
+  - CyberAus.Assurance.Containers.ContainerInspector.GetSecurityAsync(System.String,System.Threading.CancellationToken)
+  - CyberAus.Assurance.Containers.ContainerInspector.WaitForHealthAsync(System.String,System.TimeSpan,System.Threading.CancellationToken)
+  langs:
+  - csharp
+  - vb
+  name: ContainerInspector
+  nameWithType: ContainerInspector
+  fullName: CyberAus.Assurance.Containers.ContainerInspector
+  type: Class
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Containers
+  summary: >-
+    Observes Docker container state, configuration, security, health, mounts
+
+    and effective identity.
+  remarks: >-
+    Configured and effective state are observed from separate sources: the
+
+    configured user comes from container inspection, the effective identity
+
+    from the init process inside the container. A missing container surfaces
+
+    the Docker client's not-found exception and an unavailable runtime
+
+    surfaces a connection failure; neither becomes an empty or safe default.
+
+    Linux hosts only are claimed.
+  example: []
+  syntax:
+    content: 'public sealed class ContainerInspector : IDisposable'
+    content.vb: Public NotInheritable Class ContainerInspector Implements IDisposable
+  inheritance:
+  - System.Object
+  implements:
+  - System.IDisposable
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: CyberAus.Assurance.Containers.ContainerInspector.#ctor
+  commentId: M:CyberAus.Assurance.Containers.ContainerInspector.#ctor
+  id: '#ctor'
+  parent: CyberAus.Assurance.Containers.ContainerInspector
+  langs:
+  - csharp
+  - vb
+  name: ContainerInspector()
+  nameWithType: ContainerInspector.ContainerInspector()
+  fullName: CyberAus.Assurance.Containers.ContainerInspector.ContainerInspector()
+  type: Constructor
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Containers
+  summary: >-
+    Creates an inspector that connects to the Docker daemon named by
+
+    <code>DOCKER_HOST</code>, or the default local socket.
+  example: []
+  syntax:
+    content: public ContainerInspector()
+    content.vb: Public Sub New()
+  overload: CyberAus.Assurance.Containers.ContainerInspector.#ctor*
+  nameWithType.vb: ContainerInspector.New()
+  fullName.vb: CyberAus.Assurance.Containers.ContainerInspector.New()
+  name.vb: New()
+- uid: CyberAus.Assurance.Containers.ContainerInspector.#ctor(Docker.DotNet.IDockerClient)
+  commentId: M:CyberAus.Assurance.Containers.ContainerInspector.#ctor(Docker.DotNet.IDockerClient)
+  id: '#ctor(Docker.DotNet.IDockerClient)'
+  parent: CyberAus.Assurance.Containers.ContainerInspector
+  langs:
+  - csharp
+  - vb
+  name: ContainerInspector(IDockerClient)
+  nameWithType: ContainerInspector.ContainerInspector(IDockerClient)
+  fullName: CyberAus.Assurance.Containers.ContainerInspector.ContainerInspector(Docker.DotNet.IDockerClient)
+  type: Constructor
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Containers
+  summary: Creates an inspector over an existing client, which the caller keeps ownership of.
+  example: []
+  syntax:
+    content: public ContainerInspector(IDockerClient client)
+    parameters:
+    - id: client
+      type: Docker.DotNet.IDockerClient
+      description: Docker client to use.
+    content.vb: Public Sub New(client As IDockerClient)
+  overload: CyberAus.Assurance.Containers.ContainerInspector.#ctor*
+  exceptions:
+  - type: System.ArgumentNullException
+    commentId: T:System.ArgumentNullException
+    description: <code class="paramref">client</code> is null.
+  nameWithType.vb: ContainerInspector.New(IDockerClient)
+  fullName.vb: CyberAus.Assurance.Containers.ContainerInspector.New(Docker.DotNet.IDockerClient)
+  name.vb: New(IDockerClient)
+- uid: CyberAus.Assurance.Containers.ContainerInspector.Dispose
+  commentId: M:CyberAus.Assurance.Containers.ContainerInspector.Dispose
+  id: Dispose
+  parent: CyberAus.Assurance.Containers.ContainerInspector
+  langs:
+  - csharp
+  - vb
+  name: Dispose()
+  nameWithType: ContainerInspector.Dispose()
+  fullName: CyberAus.Assurance.Containers.ContainerInspector.Dispose()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Containers
+  summary: Releases the Docker client when this inspector created it.
+  example: []
+  syntax:
+    content: public void Dispose()
+    content.vb: Public Sub Dispose()
+  overload: CyberAus.Assurance.Containers.ContainerInspector.Dispose*
+  implements:
+  - System.IDisposable.Dispose
+- uid: CyberAus.Assurance.Containers.ContainerInspector.GetContainerAsync(System.String,System.Threading.CancellationToken)
+  commentId: M:CyberAus.Assurance.Containers.ContainerInspector.GetContainerAsync(System.String,System.Threading.CancellationToken)
+  id: GetContainerAsync(System.String,System.Threading.CancellationToken)
+  parent: CyberAus.Assurance.Containers.ContainerInspector
+  langs:
+  - csharp
+  - vb
+  name: GetContainerAsync(string, CancellationToken)
+  nameWithType: ContainerInspector.GetContainerAsync(string, CancellationToken)
+  fullName: CyberAus.Assurance.Containers.ContainerInspector.GetContainerAsync(string, System.Threading.CancellationToken)
+  type: Method
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Containers
+  summary: Observes identity, image, configured user and lifecycle of a container.
+  example: []
+  syntax:
+    content: public Task<ContainerInformation> GetContainerAsync(string nameOrId, CancellationToken cancellationToken = default)
+    parameters:
+    - id: nameOrId
+      type: System.String
+      description: Container name or identifier.
+    - id: cancellationToken
+      type: System.Threading.CancellationToken
+      description: Token that cancels the request.
+    return:
+      type: System.Threading.Tasks.Task{CyberAus.Assurance.Containers.ContainerInformation}
+      description: The observed container information.
+    content.vb: Public Function GetContainerAsync(nameOrId As String, cancellationToken As CancellationToken = Nothing) As Task(Of ContainerInformation)
+  overload: CyberAus.Assurance.Containers.ContainerInspector.GetContainerAsync*
+  exceptions:
+  - type: System.ArgumentException
+    commentId: T:System.ArgumentException
+    description: <code class="paramref">nameOrId</code> is null, empty or whitespace.
+  - type: Docker.DotNet.DockerContainerNotFoundException
+    commentId: T:Docker.DotNet.DockerContainerNotFoundException
+    description: No such container exists.
+  - type: System.Net.Http.HttpRequestException
+    commentId: T:System.Net.Http.HttpRequestException
+    description: The Docker runtime is unavailable.
+  nameWithType.vb: ContainerInspector.GetContainerAsync(String, CancellationToken)
+  fullName.vb: CyberAus.Assurance.Containers.ContainerInspector.GetContainerAsync(String, System.Threading.CancellationToken)
+  name.vb: GetContainerAsync(String, CancellationToken)
+- uid: CyberAus.Assurance.Containers.ContainerInspector.GetSecurityAsync(System.String,System.Threading.CancellationToken)
+  commentId: M:CyberAus.Assurance.Containers.ContainerInspector.GetSecurityAsync(System.String,System.Threading.CancellationToken)
+  id: GetSecurityAsync(System.String,System.Threading.CancellationToken)
+  parent: CyberAus.Assurance.Containers.ContainerInspector
+  langs:
+  - csharp
+  - vb
+  name: GetSecurityAsync(string, CancellationToken)
+  nameWithType: ContainerInspector.GetSecurityAsync(string, CancellationToken)
+  fullName: CyberAus.Assurance.Containers.ContainerInspector.GetSecurityAsync(string, System.Threading.CancellationToken)
+  type: Method
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Containers
+  summary: Observes the security configuration of a container.
+  example: []
+  syntax:
+    content: public Task<ContainerSecurity> GetSecurityAsync(string containerId, CancellationToken cancellationToken = default)
+    parameters:
+    - id: containerId
+      type: System.String
+      description: Container name or identifier.
+    - id: cancellationToken
+      type: System.Threading.CancellationToken
+      description: Token that cancels the request.
+    return:
+      type: System.Threading.Tasks.Task{CyberAus.Assurance.Containers.ContainerSecurity}
+      description: The observed security settings.
+    content.vb: Public Function GetSecurityAsync(containerId As String, cancellationToken As CancellationToken = Nothing) As Task(Of ContainerSecurity)
+  overload: CyberAus.Assurance.Containers.ContainerInspector.GetSecurityAsync*
+  exceptions:
+  - type: System.ArgumentException
+    commentId: T:System.ArgumentException
+    description: <code class="paramref">nameOrId</code> is null, empty or whitespace.
+  - type: Docker.DotNet.DockerContainerNotFoundException
+    commentId: T:Docker.DotNet.DockerContainerNotFoundException
+    description: No such container exists.
+  - type: System.Net.Http.HttpRequestException
+    commentId: T:System.Net.Http.HttpRequestException
+    description: The Docker runtime is unavailable.
+  nameWithType.vb: ContainerInspector.GetSecurityAsync(String, CancellationToken)
+  fullName.vb: CyberAus.Assurance.Containers.ContainerInspector.GetSecurityAsync(String, System.Threading.CancellationToken)
+  name.vb: GetSecurityAsync(String, CancellationToken)
+- uid: CyberAus.Assurance.Containers.ContainerInspector.GetEffectiveUserAsync(System.String,System.Threading.CancellationToken)
+  commentId: M:CyberAus.Assurance.Containers.ContainerInspector.GetEffectiveUserAsync(System.String,System.Threading.CancellationToken)
+  id: GetEffectiveUserAsync(System.String,System.Threading.CancellationToken)
+  parent: CyberAus.Assurance.Containers.ContainerInspector
+  langs:
+  - csharp
+  - vb
+  name: GetEffectiveUserAsync(string, CancellationToken)
+  nameWithType: ContainerInspector.GetEffectiveUserAsync(string, CancellationToken)
+  fullName: CyberAus.Assurance.Containers.ContainerInspector.GetEffectiveUserAsync(string, System.Threading.CancellationToken)
+  type: Method
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Containers
+  summary: Establishes the identity a container's main process actually runs as.
+  example: []
+  syntax:
+    content: public Task<ProcessIdentity> GetEffectiveUserAsync(string containerId, CancellationToken cancellationToken = default)
+    parameters:
+    - id: containerId
+      type: System.String
+      description: Container name or identifier.
+    - id: cancellationToken
+      type: System.Threading.CancellationToken
+      description: Token that cancels the request.
+    return:
+      type: System.Threading.Tasks.Task{CyberAus.Assurance.Processes.ProcessIdentity}
+      description: >-
+        The effective identity of the container's init process, read from
+
+        <code>/proc/1/status</code> inside the container. It can differ from the
+
+        configured user when an entrypoint changes identity.
+    content.vb: Public Function GetEffectiveUserAsync(containerId As String, cancellationToken As CancellationToken = Nothing) As Task(Of ProcessIdentity)
+  overload: CyberAus.Assurance.Containers.ContainerInspector.GetEffectiveUserAsync*
+  exceptions:
+  - type: System.InvalidOperationException
+    commentId: T:System.InvalidOperationException
+    description: The identity could not be established; a configured user is never substituted.
+  - type: System.ArgumentException
+    commentId: T:System.ArgumentException
+    description: <code class="paramref">nameOrId</code> is null, empty or whitespace.
+  - type: Docker.DotNet.DockerContainerNotFoundException
+    commentId: T:Docker.DotNet.DockerContainerNotFoundException
+    description: No such container exists.
+  - type: System.Net.Http.HttpRequestException
+    commentId: T:System.Net.Http.HttpRequestException
+    description: The Docker runtime is unavailable.
+  nameWithType.vb: ContainerInspector.GetEffectiveUserAsync(String, CancellationToken)
+  fullName.vb: CyberAus.Assurance.Containers.ContainerInspector.GetEffectiveUserAsync(String, System.Threading.CancellationToken)
+  name.vb: GetEffectiveUserAsync(String, CancellationToken)
+- uid: CyberAus.Assurance.Containers.ContainerInspector.GetHealthAsync(System.String,System.Threading.CancellationToken)
+  commentId: M:CyberAus.Assurance.Containers.ContainerInspector.GetHealthAsync(System.String,System.Threading.CancellationToken)
+  id: GetHealthAsync(System.String,System.Threading.CancellationToken)
+  parent: CyberAus.Assurance.Containers.ContainerInspector
+  langs:
+  - csharp
+  - vb
+  name: GetHealthAsync(string, CancellationToken)
+  nameWithType: ContainerInspector.GetHealthAsync(string, CancellationToken)
+  fullName: CyberAus.Assurance.Containers.ContainerInspector.GetHealthAsync(string, System.Threading.CancellationToken)
+  type: Method
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Containers
+  summary: Observes the health of a container.
+  example: []
+  syntax:
+    content: public Task<ContainerHealth> GetHealthAsync(string containerId, CancellationToken cancellationToken = default)
+    parameters:
+    - id: containerId
+      type: System.String
+      description: Container name or identifier.
+    - id: cancellationToken
+      type: System.Threading.CancellationToken
+      description: Token that cancels the request.
+    return:
+      type: System.Threading.Tasks.Task{CyberAus.Assurance.Containers.ContainerHealth}
+      description: The observed health; <xref href="CyberAus.Assurance.Containers.HealthStatus.None" data-throw-if-not-resolved="false"></xref> when no check is configured.
+    content.vb: Public Function GetHealthAsync(containerId As String, cancellationToken As CancellationToken = Nothing) As Task(Of ContainerHealth)
+  overload: CyberAus.Assurance.Containers.ContainerInspector.GetHealthAsync*
+  exceptions:
+  - type: System.ArgumentException
+    commentId: T:System.ArgumentException
+    description: <code class="paramref">nameOrId</code> is null, empty or whitespace.
+  - type: Docker.DotNet.DockerContainerNotFoundException
+    commentId: T:Docker.DotNet.DockerContainerNotFoundException
+    description: No such container exists.
+  - type: System.Net.Http.HttpRequestException
+    commentId: T:System.Net.Http.HttpRequestException
+    description: The Docker runtime is unavailable.
+  nameWithType.vb: ContainerInspector.GetHealthAsync(String, CancellationToken)
+  fullName.vb: CyberAus.Assurance.Containers.ContainerInspector.GetHealthAsync(String, System.Threading.CancellationToken)
+  name.vb: GetHealthAsync(String, CancellationToken)
+- uid: CyberAus.Assurance.Containers.ContainerInspector.WaitForHealthAsync(System.String,System.TimeSpan,System.Threading.CancellationToken)
+  commentId: M:CyberAus.Assurance.Containers.ContainerInspector.WaitForHealthAsync(System.String,System.TimeSpan,System.Threading.CancellationToken)
+  id: WaitForHealthAsync(System.String,System.TimeSpan,System.Threading.CancellationToken)
+  parent: CyberAus.Assurance.Containers.ContainerInspector
+  langs:
+  - csharp
+  - vb
+  name: WaitForHealthAsync(string, TimeSpan, CancellationToken)
+  nameWithType: ContainerInspector.WaitForHealthAsync(string, TimeSpan, CancellationToken)
+  fullName: CyberAus.Assurance.Containers.ContainerInspector.WaitForHealthAsync(string, System.TimeSpan, System.Threading.CancellationToken)
+  type: Method
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Containers
+  summary: Waits until a container reports healthy.
+  example: []
+  syntax:
+    content: public Task<ContainerHealth> WaitForHealthAsync(string containerId, TimeSpan timeout, CancellationToken cancellationToken = default)
+    parameters:
+    - id: containerId
+      type: System.String
+      description: Container name or identifier.
+    - id: timeout
+      type: System.TimeSpan
+      description: Maximum time to wait.
+    - id: cancellationToken
+      type: System.Threading.CancellationToken
+      description: Token that cancels the wait.
+    return:
+      type: System.Threading.Tasks.Task{CyberAus.Assurance.Containers.ContainerHealth}
+      description: The first healthy observation.
+    content.vb: Public Function WaitForHealthAsync(containerId As String, timeout As TimeSpan, cancellationToken As CancellationToken = Nothing) As Task(Of ContainerHealth)
+  overload: CyberAus.Assurance.Containers.ContainerInspector.WaitForHealthAsync*
+  exceptions:
+  - type: System.InvalidOperationException
+    commentId: T:System.InvalidOperationException
+    description: No health check is configured, so health can never be reached.
+  - type: System.TimeoutException
+    commentId: T:System.TimeoutException
+    description: The container did not become healthy within the timeout.
+  - type: System.OperationCanceledException
+    commentId: T:System.OperationCanceledException
+    description: The wait was cancelled.
+  - type: System.ArgumentException
+    commentId: T:System.ArgumentException
+    description: <code class="paramref">nameOrId</code> is null, empty or whitespace.
+  - type: Docker.DotNet.DockerContainerNotFoundException
+    commentId: T:Docker.DotNet.DockerContainerNotFoundException
+    description: No such container exists.
+  - type: System.Net.Http.HttpRequestException
+    commentId: T:System.Net.Http.HttpRequestException
+    description: The Docker runtime is unavailable.
+  nameWithType.vb: ContainerInspector.WaitForHealthAsync(String, TimeSpan, CancellationToken)
+  fullName.vb: CyberAus.Assurance.Containers.ContainerInspector.WaitForHealthAsync(String, System.TimeSpan, System.Threading.CancellationToken)
+  name.vb: WaitForHealthAsync(String, TimeSpan, CancellationToken)
+- uid: CyberAus.Assurance.Containers.ContainerInspector.GetMountsAsync(System.String,System.Threading.CancellationToken)
+  commentId: M:CyberAus.Assurance.Containers.ContainerInspector.GetMountsAsync(System.String,System.Threading.CancellationToken)
+  id: GetMountsAsync(System.String,System.Threading.CancellationToken)
+  parent: CyberAus.Assurance.Containers.ContainerInspector
+  langs:
+  - csharp
+  - vb
+  name: GetMountsAsync(string, CancellationToken)
+  nameWithType: ContainerInspector.GetMountsAsync(string, CancellationToken)
+  fullName: CyberAus.Assurance.Containers.ContainerInspector.GetMountsAsync(string, System.Threading.CancellationToken)
+  type: Method
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Containers
+  summary: Observes the mounts of a container.
+  example: []
+  syntax:
+    content: public Task<IReadOnlyList<ContainerMount>> GetMountsAsync(string containerId, CancellationToken cancellationToken = default)
+    parameters:
+    - id: containerId
+      type: System.String
+      description: Container name or identifier.
+    - id: cancellationToken
+      type: System.Threading.CancellationToken
+      description: Token that cancels the request.
+    return:
+      type: System.Threading.Tasks.Task{System.Collections.Generic.IReadOnlyList{CyberAus.Assurance.Containers.ContainerMount}}
+      description: The mounts; an empty list means the container genuinely has none.
+    content.vb: Public Function GetMountsAsync(containerId As String, cancellationToken As CancellationToken = Nothing) As Task(Of IReadOnlyList(Of ContainerMount))
+  overload: CyberAus.Assurance.Containers.ContainerInspector.GetMountsAsync*
+  exceptions:
+  - type: System.ArgumentException
+    commentId: T:System.ArgumentException
+    description: <code class="paramref">nameOrId</code> is null, empty or whitespace.
+  - type: Docker.DotNet.DockerContainerNotFoundException
+    commentId: T:Docker.DotNet.DockerContainerNotFoundException
+    description: No such container exists.
+  - type: System.Net.Http.HttpRequestException
+    commentId: T:System.Net.Http.HttpRequestException
+    description: The Docker runtime is unavailable.
+  nameWithType.vb: ContainerInspector.GetMountsAsync(String, CancellationToken)
+  fullName.vb: CyberAus.Assurance.Containers.ContainerInspector.GetMountsAsync(String, System.Threading.CancellationToken)
+  name.vb: GetMountsAsync(String, CancellationToken)
+references:
+- uid: CyberAus.Assurance.Containers
+  commentId: N:CyberAus.Assurance.Containers
+  name: CyberAus.Assurance.Containers
+  nameWithType: CyberAus.Assurance.Containers
+  fullName: CyberAus.Assurance.Containers
+  spec.csharp:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Containers
+    name: Containers
+  spec.vb:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Containers
+    name: Containers
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.IDisposable
+  commentId: T:System.IDisposable
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.idisposable
+  name: IDisposable
+  nameWithType: IDisposable
+  fullName: System.IDisposable
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: CyberAus.Assurance.Containers.ContainerInspector.#ctor*
+  commentId: Overload:CyberAus.Assurance.Containers.ContainerInspector.#ctor
+  href: CyberAus.Assurance.Containers.ContainerInspector.html#CyberAus_Assurance_Containers_ContainerInspector__ctor
+  name: ContainerInspector
+  nameWithType: ContainerInspector.ContainerInspector
+  fullName: CyberAus.Assurance.Containers.ContainerInspector.ContainerInspector
+  nameWithType.vb: ContainerInspector.New
+  fullName.vb: CyberAus.Assurance.Containers.ContainerInspector.New
+  name.vb: New
+- uid: System.ArgumentNullException
+  commentId: T:System.ArgumentNullException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.argumentnullexception
+  name: ArgumentNullException
+  nameWithType: ArgumentNullException
+  fullName: System.ArgumentNullException
+- uid: Docker.DotNet.IDockerClient
+  commentId: T:Docker.DotNet.IDockerClient
+  parent: Docker.DotNet
+  isExternal: true
+  href: https://github.com/dotnet/Docker.DotNet/blob/4da1e18ab533113437b0116d33fc7ab9ea331681/src/Docker.DotNet/IDockerClient.cs
+  name: IDockerClient
+  nameWithType: IDockerClient
+  fullName: Docker.DotNet.IDockerClient
+- uid: Docker.DotNet
+  commentId: N:Docker.DotNet
+  isExternal: true
+  name: Docker.DotNet
+  nameWithType: Docker.DotNet
+  fullName: Docker.DotNet
+  spec.csharp:
+  - uid: Docker
+    name: Docker
+    isExternal: true
+  - name: .
+  - uid: Docker.DotNet
+    name: DotNet
+    isExternal: true
+  spec.vb:
+  - uid: Docker
+    name: Docker
+    isExternal: true
+  - name: .
+  - uid: Docker.DotNet
+    name: DotNet
+    isExternal: true
+- uid: CyberAus.Assurance.Containers.ContainerInspector.Dispose*
+  commentId: Overload:CyberAus.Assurance.Containers.ContainerInspector.Dispose
+  href: CyberAus.Assurance.Containers.ContainerInspector.html#CyberAus_Assurance_Containers_ContainerInspector_Dispose
+  name: Dispose
+  nameWithType: ContainerInspector.Dispose
+  fullName: CyberAus.Assurance.Containers.ContainerInspector.Dispose
+- uid: System.IDisposable.Dispose
+  commentId: M:System.IDisposable.Dispose
+  parent: System.IDisposable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.idisposable.dispose
+  name: Dispose()
+  nameWithType: IDisposable.Dispose()
+  fullName: System.IDisposable.Dispose()
+  spec.csharp:
+  - uid: System.IDisposable.Dispose
+    name: Dispose
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.idisposable.dispose
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.IDisposable.Dispose
+    name: Dispose
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.idisposable.dispose
+  - name: (
+  - name: )
+- uid: System.ArgumentException
+  commentId: T:System.ArgumentException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.argumentexception
+  name: ArgumentException
+  nameWithType: ArgumentException
+  fullName: System.ArgumentException
+- uid: Docker.DotNet.DockerContainerNotFoundException
+  commentId: T:Docker.DotNet.DockerContainerNotFoundException
+  isExternal: true
+  href: https://github.com/dotnet/Docker.DotNet/blob/4da1e18ab533113437b0116d33fc7ab9ea331681/src/Docker.DotNet/Endpoints/DockerContainerNotFoundException.cs
+  name: DockerContainerNotFoundException
+  nameWithType: DockerContainerNotFoundException
+  fullName: Docker.DotNet.DockerContainerNotFoundException
+- uid: System.Net.Http.HttpRequestException
+  commentId: T:System.Net.Http.HttpRequestException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.net.http.httprequestexception
+  name: HttpRequestException
+  nameWithType: HttpRequestException
+  fullName: System.Net.Http.HttpRequestException
+- uid: CyberAus.Assurance.Containers.ContainerInspector.GetContainerAsync*
+  commentId: Overload:CyberAus.Assurance.Containers.ContainerInspector.GetContainerAsync
+  href: CyberAus.Assurance.Containers.ContainerInspector.html#CyberAus_Assurance_Containers_ContainerInspector_GetContainerAsync_System_String_System_Threading_CancellationToken_
+  name: GetContainerAsync
+  nameWithType: ContainerInspector.GetContainerAsync
+  fullName: CyberAus.Assurance.Containers.ContainerInspector.GetContainerAsync
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: System.Threading.CancellationToken
+  commentId: T:System.Threading.CancellationToken
+  parent: System.Threading
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  name: CancellationToken
+  nameWithType: CancellationToken
+  fullName: System.Threading.CancellationToken
+- uid: System.Threading.Tasks.Task{CyberAus.Assurance.Containers.ContainerInformation}
+  commentId: T:System.Threading.Tasks.Task{CyberAus.Assurance.Containers.ContainerInformation}
+  parent: System.Threading.Tasks
+  definition: System.Threading.Tasks.Task`1
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<ContainerInformation>
+  nameWithType: Task<ContainerInformation>
+  fullName: System.Threading.Tasks.Task<CyberAus.Assurance.Containers.ContainerInformation>
+  nameWithType.vb: Task(Of ContainerInformation)
+  fullName.vb: System.Threading.Tasks.Task(Of CyberAus.Assurance.Containers.ContainerInformation)
+  name.vb: Task(Of ContainerInformation)
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - uid: CyberAus.Assurance.Containers.ContainerInformation
+    name: ContainerInformation
+    href: CyberAus.Assurance.Containers.ContainerInformation.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: CyberAus.Assurance.Containers.ContainerInformation
+    name: ContainerInformation
+    href: CyberAus.Assurance.Containers.ContainerInformation.html
+  - name: )
+- uid: System.Threading
+  commentId: N:System.Threading
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Threading
+  nameWithType: System.Threading
+  fullName: System.Threading
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+- uid: System.Threading.Tasks.Task`1
+  commentId: T:System.Threading.Tasks.Task`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<TResult>
+  nameWithType: Task<TResult>
+  fullName: System.Threading.Tasks.Task<TResult>
+  nameWithType.vb: Task(Of TResult)
+  fullName.vb: System.Threading.Tasks.Task(Of TResult)
+  name.vb: Task(Of TResult)
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - name: TResult
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TResult
+  - name: )
+- uid: System.Threading.Tasks
+  commentId: N:System.Threading.Tasks
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Threading.Tasks
+  nameWithType: System.Threading.Tasks
+  fullName: System.Threading.Tasks
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+- uid: CyberAus.Assurance.Containers.ContainerInspector.GetSecurityAsync*
+  commentId: Overload:CyberAus.Assurance.Containers.ContainerInspector.GetSecurityAsync
+  href: CyberAus.Assurance.Containers.ContainerInspector.html#CyberAus_Assurance_Containers_ContainerInspector_GetSecurityAsync_System_String_System_Threading_CancellationToken_
+  name: GetSecurityAsync
+  nameWithType: ContainerInspector.GetSecurityAsync
+  fullName: CyberAus.Assurance.Containers.ContainerInspector.GetSecurityAsync
+- uid: System.Threading.Tasks.Task{CyberAus.Assurance.Containers.ContainerSecurity}
+  commentId: T:System.Threading.Tasks.Task{CyberAus.Assurance.Containers.ContainerSecurity}
+  parent: System.Threading.Tasks
+  definition: System.Threading.Tasks.Task`1
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<ContainerSecurity>
+  nameWithType: Task<ContainerSecurity>
+  fullName: System.Threading.Tasks.Task<CyberAus.Assurance.Containers.ContainerSecurity>
+  nameWithType.vb: Task(Of ContainerSecurity)
+  fullName.vb: System.Threading.Tasks.Task(Of CyberAus.Assurance.Containers.ContainerSecurity)
+  name.vb: Task(Of ContainerSecurity)
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - uid: CyberAus.Assurance.Containers.ContainerSecurity
+    name: ContainerSecurity
+    href: CyberAus.Assurance.Containers.ContainerSecurity.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: CyberAus.Assurance.Containers.ContainerSecurity
+    name: ContainerSecurity
+    href: CyberAus.Assurance.Containers.ContainerSecurity.html
+  - name: )
+- uid: System.InvalidOperationException
+  commentId: T:System.InvalidOperationException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.invalidoperationexception
+  name: InvalidOperationException
+  nameWithType: InvalidOperationException
+  fullName: System.InvalidOperationException
+- uid: CyberAus.Assurance.Containers.ContainerInspector.GetEffectiveUserAsync*
+  commentId: Overload:CyberAus.Assurance.Containers.ContainerInspector.GetEffectiveUserAsync
+  href: CyberAus.Assurance.Containers.ContainerInspector.html#CyberAus_Assurance_Containers_ContainerInspector_GetEffectiveUserAsync_System_String_System_Threading_CancellationToken_
+  name: GetEffectiveUserAsync
+  nameWithType: ContainerInspector.GetEffectiveUserAsync
+  fullName: CyberAus.Assurance.Containers.ContainerInspector.GetEffectiveUserAsync
+- uid: System.Threading.Tasks.Task{CyberAus.Assurance.Processes.ProcessIdentity}
+  commentId: T:System.Threading.Tasks.Task{CyberAus.Assurance.Processes.ProcessIdentity}
+  parent: System.Threading.Tasks
+  definition: System.Threading.Tasks.Task`1
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<ProcessIdentity>
+  nameWithType: Task<ProcessIdentity>
+  fullName: System.Threading.Tasks.Task<CyberAus.Assurance.Processes.ProcessIdentity>
+  nameWithType.vb: Task(Of ProcessIdentity)
+  fullName.vb: System.Threading.Tasks.Task(Of CyberAus.Assurance.Processes.ProcessIdentity)
+  name.vb: Task(Of ProcessIdentity)
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - uid: CyberAus.Assurance.Processes.ProcessIdentity
+    name: ProcessIdentity
+    href: CyberAus.Assurance.Processes.ProcessIdentity.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: CyberAus.Assurance.Processes.ProcessIdentity
+    name: ProcessIdentity
+    href: CyberAus.Assurance.Processes.ProcessIdentity.html
+  - name: )
+- uid: CyberAus.Assurance.Containers.HealthStatus.None
+  commentId: F:CyberAus.Assurance.Containers.HealthStatus.None
+  href: CyberAus.Assurance.Containers.HealthStatus.html#CyberAus_Assurance_Containers_HealthStatus_None
+  name: None
+  nameWithType: HealthStatus.None
+  fullName: CyberAus.Assurance.Containers.HealthStatus.None
+- uid: CyberAus.Assurance.Containers.ContainerInspector.GetHealthAsync*
+  commentId: Overload:CyberAus.Assurance.Containers.ContainerInspector.GetHealthAsync
+  href: CyberAus.Assurance.Containers.ContainerInspector.html#CyberAus_Assurance_Containers_ContainerInspector_GetHealthAsync_System_String_System_Threading_CancellationToken_
+  name: GetHealthAsync
+  nameWithType: ContainerInspector.GetHealthAsync
+  fullName: CyberAus.Assurance.Containers.ContainerInspector.GetHealthAsync
+- uid: System.Threading.Tasks.Task{CyberAus.Assurance.Containers.ContainerHealth}
+  commentId: T:System.Threading.Tasks.Task{CyberAus.Assurance.Containers.ContainerHealth}
+  parent: System.Threading.Tasks
+  definition: System.Threading.Tasks.Task`1
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<ContainerHealth>
+  nameWithType: Task<ContainerHealth>
+  fullName: System.Threading.Tasks.Task<CyberAus.Assurance.Containers.ContainerHealth>
+  nameWithType.vb: Task(Of ContainerHealth)
+  fullName.vb: System.Threading.Tasks.Task(Of CyberAus.Assurance.Containers.ContainerHealth)
+  name.vb: Task(Of ContainerHealth)
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - uid: CyberAus.Assurance.Containers.ContainerHealth
+    name: ContainerHealth
+    href: CyberAus.Assurance.Containers.ContainerHealth.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: CyberAus.Assurance.Containers.ContainerHealth
+    name: ContainerHealth
+    href: CyberAus.Assurance.Containers.ContainerHealth.html
+  - name: )
+- uid: System.TimeoutException
+  commentId: T:System.TimeoutException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.timeoutexception
+  name: TimeoutException
+  nameWithType: TimeoutException
+  fullName: System.TimeoutException
+- uid: System.OperationCanceledException
+  commentId: T:System.OperationCanceledException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.operationcanceledexception
+  name: OperationCanceledException
+  nameWithType: OperationCanceledException
+  fullName: System.OperationCanceledException
+- uid: CyberAus.Assurance.Containers.ContainerInspector.WaitForHealthAsync*
+  commentId: Overload:CyberAus.Assurance.Containers.ContainerInspector.WaitForHealthAsync
+  href: CyberAus.Assurance.Containers.ContainerInspector.html#CyberAus_Assurance_Containers_ContainerInspector_WaitForHealthAsync_System_String_System_TimeSpan_System_Threading_CancellationToken_
+  name: WaitForHealthAsync
+  nameWithType: ContainerInspector.WaitForHealthAsync
+  fullName: CyberAus.Assurance.Containers.ContainerInspector.WaitForHealthAsync
+- uid: System.TimeSpan
+  commentId: T:System.TimeSpan
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.timespan
+  name: TimeSpan
+  nameWithType: TimeSpan
+  fullName: System.TimeSpan
+- uid: CyberAus.Assurance.Containers.ContainerInspector.GetMountsAsync*
+  commentId: Overload:CyberAus.Assurance.Containers.ContainerInspector.GetMountsAsync
+  href: CyberAus.Assurance.Containers.ContainerInspector.html#CyberAus_Assurance_Containers_ContainerInspector_GetMountsAsync_System_String_System_Threading_CancellationToken_
+  name: GetMountsAsync
+  nameWithType: ContainerInspector.GetMountsAsync
+  fullName: CyberAus.Assurance.Containers.ContainerInspector.GetMountsAsync
+- uid: System.Threading.Tasks.Task{System.Collections.Generic.IReadOnlyList{CyberAus.Assurance.Containers.ContainerMount}}
+  commentId: T:System.Threading.Tasks.Task{System.Collections.Generic.IReadOnlyList{CyberAus.Assurance.Containers.ContainerMount}}
+  parent: System.Threading.Tasks
+  definition: System.Threading.Tasks.Task`1
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<IReadOnlyList<ContainerMount>>
+  nameWithType: Task<IReadOnlyList<ContainerMount>>
+  fullName: System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<CyberAus.Assurance.Containers.ContainerMount>>
+  nameWithType.vb: Task(Of IReadOnlyList(Of ContainerMount))
+  fullName.vb: System.Threading.Tasks.Task(Of System.Collections.Generic.IReadOnlyList(Of CyberAus.Assurance.Containers.ContainerMount))
+  name.vb: Task(Of IReadOnlyList(Of ContainerMount))
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: CyberAus.Assurance.Containers.ContainerMount
+    name: ContainerMount
+    href: CyberAus.Assurance.Containers.ContainerMount.html
+  - name: '>'
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: CyberAus.Assurance.Containers.ContainerMount
+    name: ContainerMount
+    href: CyberAus.Assurance.Containers.ContainerMount.html
+  - name: )
+  - name: )

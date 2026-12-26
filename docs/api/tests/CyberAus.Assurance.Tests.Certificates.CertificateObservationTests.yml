@@ -1,0 +1,544 @@
+### YamlMime:ManagedReference
+items:
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateObservationTests
+  commentId: T:CyberAus.Assurance.Tests.Certificates.CertificateObservationTests
+  id: CertificateObservationTests
+  parent: CyberAus.Assurance.Tests.Certificates
+  children:
+  - CyberAus.Assurance.Tests.Certificates.CertificateObservationTests.Chain_statuses_are_defensively_copied
+  - CyberAus.Assurance.Tests.Certificates.CertificateObservationTests.Equal_policies_compare_equal
+  - CyberAus.Assurance.Tests.Certificates.CertificateObservationTests.Null_collections_are_rejected
+  - CyberAus.Assurance.Tests.Certificates.CertificateObservationTests.Validation_conditions_are_independent
+  langs:
+  - csharp
+  - vb
+  name: CertificateObservationTests
+  nameWithType: CertificateObservationTests
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateObservationTests
+  type: Class
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Certificates
+  summary: Data tests for <xref href="CyberAus.Assurance.Certificates.CertificateValidation" data-throw-if-not-resolved="false"></xref> and <xref href="CyberAus.Assurance.Certificates.CertificatePolicy" data-throw-if-not-resolved="false"></xref>.
+  remarks: >-
+    What is checked: construction, validation, defensive copying, equality
+
+    and the distinctness of trust, expiry, hostname and chain observations.
+
+    Originating requirement: FR07 / I03. Verification method: construct
+
+    directly and inspect. Expected outcome: each condition stays
+
+    independently observable; no condition implies another. Failure impact:
+
+    conflated conditions would hide the reason a certificate failed.
+
+    Corrective action: keep the fields independent and copy collections.
+  example: []
+  syntax:
+    content: >-
+      [Trait("Requirement", "FR07")]
+
+      [Trait("Category", "Inspection")]
+
+      [Trait("TestType", "Unit")]
+
+      [Trait("Component", "CertificateInspector")]
+
+      [Trait("Platform", "Linux")]
+
+      public sealed class CertificateObservationTests
+    content.vb: >-
+      <Trait("Requirement", "FR07")>
+
+      <Trait("Category", "Inspection")>
+
+      <Trait("TestType", "Unit")>
+
+      <Trait("Component", "CertificateInspector")>
+
+      <Trait("Platform", "Linux")>
+
+      Public NotInheritable Class CertificateObservationTests
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+  attributes:
+  - type: Xunit.TraitAttribute
+    ctor: Xunit.TraitAttribute.#ctor(System.String,System.String)
+    arguments:
+    - type: System.String
+      value: Requirement
+    - type: System.String
+      value: FR07
+  - type: Xunit.TraitAttribute
+    ctor: Xunit.TraitAttribute.#ctor(System.String,System.String)
+    arguments:
+    - type: System.String
+      value: Category
+    - type: System.String
+      value: Inspection
+  - type: Xunit.TraitAttribute
+    ctor: Xunit.TraitAttribute.#ctor(System.String,System.String)
+    arguments:
+    - type: System.String
+      value: TestType
+    - type: System.String
+      value: Unit
+  - type: Xunit.TraitAttribute
+    ctor: Xunit.TraitAttribute.#ctor(System.String,System.String)
+    arguments:
+    - type: System.String
+      value: Component
+    - type: System.String
+      value: CertificateInspector
+  - type: Xunit.TraitAttribute
+    ctor: Xunit.TraitAttribute.#ctor(System.String,System.String)
+    arguments:
+    - type: System.String
+      value: Platform
+    - type: System.String
+      value: Linux
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateObservationTests.Validation_conditions_are_independent
+  commentId: M:CyberAus.Assurance.Tests.Certificates.CertificateObservationTests.Validation_conditions_are_independent
+  id: Validation_conditions_are_independent
+  parent: CyberAus.Assurance.Tests.Certificates.CertificateObservationTests
+  langs:
+  - csharp
+  - vb
+  name: Validation_conditions_are_independent()
+  nameWithType: CertificateObservationTests.Validation_conditions_are_independent()
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateObservationTests.Validation_conditions_are_independent()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Certificates
+  summary: Checks that validation conditions stay independent of each other.
+  remarks: >-
+    Originating requirement: FR07 / I03. Method: construct a validation
+
+    that is trusted, not expired, and hostname-matched, then one that
+
+    is untrusted and expired. Expected outcome: the fields carry their
+
+    own values. Failure impact: deriving expiry from trust would hide
+
+    the actual reason. Corrective action: report each observation
+
+    separately.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void Validation_conditions_are_independent()
+    content.vb: >-
+      <Fact>
+
+      Public Sub Validation_conditions_are_independent()
+  overload: CyberAus.Assurance.Tests.Certificates.CertificateObservationTests.Validation_conditions_are_independent*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateObservationTests.Chain_statuses_are_defensively_copied
+  commentId: M:CyberAus.Assurance.Tests.Certificates.CertificateObservationTests.Chain_statuses_are_defensively_copied
+  id: Chain_statuses_are_defensively_copied
+  parent: CyberAus.Assurance.Tests.Certificates.CertificateObservationTests
+  langs:
+  - csharp
+  - vb
+  name: Chain_statuses_are_defensively_copied()
+  nameWithType: CertificateObservationTests.Chain_statuses_are_defensively_copied()
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateObservationTests.Chain_statuses_are_defensively_copied()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Certificates
+  summary: Checks that chain statuses are defensively copied.
+  remarks: >-
+    Originating requirement: FR07 / I03. Method: construct from a
+
+    mutable list, mutate the source, and inspect the instance.
+
+    Expected outcome: the instance is unchanged. Failure impact: later
+
+    mutation would rewrite a validation after the fact. Corrective
+
+    action: copy collections at construction.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void Chain_statuses_are_defensively_copied()
+    content.vb: >-
+      <Fact>
+
+      Public Sub Chain_statuses_are_defensively_copied()
+  overload: CyberAus.Assurance.Tests.Certificates.CertificateObservationTests.Chain_statuses_are_defensively_copied*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateObservationTests.Null_collections_are_rejected
+  commentId: M:CyberAus.Assurance.Tests.Certificates.CertificateObservationTests.Null_collections_are_rejected
+  id: Null_collections_are_rejected
+  parent: CyberAus.Assurance.Tests.Certificates.CertificateObservationTests
+  langs:
+  - csharp
+  - vb
+  name: Null_collections_are_rejected()
+  nameWithType: CertificateObservationTests.Null_collections_are_rejected()
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateObservationTests.Null_collections_are_rejected()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Certificates
+  summary: Checks that null collections are rejected.
+  remarks: >-
+    Originating requirement: FR07 / I03. Method: construct with null
+
+    chain statuses or trust roots. Expected outcome:
+
+    ArgumentNullException. Failure impact: a null collection would
+
+    defer a failure to a later consumer. Corrective action: validate
+
+    at the boundary.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void Null_collections_are_rejected()
+    content.vb: >-
+      <Fact>
+
+      Public Sub Null_collections_are_rejected()
+  overload: CyberAus.Assurance.Tests.Certificates.CertificateObservationTests.Null_collections_are_rejected*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateObservationTests.Equal_policies_compare_equal
+  commentId: M:CyberAus.Assurance.Tests.Certificates.CertificateObservationTests.Equal_policies_compare_equal
+  id: Equal_policies_compare_equal
+  parent: CyberAus.Assurance.Tests.Certificates.CertificateObservationTests
+  langs:
+  - csharp
+  - vb
+  name: Equal_policies_compare_equal()
+  nameWithType: CertificateObservationTests.Equal_policies_compare_equal()
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateObservationTests.Equal_policies_compare_equal()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Certificates
+  summary: Checks that equal policies compare equal and unknown hostnames stay null.
+  remarks: >-
+    Originating requirement: FR07 / I03. Method: construct two policies
+
+    with no hostname and no roots. Expected outcome: they are equal and
+
+    Hostname is null. Failure impact: a default hostname would invent a
+
+    requirement. Corrective action: preserve nullability.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void Equal_policies_compare_equal()
+    content.vb: >-
+      <Fact>
+
+      Public Sub Equal_policies_compare_equal()
+  overload: CyberAus.Assurance.Tests.Certificates.CertificateObservationTests.Equal_policies_compare_equal*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+references:
+- uid: CyberAus.Assurance.Certificates.CertificateValidation
+  commentId: T:CyberAus.Assurance.Certificates.CertificateValidation
+  name: CertificateValidation
+  nameWithType: CertificateValidation
+  fullName: CyberAus.Assurance.Certificates.CertificateValidation
+- uid: CyberAus.Assurance.Certificates.CertificatePolicy
+  commentId: T:CyberAus.Assurance.Certificates.CertificatePolicy
+  name: CertificatePolicy
+  nameWithType: CertificatePolicy
+  fullName: CyberAus.Assurance.Certificates.CertificatePolicy
+- uid: CyberAus.Assurance.Tests.Certificates
+  commentId: N:CyberAus.Assurance.Tests.Certificates
+  name: CyberAus.Assurance.Tests.Certificates
+  nameWithType: CyberAus.Assurance.Tests.Certificates
+  fullName: CyberAus.Assurance.Tests.Certificates
+  spec.csharp:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Tests
+    name: Tests
+  - name: .
+  - uid: CyberAus.Assurance.Tests.Certificates
+    name: Certificates
+  spec.vb:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Tests
+    name: Tests
+  - name: .
+  - uid: CyberAus.Assurance.Tests.Certificates
+    name: Certificates
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateObservationTests.Validation_conditions_are_independent*
+  commentId: Overload:CyberAus.Assurance.Tests.Certificates.CertificateObservationTests.Validation_conditions_are_independent
+  href: CyberAus.Assurance.Tests.Certificates.CertificateObservationTests.html#CyberAus_Assurance_Tests_Certificates_CertificateObservationTests_Validation_conditions_are_independent
+  name: Validation_conditions_are_independent
+  nameWithType: CertificateObservationTests.Validation_conditions_are_independent
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateObservationTests.Validation_conditions_are_independent
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateObservationTests.Chain_statuses_are_defensively_copied*
+  commentId: Overload:CyberAus.Assurance.Tests.Certificates.CertificateObservationTests.Chain_statuses_are_defensively_copied
+  href: CyberAus.Assurance.Tests.Certificates.CertificateObservationTests.html#CyberAus_Assurance_Tests_Certificates_CertificateObservationTests_Chain_statuses_are_defensively_copied
+  name: Chain_statuses_are_defensively_copied
+  nameWithType: CertificateObservationTests.Chain_statuses_are_defensively_copied
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateObservationTests.Chain_statuses_are_defensively_copied
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateObservationTests.Null_collections_are_rejected*
+  commentId: Overload:CyberAus.Assurance.Tests.Certificates.CertificateObservationTests.Null_collections_are_rejected
+  href: CyberAus.Assurance.Tests.Certificates.CertificateObservationTests.html#CyberAus_Assurance_Tests_Certificates_CertificateObservationTests_Null_collections_are_rejected
+  name: Null_collections_are_rejected
+  nameWithType: CertificateObservationTests.Null_collections_are_rejected
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateObservationTests.Null_collections_are_rejected
+- uid: CyberAus.Assurance.Tests.Certificates.CertificateObservationTests.Equal_policies_compare_equal*
+  commentId: Overload:CyberAus.Assurance.Tests.Certificates.CertificateObservationTests.Equal_policies_compare_equal
+  href: CyberAus.Assurance.Tests.Certificates.CertificateObservationTests.html#CyberAus_Assurance_Tests_Certificates_CertificateObservationTests_Equal_policies_compare_equal
+  name: Equal_policies_compare_equal
+  nameWithType: CertificateObservationTests.Equal_policies_compare_equal
+  fullName: CyberAus.Assurance.Tests.Certificates.CertificateObservationTests.Equal_policies_compare_equal

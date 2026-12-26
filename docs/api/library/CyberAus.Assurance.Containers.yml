@@ -1,0 +1,91 @@
+### YamlMime:ManagedReference
+items:
+- uid: CyberAus.Assurance.Containers
+  commentId: N:CyberAus.Assurance.Containers
+  id: CyberAus.Assurance.Containers
+  children:
+  - CyberAus.Assurance.Containers.ContainerHealth
+  - CyberAus.Assurance.Containers.ContainerInformation
+  - CyberAus.Assurance.Containers.ContainerInspector
+  - CyberAus.Assurance.Containers.ContainerMount
+  - CyberAus.Assurance.Containers.ContainerSecurity
+  - CyberAus.Assurance.Containers.ContainerState
+  - CyberAus.Assurance.Containers.HealthStatus
+  langs:
+  - csharp
+  - vb
+  name: CyberAus.Assurance.Containers
+  nameWithType: CyberAus.Assurance.Containers
+  fullName: CyberAus.Assurance.Containers
+  type: Namespace
+  assemblies:
+  - CyberAus.Assurance
+references:
+- uid: CyberAus.Assurance.Containers.ContainerInspector
+  commentId: T:CyberAus.Assurance.Containers.ContainerInspector
+  href: CyberAus.Assurance.Containers.ContainerInspector.html
+  name: ContainerInspector
+  nameWithType: ContainerInspector
+  fullName: CyberAus.Assurance.Containers.ContainerInspector
+- uid: CyberAus.Assurance.Containers.ContainerState
+  commentId: T:CyberAus.Assurance.Containers.ContainerState
+  parent: CyberAus.Assurance.Containers
+  href: CyberAus.Assurance.Containers.ContainerState.html
+  name: ContainerState
+  nameWithType: ContainerState
+  fullName: CyberAus.Assurance.Containers.ContainerState
+- uid: CyberAus.Assurance.Containers.HealthStatus
+  commentId: T:CyberAus.Assurance.Containers.HealthStatus
+  parent: CyberAus.Assurance.Containers
+  href: CyberAus.Assurance.Containers.HealthStatus.html
+  name: HealthStatus
+  nameWithType: HealthStatus
+  fullName: CyberAus.Assurance.Containers.HealthStatus
+- uid: CyberAus.Assurance.Containers.ContainerInformation
+  commentId: T:CyberAus.Assurance.Containers.ContainerInformation
+  href: CyberAus.Assurance.Containers.ContainerInformation.html
+  name: ContainerInformation
+  nameWithType: ContainerInformation
+  fullName: CyberAus.Assurance.Containers.ContainerInformation
+- uid: CyberAus.Assurance.Containers.ContainerSecurity
+  commentId: T:CyberAus.Assurance.Containers.ContainerSecurity
+  parent: CyberAus.Assurance.Containers
+  href: CyberAus.Assurance.Containers.ContainerSecurity.html
+  name: ContainerSecurity
+  nameWithType: ContainerSecurity
+  fullName: CyberAus.Assurance.Containers.ContainerSecurity
+- uid: CyberAus.Assurance.Containers.ContainerMount
+  commentId: T:CyberAus.Assurance.Containers.ContainerMount
+  href: CyberAus.Assurance.Containers.ContainerMount.html
+  name: ContainerMount
+  nameWithType: ContainerMount
+  fullName: CyberAus.Assurance.Containers.ContainerMount
+- uid: CyberAus.Assurance.Containers.ContainerHealth
+  commentId: T:CyberAus.Assurance.Containers.ContainerHealth
+  href: CyberAus.Assurance.Containers.ContainerHealth.html
+  name: ContainerHealth
+  nameWithType: ContainerHealth
+  fullName: CyberAus.Assurance.Containers.ContainerHealth
+- uid: CyberAus.Assurance.Containers
+  commentId: N:CyberAus.Assurance.Containers
+  name: CyberAus.Assurance.Containers
+  nameWithType: CyberAus.Assurance.Containers
+  fullName: CyberAus.Assurance.Containers
+  spec.csharp:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Containers
+    name: Containers
+  spec.vb:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Containers
+    name: Containers

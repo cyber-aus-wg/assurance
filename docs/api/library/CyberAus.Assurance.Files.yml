@@ -1,0 +1,70 @@
+### YamlMime:ManagedReference
+items:
+- uid: CyberAus.Assurance.Files
+  commentId: N:CyberAus.Assurance.Files
+  id: CyberAus.Assurance.Files
+  children:
+  - CyberAus.Assurance.Files.FileAccessObservation
+  - CyberAus.Assurance.Files.FileInspector
+  - CyberAus.Assurance.Files.FileOwnership
+  - CyberAus.Assurance.Files.FilePermissions
+  langs:
+  - csharp
+  - vb
+  name: CyberAus.Assurance.Files
+  nameWithType: CyberAus.Assurance.Files
+  fullName: CyberAus.Assurance.Files
+  type: Namespace
+  assemblies:
+  - CyberAus.Assurance
+references:
+- uid: CyberAus.Assurance.Files.FileInspector
+  commentId: T:CyberAus.Assurance.Files.FileInspector
+  href: CyberAus.Assurance.Files.FileInspector.html
+  name: FileInspector
+  nameWithType: FileInspector
+  fullName: CyberAus.Assurance.Files.FileInspector
+- uid: CyberAus.Assurance.Files.FilePermissions
+  commentId: T:CyberAus.Assurance.Files.FilePermissions
+  parent: CyberAus.Assurance.Files
+  href: CyberAus.Assurance.Files.FilePermissions.html
+  name: FilePermissions
+  nameWithType: FilePermissions
+  fullName: CyberAus.Assurance.Files.FilePermissions
+- uid: CyberAus.Assurance.Files.FileOwnership
+  commentId: T:CyberAus.Assurance.Files.FileOwnership
+  parent: CyberAus.Assurance.Files
+  href: CyberAus.Assurance.Files.FileOwnership.html
+  name: FileOwnership
+  nameWithType: FileOwnership
+  fullName: CyberAus.Assurance.Files.FileOwnership
+- uid: CyberAus.Assurance.Files.FileAccessObservation
+  commentId: T:CyberAus.Assurance.Files.FileAccessObservation
+  parent: CyberAus.Assurance.Files
+  href: CyberAus.Assurance.Files.FileAccessObservation.html
+  name: FileAccessObservation
+  nameWithType: FileAccessObservation
+  fullName: CyberAus.Assurance.Files.FileAccessObservation
+- uid: CyberAus.Assurance.Files
+  commentId: N:CyberAus.Assurance.Files
+  name: CyberAus.Assurance.Files
+  nameWithType: CyberAus.Assurance.Files
+  fullName: CyberAus.Assurance.Files
+  spec.csharp:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Files
+    name: Files
+  spec.vb:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Files
+    name: Files

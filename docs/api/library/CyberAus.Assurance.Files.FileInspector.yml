@@ -1,0 +1,473 @@
+### YamlMime:ManagedReference
+items:
+- uid: CyberAus.Assurance.Files.FileInspector
+  commentId: T:CyberAus.Assurance.Files.FileInspector
+  id: FileInspector
+  parent: CyberAus.Assurance.Files
+  children:
+  - CyberAus.Assurance.Files.FileInspector.GetEffectiveAccess(System.String)
+  - CyberAus.Assurance.Files.FileInspector.GetOwnership(System.String)
+  - CyberAus.Assurance.Files.FileInspector.GetPermissions(System.String)
+  langs:
+  - csharp
+  - vb
+  name: FileInspector
+  nameWithType: FileInspector
+  fullName: CyberAus.Assurance.Files.FileInspector
+  type: Class
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Files
+  summary: Inspects permissions, ownership and effective access to a specified path.
+  remarks: >-
+    Linux only. Metadata is read from the filesystem; effective access is
+
+    established by real operations under the current process identity (the
+
+    inspection context), never inferred from a single attribute. A missing
+
+    path fails explicitly with <xref href="System.IO.FileNotFoundException" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: public sealed class FileInspector
+    content.vb: Public NotInheritable Class FileInspector
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: CyberAus.Assurance.Files.FileInspector.GetPermissions(System.String)
+  commentId: M:CyberAus.Assurance.Files.FileInspector.GetPermissions(System.String)
+  id: GetPermissions(System.String)
+  parent: CyberAus.Assurance.Files.FileInspector
+  langs:
+  - csharp
+  - vb
+  name: GetPermissions(string)
+  nameWithType: FileInspector.GetPermissions(string)
+  fullName: CyberAus.Assurance.Files.FileInspector.GetPermissions(string)
+  type: Method
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Files
+  summary: Inspects the permission attributes of the specified path.
+  example: []
+  syntax:
+    content: public FilePermissions GetPermissions(string path)
+    parameters:
+    - id: path
+      type: System.String
+      description: Path to inspect.
+    return:
+      type: CyberAus.Assurance.Files.FilePermissions
+      description: The observed permission attributes.
+    content.vb: Public Function GetPermissions(path As String) As FilePermissions
+  overload: CyberAus.Assurance.Files.FileInspector.GetPermissions*
+  exceptions:
+  - type: System.ArgumentException
+    commentId: T:System.ArgumentException
+    description: <code class="paramref">path</code> is null, empty or whitespace.
+  - type: System.IO.FileNotFoundException
+    commentId: T:System.IO.FileNotFoundException
+    description: The path does not exist.
+  - type: System.PlatformNotSupportedException
+    commentId: T:System.PlatformNotSupportedException
+    description: The platform is not Linux.
+  nameWithType.vb: FileInspector.GetPermissions(String)
+  fullName.vb: CyberAus.Assurance.Files.FileInspector.GetPermissions(String)
+  name.vb: GetPermissions(String)
+- uid: CyberAus.Assurance.Files.FileInspector.GetOwnership(System.String)
+  commentId: M:CyberAus.Assurance.Files.FileInspector.GetOwnership(System.String)
+  id: GetOwnership(System.String)
+  parent: CyberAus.Assurance.Files.FileInspector
+  langs:
+  - csharp
+  - vb
+  name: GetOwnership(string)
+  nameWithType: FileInspector.GetOwnership(string)
+  fullName: CyberAus.Assurance.Files.FileInspector.GetOwnership(string)
+  type: Method
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Files
+  summary: Inspects the ownership of the specified path.
+  example: []
+  syntax:
+    content: public FileOwnership GetOwnership(string path)
+    parameters:
+    - id: path
+      type: System.String
+      description: Path to inspect.
+    return:
+      type: CyberAus.Assurance.Files.FileOwnership
+      description: The observed ownership.
+    content.vb: Public Function GetOwnership(path As String) As FileOwnership
+  overload: CyberAus.Assurance.Files.FileInspector.GetOwnership*
+  exceptions:
+  - type: System.ArgumentException
+    commentId: T:System.ArgumentException
+    description: <code class="paramref">path</code> is null, empty or whitespace.
+  - type: System.IO.FileNotFoundException
+    commentId: T:System.IO.FileNotFoundException
+    description: The path does not exist.
+  - type: System.PlatformNotSupportedException
+    commentId: T:System.PlatformNotSupportedException
+    description: The platform is not Linux.
+  nameWithType.vb: FileInspector.GetOwnership(String)
+  fullName.vb: CyberAus.Assurance.Files.FileInspector.GetOwnership(String)
+  name.vb: GetOwnership(String)
+- uid: CyberAus.Assurance.Files.FileInspector.GetEffectiveAccess(System.String)
+  commentId: M:CyberAus.Assurance.Files.FileInspector.GetEffectiveAccess(System.String)
+  id: GetEffectiveAccess(System.String)
+  parent: CyberAus.Assurance.Files.FileInspector
+  langs:
+  - csharp
+  - vb
+  name: GetEffectiveAccess(string)
+  nameWithType: FileInspector.GetEffectiveAccess(string)
+  fullName: CyberAus.Assurance.Files.FileInspector.GetEffectiveAccess(string)
+  type: Method
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Files
+  summary: >-
+    Establishes effective access to the specified path under the current
+
+    process identity.
+  example: []
+  syntax:
+    content: public FileAccessObservation GetEffectiveAccess(string path)
+    parameters:
+    - id: path
+      type: System.String
+      description: Path to check.
+    return:
+      type: CyberAus.Assurance.Files.FileAccessObservation
+      description: The access observation under the inspection identity.
+    content.vb: Public Function GetEffectiveAccess(path As String) As FileAccessObservation
+  overload: CyberAus.Assurance.Files.FileInspector.GetEffectiveAccess*
+  exceptions:
+  - type: System.ArgumentException
+    commentId: T:System.ArgumentException
+    description: <code class="paramref">path</code> is null, empty or whitespace.
+  - type: System.IO.FileNotFoundException
+    commentId: T:System.IO.FileNotFoundException
+    description: The path does not exist.
+  - type: System.PlatformNotSupportedException
+    commentId: T:System.PlatformNotSupportedException
+    description: The platform is not Linux.
+  nameWithType.vb: FileInspector.GetEffectiveAccess(String)
+  fullName.vb: CyberAus.Assurance.Files.FileInspector.GetEffectiveAccess(String)
+  name.vb: GetEffectiveAccess(String)
+references:
+- uid: System.IO.FileNotFoundException
+  commentId: T:System.IO.FileNotFoundException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.io.filenotfoundexception
+  name: FileNotFoundException
+  nameWithType: FileNotFoundException
+  fullName: System.IO.FileNotFoundException
+- uid: CyberAus.Assurance.Files
+  commentId: N:CyberAus.Assurance.Files
+  name: CyberAus.Assurance.Files
+  nameWithType: CyberAus.Assurance.Files
+  fullName: CyberAus.Assurance.Files
+  spec.csharp:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Files
+    name: Files
+  spec.vb:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Files
+    name: Files
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.ArgumentException
+  commentId: T:System.ArgumentException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.argumentexception
+  name: ArgumentException
+  nameWithType: ArgumentException
+  fullName: System.ArgumentException
+- uid: System.PlatformNotSupportedException
+  commentId: T:System.PlatformNotSupportedException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.platformnotsupportedexception
+  name: PlatformNotSupportedException
+  nameWithType: PlatformNotSupportedException
+  fullName: System.PlatformNotSupportedException
+- uid: CyberAus.Assurance.Files.FileInspector.GetPermissions*
+  commentId: Overload:CyberAus.Assurance.Files.FileInspector.GetPermissions
+  href: CyberAus.Assurance.Files.FileInspector.html#CyberAus_Assurance_Files_FileInspector_GetPermissions_System_String_
+  name: GetPermissions
+  nameWithType: FileInspector.GetPermissions
+  fullName: CyberAus.Assurance.Files.FileInspector.GetPermissions
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: CyberAus.Assurance.Files.FilePermissions
+  commentId: T:CyberAus.Assurance.Files.FilePermissions
+  parent: CyberAus.Assurance.Files
+  href: CyberAus.Assurance.Files.FilePermissions.html
+  name: FilePermissions
+  nameWithType: FilePermissions
+  fullName: CyberAus.Assurance.Files.FilePermissions
+- uid: CyberAus.Assurance.Files.FileInspector.GetOwnership*
+  commentId: Overload:CyberAus.Assurance.Files.FileInspector.GetOwnership
+  href: CyberAus.Assurance.Files.FileInspector.html#CyberAus_Assurance_Files_FileInspector_GetOwnership_System_String_
+  name: GetOwnership
+  nameWithType: FileInspector.GetOwnership
+  fullName: CyberAus.Assurance.Files.FileInspector.GetOwnership
+- uid: CyberAus.Assurance.Files.FileOwnership
+  commentId: T:CyberAus.Assurance.Files.FileOwnership
+  parent: CyberAus.Assurance.Files
+  href: CyberAus.Assurance.Files.FileOwnership.html
+  name: FileOwnership
+  nameWithType: FileOwnership
+  fullName: CyberAus.Assurance.Files.FileOwnership
+- uid: CyberAus.Assurance.Files.FileInspector.GetEffectiveAccess*
+  commentId: Overload:CyberAus.Assurance.Files.FileInspector.GetEffectiveAccess
+  href: CyberAus.Assurance.Files.FileInspector.html#CyberAus_Assurance_Files_FileInspector_GetEffectiveAccess_System_String_
+  name: GetEffectiveAccess
+  nameWithType: FileInspector.GetEffectiveAccess
+  fullName: CyberAus.Assurance.Files.FileInspector.GetEffectiveAccess
+- uid: CyberAus.Assurance.Files.FileAccessObservation
+  commentId: T:CyberAus.Assurance.Files.FileAccessObservation
+  parent: CyberAus.Assurance.Files
+  href: CyberAus.Assurance.Files.FileAccessObservation.html
+  name: FileAccessObservation
+  nameWithType: FileAccessObservation
+  fullName: CyberAus.Assurance.Files.FileAccessObservation

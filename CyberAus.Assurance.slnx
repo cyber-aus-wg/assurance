@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/CyberAus.Assurance/CyberAus.Assurance.csproj" />
+  <Project Path="tests/CyberAus.Assurance.Tests/CyberAus.Assurance.Tests.csproj" />
+</Solution>

@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>CyberAus.Assurance</RootNamespace>
+    <AssemblyName>CyberAus.Assurance</AssemblyName>
+    <IsPackable>true</IsPackable>
+
+    <!-- NuGet packaging (initial candidate; final version set at the 300 gate). -->
+    <PackageId>CyberAus.Assurance</PackageId>
+    <Version>0.2.0</Version>
+    <Authors>CyberAus Working Group</Authors>
+    <Description>Trustworthy verification primitives and fixtures for .NET test authors: synthetic canaries, coverage comparison, bounded waiting, disposable certificate material, and process, file, certificate and container inspection.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/cyber-aus-wg/assurance</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/cyber-aus-wg/assurance</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Maintained Docker client for container inspection (301). No test
+         framework, product, standard or reporting dependency may be added. -->
+    <PackageReference Include="Docker.DotNet" Version="3.125.15" />
+  </ItemGroup>
+
+</Project>

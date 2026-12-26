@@ -1,0 +1,30 @@
+# Build outputs
+bin/
+obj/
+*.user
+*.suo
+*.nupkg
+*.snupkg
+artifacts/
+packages/
+
+# Raw test evidence (regenerated per candidate; sanitised summaries live in handoffs)
+TestResults/
+*.trx
+*.junit.xml
+junit*.xml
+
+# Generated documentation
+docs/_site/
+
+# Local tooling and private settings
+.claude/settings.local.json
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local secrets / environment
+.env
+.env.*
+!.env.example

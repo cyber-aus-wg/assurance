@@ -1,0 +1,577 @@
+### YamlMime:ManagedReference
+items:
+- uid: CyberAus.Assurance.Files.FileOwnership
+  commentId: T:CyberAus.Assurance.Files.FileOwnership
+  id: FileOwnership
+  parent: CyberAus.Assurance.Files
+  children:
+  - CyberAus.Assurance.Files.FileOwnership.#ctor(System.String,System.String,System.Nullable{System.UInt32},System.Nullable{System.UInt32})
+  - CyberAus.Assurance.Files.FileOwnership.Group
+  - CyberAus.Assurance.Files.FileOwnership.GroupId
+  - CyberAus.Assurance.Files.FileOwnership.Owner
+  - CyberAus.Assurance.Files.FileOwnership.UserId
+  langs:
+  - csharp
+  - vb
+  name: FileOwnership
+  nameWithType: FileOwnership
+  fullName: CyberAus.Assurance.Files.FileOwnership
+  type: Class
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Files
+  summary: Ownership observed for a path.
+  example: []
+  syntax:
+    content: 'public sealed record FileOwnership : IEquatable<FileOwnership>'
+    content.vb: Public NotInheritable Class FileOwnership Implements IEquatable(Of FileOwnership)
+  inheritance:
+  - System.Object
+  implements:
+  - System.IEquatable{CyberAus.Assurance.Files.FileOwnership}
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: CyberAus.Assurance.Files.FileOwnership.#ctor(System.String,System.String,System.Nullable{System.UInt32},System.Nullable{System.UInt32})
+  commentId: M:CyberAus.Assurance.Files.FileOwnership.#ctor(System.String,System.String,System.Nullable{System.UInt32},System.Nullable{System.UInt32})
+  id: '#ctor(System.String,System.String,System.Nullable{System.UInt32},System.Nullable{System.UInt32})'
+  parent: CyberAus.Assurance.Files.FileOwnership
+  langs:
+  - csharp
+  - vb
+  name: FileOwnership(string, string?, uint?, uint?)
+  nameWithType: FileOwnership.FileOwnership(string, string?, uint?, uint?)
+  fullName: CyberAus.Assurance.Files.FileOwnership.FileOwnership(string, string?, uint?, uint?)
+  type: Constructor
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Files
+  summary: Initializes a new instance of the <xref href="CyberAus.Assurance.Files.FileOwnership" data-throw-if-not-resolved="false"></xref> class.
+  example: []
+  syntax:
+    content: public FileOwnership(string owner, string? group, uint? userId, uint? groupId)
+    parameters:
+    - id: owner
+      type: System.String
+      description: Owner name.
+    - id: group
+      type: System.String
+      description: Group name where available.
+    - id: userId
+      type: System.Nullable{System.UInt32}
+      description: Numeric owner identifier where available.
+    - id: groupId
+      type: System.Nullable{System.UInt32}
+      description: Numeric group identifier where available.
+    content.vb: Public Sub New(owner As String, group As String, userId As UInteger?, groupId As UInteger?)
+  overload: CyberAus.Assurance.Files.FileOwnership.#ctor*
+  exceptions:
+  - type: System.ArgumentException
+    commentId: T:System.ArgumentException
+    description: <code class="paramref">owner</code> is null, empty or whitespace.
+  nameWithType.vb: FileOwnership.New(String, String, UInteger?, UInteger?)
+  fullName.vb: CyberAus.Assurance.Files.FileOwnership.New(String, String, UInteger?, UInteger?)
+  name.vb: New(String, String, UInteger?, UInteger?)
+- uid: CyberAus.Assurance.Files.FileOwnership.Owner
+  commentId: P:CyberAus.Assurance.Files.FileOwnership.Owner
+  id: Owner
+  parent: CyberAus.Assurance.Files.FileOwnership
+  langs:
+  - csharp
+  - vb
+  name: Owner
+  nameWithType: FileOwnership.Owner
+  fullName: CyberAus.Assurance.Files.FileOwnership.Owner
+  type: Property
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Files
+  summary: Gets the owner name.
+  example: []
+  syntax:
+    content: public string Owner { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public ReadOnly Property Owner As String
+  overload: CyberAus.Assurance.Files.FileOwnership.Owner*
+- uid: CyberAus.Assurance.Files.FileOwnership.Group
+  commentId: P:CyberAus.Assurance.Files.FileOwnership.Group
+  id: Group
+  parent: CyberAus.Assurance.Files.FileOwnership
+  langs:
+  - csharp
+  - vb
+  name: Group
+  nameWithType: FileOwnership.Group
+  fullName: CyberAus.Assurance.Files.FileOwnership.Group
+  type: Property
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Files
+  summary: Gets the group name where available.
+  example: []
+  syntax:
+    content: public string? Group { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public ReadOnly Property Group As String
+  overload: CyberAus.Assurance.Files.FileOwnership.Group*
+- uid: CyberAus.Assurance.Files.FileOwnership.UserId
+  commentId: P:CyberAus.Assurance.Files.FileOwnership.UserId
+  id: UserId
+  parent: CyberAus.Assurance.Files.FileOwnership
+  langs:
+  - csharp
+  - vb
+  name: UserId
+  nameWithType: FileOwnership.UserId
+  fullName: CyberAus.Assurance.Files.FileOwnership.UserId
+  type: Property
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Files
+  summary: Gets the numeric owner identifier where available.
+  example: []
+  syntax:
+    content: public uint? UserId { get; }
+    parameters: []
+    return:
+      type: System.Nullable{System.UInt32}
+    content.vb: Public ReadOnly Property UserId As UInteger?
+  overload: CyberAus.Assurance.Files.FileOwnership.UserId*
+- uid: CyberAus.Assurance.Files.FileOwnership.GroupId
+  commentId: P:CyberAus.Assurance.Files.FileOwnership.GroupId
+  id: GroupId
+  parent: CyberAus.Assurance.Files.FileOwnership
+  langs:
+  - csharp
+  - vb
+  name: GroupId
+  nameWithType: FileOwnership.GroupId
+  fullName: CyberAus.Assurance.Files.FileOwnership.GroupId
+  type: Property
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Files
+  summary: Gets the numeric group identifier where available.
+  example: []
+  syntax:
+    content: public uint? GroupId { get; }
+    parameters: []
+    return:
+      type: System.Nullable{System.UInt32}
+    content.vb: Public ReadOnly Property GroupId As UInteger?
+  overload: CyberAus.Assurance.Files.FileOwnership.GroupId*
+references:
+- uid: CyberAus.Assurance.Files
+  commentId: N:CyberAus.Assurance.Files
+  name: CyberAus.Assurance.Files
+  nameWithType: CyberAus.Assurance.Files
+  fullName: CyberAus.Assurance.Files
+  spec.csharp:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Files
+    name: Files
+  spec.vb:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Files
+    name: Files
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.IEquatable{CyberAus.Assurance.Files.FileOwnership}
+  commentId: T:System.IEquatable{CyberAus.Assurance.Files.FileOwnership}
+  parent: System
+  definition: System.IEquatable`1
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<FileOwnership>
+  nameWithType: IEquatable<FileOwnership>
+  fullName: System.IEquatable<CyberAus.Assurance.Files.FileOwnership>
+  nameWithType.vb: IEquatable(Of FileOwnership)
+  fullName.vb: System.IEquatable(Of CyberAus.Assurance.Files.FileOwnership)
+  name.vb: IEquatable(Of FileOwnership)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - uid: CyberAus.Assurance.Files.FileOwnership
+    name: FileOwnership
+    href: CyberAus.Assurance.Files.FileOwnership.html
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: CyberAus.Assurance.Files.FileOwnership
+    name: FileOwnership
+    href: CyberAus.Assurance.Files.FileOwnership.html
+  - name: )
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.IEquatable`1
+  commentId: T:System.IEquatable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<T>
+  nameWithType: IEquatable<T>
+  fullName: System.IEquatable<T>
+  nameWithType.vb: IEquatable(Of T)
+  fullName.vb: System.IEquatable(Of T)
+  name.vb: IEquatable(Of T)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: CyberAus.Assurance.Files.FileOwnership
+  commentId: T:CyberAus.Assurance.Files.FileOwnership
+  parent: CyberAus.Assurance.Files
+  href: CyberAus.Assurance.Files.FileOwnership.html
+  name: FileOwnership
+  nameWithType: FileOwnership
+  fullName: CyberAus.Assurance.Files.FileOwnership
+- uid: System.ArgumentException
+  commentId: T:System.ArgumentException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.argumentexception
+  name: ArgumentException
+  nameWithType: ArgumentException
+  fullName: System.ArgumentException
+- uid: CyberAus.Assurance.Files.FileOwnership.#ctor*
+  commentId: Overload:CyberAus.Assurance.Files.FileOwnership.#ctor
+  href: CyberAus.Assurance.Files.FileOwnership.html#CyberAus_Assurance_Files_FileOwnership__ctor_System_String_System_String_System_Nullable_System_UInt32__System_Nullable_System_UInt32__
+  name: FileOwnership
+  nameWithType: FileOwnership.FileOwnership
+  fullName: CyberAus.Assurance.Files.FileOwnership.FileOwnership
+  nameWithType.vb: FileOwnership.New
+  fullName.vb: CyberAus.Assurance.Files.FileOwnership.New
+  name.vb: New
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: System.Nullable{System.UInt32}
+  commentId: T:System.Nullable{System.UInt32}
+  parent: System
+  definition: System.Nullable`1
+  href: https://learn.microsoft.com/dotnet/api/system.uint32
+  name: uint?
+  nameWithType: uint?
+  fullName: uint?
+  nameWithType.vb: UInteger?
+  fullName.vb: UInteger?
+  name.vb: UInteger?
+  spec.csharp:
+  - uid: System.UInt32
+    name: uint
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.uint32
+  - name: '?'
+  spec.vb:
+  - uid: System.UInt32
+    name: UInteger
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.uint32
+  - name: '?'
+- uid: System.Nullable`1
+  commentId: T:System.Nullable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  name: Nullable<T>
+  nameWithType: Nullable<T>
+  fullName: System.Nullable<T>
+  nameWithType.vb: Nullable(Of T)
+  fullName.vb: System.Nullable(Of T)
+  name.vb: Nullable(Of T)
+  spec.csharp:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: CyberAus.Assurance.Files.FileOwnership.Owner*
+  commentId: Overload:CyberAus.Assurance.Files.FileOwnership.Owner
+  href: CyberAus.Assurance.Files.FileOwnership.html#CyberAus_Assurance_Files_FileOwnership_Owner
+  name: Owner
+  nameWithType: FileOwnership.Owner
+  fullName: CyberAus.Assurance.Files.FileOwnership.Owner
+- uid: CyberAus.Assurance.Files.FileOwnership.Group*
+  commentId: Overload:CyberAus.Assurance.Files.FileOwnership.Group
+  href: CyberAus.Assurance.Files.FileOwnership.html#CyberAus_Assurance_Files_FileOwnership_Group
+  name: Group
+  nameWithType: FileOwnership.Group
+  fullName: CyberAus.Assurance.Files.FileOwnership.Group
+- uid: CyberAus.Assurance.Files.FileOwnership.UserId*
+  commentId: Overload:CyberAus.Assurance.Files.FileOwnership.UserId
+  href: CyberAus.Assurance.Files.FileOwnership.html#CyberAus_Assurance_Files_FileOwnership_UserId
+  name: UserId
+  nameWithType: FileOwnership.UserId
+  fullName: CyberAus.Assurance.Files.FileOwnership.UserId
+- uid: CyberAus.Assurance.Files.FileOwnership.GroupId*
+  commentId: Overload:CyberAus.Assurance.Files.FileOwnership.GroupId
+  href: CyberAus.Assurance.Files.FileOwnership.html#CyberAus_Assurance_Files_FileOwnership_GroupId
+  name: GroupId
+  nameWithType: FileOwnership.GroupId
+  fullName: CyberAus.Assurance.Files.FileOwnership.GroupId

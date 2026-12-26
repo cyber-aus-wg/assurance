@@ -1,0 +1,549 @@
+### YamlMime:ManagedReference
+items:
+- uid: CyberAus.Assurance.Tests.Files.FileObservationTests
+  commentId: T:CyberAus.Assurance.Tests.Files.FileObservationTests
+  id: FileObservationTests
+  parent: CyberAus.Assurance.Tests.Files
+  children:
+  - CyberAus.Assurance.Tests.Files.FileObservationTests.Equal_permissions_compare_equal
+  - CyberAus.Assurance.Tests.Files.FileObservationTests.Required_values_are_validated
+  - CyberAus.Assurance.Tests.Files.FileObservationTests.Unknown_access_outcomes_remain_null
+  - CyberAus.Assurance.Tests.Files.FileObservationTests.Unknown_mode_and_group_values_remain_null
+  langs:
+  - csharp
+  - vb
+  name: FileObservationTests
+  nameWithType: FileObservationTests
+  fullName: CyberAus.Assurance.Tests.Files.FileObservationTests
+  type: Class
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Files
+  summary: Data tests for the file observation records.
+  remarks: >-
+    What is checked: construction, validation, unknown preservation and
+
+    equality of <xref href="CyberAus.Assurance.Files.FilePermissions" data-throw-if-not-resolved="false"></xref>, <xref href="CyberAus.Assurance.Files.FileOwnership" data-throw-if-not-resolved="false"></xref>
+
+    and <xref href="CyberAus.Assurance.Files.FileAccessObservation" data-throw-if-not-resolved="false"></xref>. Originating requirement:
+
+    FR06 / I02. Verification method: construct directly and inspect.
+
+    Expected outcome: unknown mode, group and access values stay null and
+
+    are never mistaken for a confirmed denial. Failure impact: a coerced
+
+    unknown would report access as denied when it was never established.
+
+    Corrective action: preserve nullability and validate required values.
+  example: []
+  syntax:
+    content: >-
+      [Trait("Requirement", "FR06")]
+
+      [Trait("Category", "Inspection")]
+
+      [Trait("TestType", "Unit")]
+
+      [Trait("Component", "FileInspector")]
+
+      [Trait("Platform", "Linux")]
+
+      public sealed class FileObservationTests
+    content.vb: >-
+      <Trait("Requirement", "FR06")>
+
+      <Trait("Category", "Inspection")>
+
+      <Trait("TestType", "Unit")>
+
+      <Trait("Component", "FileInspector")>
+
+      <Trait("Platform", "Linux")>
+
+      Public NotInheritable Class FileObservationTests
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+  attributes:
+  - type: Xunit.TraitAttribute
+    ctor: Xunit.TraitAttribute.#ctor(System.String,System.String)
+    arguments:
+    - type: System.String
+      value: Requirement
+    - type: System.String
+      value: FR06
+  - type: Xunit.TraitAttribute
+    ctor: Xunit.TraitAttribute.#ctor(System.String,System.String)
+    arguments:
+    - type: System.String
+      value: Category
+    - type: System.String
+      value: Inspection
+  - type: Xunit.TraitAttribute
+    ctor: Xunit.TraitAttribute.#ctor(System.String,System.String)
+    arguments:
+    - type: System.String
+      value: TestType
+    - type: System.String
+      value: Unit
+  - type: Xunit.TraitAttribute
+    ctor: Xunit.TraitAttribute.#ctor(System.String,System.String)
+    arguments:
+    - type: System.String
+      value: Component
+    - type: System.String
+      value: FileInspector
+  - type: Xunit.TraitAttribute
+    ctor: Xunit.TraitAttribute.#ctor(System.String,System.String)
+    arguments:
+    - type: System.String
+      value: Platform
+    - type: System.String
+      value: Linux
+- uid: CyberAus.Assurance.Tests.Files.FileObservationTests.Unknown_mode_and_group_values_remain_null
+  commentId: M:CyberAus.Assurance.Tests.Files.FileObservationTests.Unknown_mode_and_group_values_remain_null
+  id: Unknown_mode_and_group_values_remain_null
+  parent: CyberAus.Assurance.Tests.Files.FileObservationTests
+  langs:
+  - csharp
+  - vb
+  name: Unknown_mode_and_group_values_remain_null()
+  nameWithType: FileObservationTests.Unknown_mode_and_group_values_remain_null()
+  fullName: CyberAus.Assurance.Tests.Files.FileObservationTests.Unknown_mode_and_group_values_remain_null()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Files
+  summary: Checks that unknown mode and group values remain null.
+  remarks: >-
+    Originating requirement: FR06 / I02. Method: construct observations
+
+    with no mode, group or numeric identifiers. Expected outcome: the
+
+    values stay null. Failure impact: a default mode or group would
+
+    invent an attribute that was not observed. Corrective action:
+
+    preserve nullability.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void Unknown_mode_and_group_values_remain_null()
+    content.vb: >-
+      <Fact>
+
+      Public Sub Unknown_mode_and_group_values_remain_null()
+  overload: CyberAus.Assurance.Tests.Files.FileObservationTests.Unknown_mode_and_group_values_remain_null*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Files.FileObservationTests.Unknown_access_outcomes_remain_null
+  commentId: M:CyberAus.Assurance.Tests.Files.FileObservationTests.Unknown_access_outcomes_remain_null
+  id: Unknown_access_outcomes_remain_null
+  parent: CyberAus.Assurance.Tests.Files.FileObservationTests
+  langs:
+  - csharp
+  - vb
+  name: Unknown_access_outcomes_remain_null()
+  nameWithType: FileObservationTests.Unknown_access_outcomes_remain_null()
+  fullName: CyberAus.Assurance.Tests.Files.FileObservationTests.Unknown_access_outcomes_remain_null()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Files
+  summary: Checks that unknown access outcomes remain null, distinct from denial.
+  remarks: >-
+    Originating requirement: FR06 / I02. Method: construct an access
+
+    observation with no established outcomes. Expected outcome: all
+
+    three outcomes are null. Failure impact: a null coerced to false
+
+    would present an inability to observe as a confirmed denial.
+
+    Corrective action: keep access outcomes nullable.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void Unknown_access_outcomes_remain_null()
+    content.vb: >-
+      <Fact>
+
+      Public Sub Unknown_access_outcomes_remain_null()
+  overload: CyberAus.Assurance.Tests.Files.FileObservationTests.Unknown_access_outcomes_remain_null*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Files.FileObservationTests.Required_values_are_validated
+  commentId: M:CyberAus.Assurance.Tests.Files.FileObservationTests.Required_values_are_validated
+  id: Required_values_are_validated
+  parent: CyberAus.Assurance.Tests.Files.FileObservationTests
+  langs:
+  - csharp
+  - vb
+  name: Required_values_are_validated()
+  nameWithType: FileObservationTests.Required_values_are_validated()
+  fullName: CyberAus.Assurance.Tests.Files.FileObservationTests.Required_values_are_validated()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Files
+  summary: Checks that required values are validated at the boundary.
+  remarks: >-
+    Originating requirement: FR06 / I02. Method: construct with a null
+
+    or empty path, owner or identity. Expected outcome: the appropriate
+
+    argument exception. Failure impact: a meaningless observation would
+
+    enter downstream comparisons. Corrective action: validate required
+
+    values.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void Required_values_are_validated()
+    content.vb: >-
+      <Fact>
+
+      Public Sub Required_values_are_validated()
+  overload: CyberAus.Assurance.Tests.Files.FileObservationTests.Required_values_are_validated*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Files.FileObservationTests.Equal_permissions_compare_equal
+  commentId: M:CyberAus.Assurance.Tests.Files.FileObservationTests.Equal_permissions_compare_equal
+  id: Equal_permissions_compare_equal
+  parent: CyberAus.Assurance.Tests.Files.FileObservationTests
+  langs:
+  - csharp
+  - vb
+  name: Equal_permissions_compare_equal()
+  nameWithType: FileObservationTests.Equal_permissions_compare_equal()
+  fullName: CyberAus.Assurance.Tests.Files.FileObservationTests.Equal_permissions_compare_equal()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Files
+  summary: Checks that equal observations compare equal.
+  remarks: >-
+    Originating requirement: FR06 / I02. Method: construct two equal
+
+    permission observations. Expected outcome: they compare equal.
+
+    Failure impact: incomparable observations would defeat regression
+
+    comparison. Corrective action: use value equality.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void Equal_permissions_compare_equal()
+    content.vb: >-
+      <Fact>
+
+      Public Sub Equal_permissions_compare_equal()
+  overload: CyberAus.Assurance.Tests.Files.FileObservationTests.Equal_permissions_compare_equal*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+references:
+- uid: CyberAus.Assurance.Files.FilePermissions
+  commentId: T:CyberAus.Assurance.Files.FilePermissions
+  name: FilePermissions
+  nameWithType: FilePermissions
+  fullName: CyberAus.Assurance.Files.FilePermissions
+- uid: CyberAus.Assurance.Files.FileOwnership
+  commentId: T:CyberAus.Assurance.Files.FileOwnership
+  name: FileOwnership
+  nameWithType: FileOwnership
+  fullName: CyberAus.Assurance.Files.FileOwnership
+- uid: CyberAus.Assurance.Files.FileAccessObservation
+  commentId: T:CyberAus.Assurance.Files.FileAccessObservation
+  name: FileAccessObservation
+  nameWithType: FileAccessObservation
+  fullName: CyberAus.Assurance.Files.FileAccessObservation
+- uid: CyberAus.Assurance.Tests.Files
+  commentId: N:CyberAus.Assurance.Tests.Files
+  name: CyberAus.Assurance.Tests.Files
+  nameWithType: CyberAus.Assurance.Tests.Files
+  fullName: CyberAus.Assurance.Tests.Files
+  spec.csharp:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Tests
+    name: Tests
+  - name: .
+  - uid: CyberAus.Assurance.Tests.Files
+    name: Files
+  spec.vb:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Tests
+    name: Tests
+  - name: .
+  - uid: CyberAus.Assurance.Tests.Files
+    name: Files
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: CyberAus.Assurance.Tests.Files.FileObservationTests.Unknown_mode_and_group_values_remain_null*
+  commentId: Overload:CyberAus.Assurance.Tests.Files.FileObservationTests.Unknown_mode_and_group_values_remain_null
+  href: CyberAus.Assurance.Tests.Files.FileObservationTests.html#CyberAus_Assurance_Tests_Files_FileObservationTests_Unknown_mode_and_group_values_remain_null
+  name: Unknown_mode_and_group_values_remain_null
+  nameWithType: FileObservationTests.Unknown_mode_and_group_values_remain_null
+  fullName: CyberAus.Assurance.Tests.Files.FileObservationTests.Unknown_mode_and_group_values_remain_null
+- uid: CyberAus.Assurance.Tests.Files.FileObservationTests.Unknown_access_outcomes_remain_null*
+  commentId: Overload:CyberAus.Assurance.Tests.Files.FileObservationTests.Unknown_access_outcomes_remain_null
+  href: CyberAus.Assurance.Tests.Files.FileObservationTests.html#CyberAus_Assurance_Tests_Files_FileObservationTests_Unknown_access_outcomes_remain_null
+  name: Unknown_access_outcomes_remain_null
+  nameWithType: FileObservationTests.Unknown_access_outcomes_remain_null
+  fullName: CyberAus.Assurance.Tests.Files.FileObservationTests.Unknown_access_outcomes_remain_null
+- uid: CyberAus.Assurance.Tests.Files.FileObservationTests.Required_values_are_validated*
+  commentId: Overload:CyberAus.Assurance.Tests.Files.FileObservationTests.Required_values_are_validated
+  href: CyberAus.Assurance.Tests.Files.FileObservationTests.html#CyberAus_Assurance_Tests_Files_FileObservationTests_Required_values_are_validated
+  name: Required_values_are_validated
+  nameWithType: FileObservationTests.Required_values_are_validated
+  fullName: CyberAus.Assurance.Tests.Files.FileObservationTests.Required_values_are_validated
+- uid: CyberAus.Assurance.Tests.Files.FileObservationTests.Equal_permissions_compare_equal*
+  commentId: Overload:CyberAus.Assurance.Tests.Files.FileObservationTests.Equal_permissions_compare_equal
+  href: CyberAus.Assurance.Tests.Files.FileObservationTests.html#CyberAus_Assurance_Tests_Files_FileObservationTests_Equal_permissions_compare_equal
+  name: Equal_permissions_compare_equal
+  nameWithType: FileObservationTests.Equal_permissions_compare_equal
+  fullName: CyberAus.Assurance.Tests.Files.FileObservationTests.Equal_permissions_compare_equal

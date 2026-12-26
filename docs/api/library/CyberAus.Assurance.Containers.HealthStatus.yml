@@ -1,0 +1,158 @@
+### YamlMime:ManagedReference
+items:
+- uid: CyberAus.Assurance.Containers.HealthStatus
+  commentId: T:CyberAus.Assurance.Containers.HealthStatus
+  id: HealthStatus
+  parent: CyberAus.Assurance.Containers
+  children:
+  - CyberAus.Assurance.Containers.HealthStatus.Healthy
+  - CyberAus.Assurance.Containers.HealthStatus.None
+  - CyberAus.Assurance.Containers.HealthStatus.Starting
+  - CyberAus.Assurance.Containers.HealthStatus.Unhealthy
+  - CyberAus.Assurance.Containers.HealthStatus.Unknown
+  langs:
+  - csharp
+  - vb
+  name: HealthStatus
+  nameWithType: HealthStatus
+  fullName: CyberAus.Assurance.Containers.HealthStatus
+  type: Enum
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Containers
+  summary: Health state observed for a container.
+  example: []
+  syntax:
+    content: public enum HealthStatus
+    content.vb: Public Enum HealthStatus
+- uid: CyberAus.Assurance.Containers.HealthStatus.Starting
+  commentId: F:CyberAus.Assurance.Containers.HealthStatus.Starting
+  id: Starting
+  parent: CyberAus.Assurance.Containers.HealthStatus
+  langs:
+  - csharp
+  - vb
+  name: Starting
+  nameWithType: HealthStatus.Starting
+  fullName: CyberAus.Assurance.Containers.HealthStatus.Starting
+  type: Field
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Containers
+  summary: The health check is starting.
+  example: []
+  syntax:
+    content: Starting = 0
+    return:
+      type: CyberAus.Assurance.Containers.HealthStatus
+- uid: CyberAus.Assurance.Containers.HealthStatus.Healthy
+  commentId: F:CyberAus.Assurance.Containers.HealthStatus.Healthy
+  id: Healthy
+  parent: CyberAus.Assurance.Containers.HealthStatus
+  langs:
+  - csharp
+  - vb
+  name: Healthy
+  nameWithType: HealthStatus.Healthy
+  fullName: CyberAus.Assurance.Containers.HealthStatus.Healthy
+  type: Field
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Containers
+  summary: The container is healthy.
+  example: []
+  syntax:
+    content: Healthy = 1
+    return:
+      type: CyberAus.Assurance.Containers.HealthStatus
+- uid: CyberAus.Assurance.Containers.HealthStatus.Unhealthy
+  commentId: F:CyberAus.Assurance.Containers.HealthStatus.Unhealthy
+  id: Unhealthy
+  parent: CyberAus.Assurance.Containers.HealthStatus
+  langs:
+  - csharp
+  - vb
+  name: Unhealthy
+  nameWithType: HealthStatus.Unhealthy
+  fullName: CyberAus.Assurance.Containers.HealthStatus.Unhealthy
+  type: Field
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Containers
+  summary: The container is unhealthy.
+  example: []
+  syntax:
+    content: Unhealthy = 2
+    return:
+      type: CyberAus.Assurance.Containers.HealthStatus
+- uid: CyberAus.Assurance.Containers.HealthStatus.None
+  commentId: F:CyberAus.Assurance.Containers.HealthStatus.None
+  id: None
+  parent: CyberAus.Assurance.Containers.HealthStatus
+  langs:
+  - csharp
+  - vb
+  name: None
+  nameWithType: HealthStatus.None
+  fullName: CyberAus.Assurance.Containers.HealthStatus.None
+  type: Field
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Containers
+  summary: No health check is configured.
+  example: []
+  syntax:
+    content: None = 3
+    return:
+      type: CyberAus.Assurance.Containers.HealthStatus
+- uid: CyberAus.Assurance.Containers.HealthStatus.Unknown
+  commentId: F:CyberAus.Assurance.Containers.HealthStatus.Unknown
+  id: Unknown
+  parent: CyberAus.Assurance.Containers.HealthStatus
+  langs:
+  - csharp
+  - vb
+  name: Unknown
+  nameWithType: HealthStatus.Unknown
+  fullName: CyberAus.Assurance.Containers.HealthStatus.Unknown
+  type: Field
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Containers
+  summary: The observed health state is not recognised.
+  example: []
+  syntax:
+    content: Unknown = 4
+    return:
+      type: CyberAus.Assurance.Containers.HealthStatus
+references:
+- uid: CyberAus.Assurance.Containers
+  commentId: N:CyberAus.Assurance.Containers
+  name: CyberAus.Assurance.Containers
+  nameWithType: CyberAus.Assurance.Containers
+  fullName: CyberAus.Assurance.Containers
+  spec.csharp:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Containers
+    name: Containers
+  spec.vb:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Containers
+    name: Containers
+- uid: CyberAus.Assurance.Containers.HealthStatus
+  commentId: T:CyberAus.Assurance.Containers.HealthStatus
+  parent: CyberAus.Assurance.Containers
+  href: CyberAus.Assurance.Containers.HealthStatus.html
+  name: HealthStatus
+  nameWithType: HealthStatus
+  fullName: CyberAus.Assurance.Containers.HealthStatus

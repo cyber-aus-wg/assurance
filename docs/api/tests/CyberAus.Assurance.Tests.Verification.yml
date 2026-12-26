@@ -1,0 +1,44 @@
+### YamlMime:ManagedReference
+items:
+- uid: CyberAus.Assurance.Tests.Verification
+  commentId: N:CyberAus.Assurance.Tests.Verification
+  id: CyberAus.Assurance.Tests.Verification
+  children:
+  - CyberAus.Assurance.Tests.Verification.CanaryTests
+  - CyberAus.Assurance.Tests.Verification.ConditionTests
+  - CyberAus.Assurance.Tests.Verification.CoverageComparerTests
+  - CyberAus.Assurance.Tests.Verification.CoverageComparisonTests
+  langs:
+  - csharp
+  - vb
+  name: CyberAus.Assurance.Tests.Verification
+  nameWithType: CyberAus.Assurance.Tests.Verification
+  fullName: CyberAus.Assurance.Tests.Verification
+  type: Namespace
+  assemblies:
+  - CyberAus.Assurance.Tests
+references:
+- uid: CyberAus.Assurance.Tests.Verification.CanaryTests
+  commentId: T:CyberAus.Assurance.Tests.Verification.CanaryTests
+  href: CyberAus.Assurance.Tests.Verification.CanaryTests.html
+  name: CanaryTests
+  nameWithType: CanaryTests
+  fullName: CyberAus.Assurance.Tests.Verification.CanaryTests
+- uid: CyberAus.Assurance.Tests.Verification.ConditionTests
+  commentId: T:CyberAus.Assurance.Tests.Verification.ConditionTests
+  href: CyberAus.Assurance.Tests.Verification.ConditionTests.html
+  name: ConditionTests
+  nameWithType: ConditionTests
+  fullName: CyberAus.Assurance.Tests.Verification.ConditionTests
+- uid: CyberAus.Assurance.Tests.Verification.CoverageComparerTests
+  commentId: T:CyberAus.Assurance.Tests.Verification.CoverageComparerTests
+  href: CyberAus.Assurance.Tests.Verification.CoverageComparerTests.html
+  name: CoverageComparerTests
+  nameWithType: CoverageComparerTests
+  fullName: CyberAus.Assurance.Tests.Verification.CoverageComparerTests
+- uid: CyberAus.Assurance.Tests.Verification.CoverageComparisonTests
+  commentId: T:CyberAus.Assurance.Tests.Verification.CoverageComparisonTests
+  href: CyberAus.Assurance.Tests.Verification.CoverageComparisonTests.html
+  name: CoverageComparisonTests
+  nameWithType: CoverageComparisonTests
+  fullName: CyberAus.Assurance.Tests.Verification.CoverageComparisonTests

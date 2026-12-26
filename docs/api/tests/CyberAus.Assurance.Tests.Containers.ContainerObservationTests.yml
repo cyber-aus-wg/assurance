@@ -1,0 +1,585 @@
+### YamlMime:ManagedReference
+items:
+- uid: CyberAus.Assurance.Tests.Containers.ContainerObservationTests
+  commentId: T:CyberAus.Assurance.Tests.Containers.ContainerObservationTests
+  id: ContainerObservationTests
+  parent: CyberAus.Assurance.Tests.Containers
+  children:
+  - CyberAus.Assurance.Tests.Containers.ContainerObservationTests.Equal_security_observations_compare_equal
+  - CyberAus.Assurance.Tests.Containers.ContainerObservationTests.Never_started_container_keeps_null_start
+  - CyberAus.Assurance.Tests.Containers.ContainerObservationTests.Required_identifiers_are_validated
+  - CyberAus.Assurance.Tests.Containers.ContainerObservationTests.Security_lists_are_defensively_copied
+  - CyberAus.Assurance.Tests.Containers.ContainerObservationTests.Unconfigured_and_unknown_health_stay_distinct
+  langs:
+  - csharp
+  - vb
+  name: ContainerObservationTests
+  nameWithType: ContainerObservationTests
+  fullName: CyberAus.Assurance.Tests.Containers.ContainerObservationTests
+  type: Class
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Containers
+  summary: Data tests for the container observation records.
+  remarks: >-
+    What is checked: construction, validation, defensive copying, equality
+
+    and the distinctness of unconfigured, unknown and observed states.
+
+    Originating requirement: FR08 / I04–I08. Verification method: construct
+
+    directly and inspect. Expected outcome: an unconfigured health check
+
+    stays distinguishable from an unknown one, and configured versus
+
+    effective identities are never merged. Failure impact: conflated
+
+    states would hide a stopped or unmonitored container. Corrective
+
+    action: keep the states explicit and copy collections.
+  example: []
+  syntax:
+    content: >-
+      [Trait("Requirement", "FR08")]
+
+      [Trait("Category", "Inspection")]
+
+      [Trait("TestType", "Unit")]
+
+      [Trait("Component", "ContainerInspector")]
+
+      [Trait("Platform", "Linux")]
+
+      public sealed class ContainerObservationTests
+    content.vb: >-
+      <Trait("Requirement", "FR08")>
+
+      <Trait("Category", "Inspection")>
+
+      <Trait("TestType", "Unit")>
+
+      <Trait("Component", "ContainerInspector")>
+
+      <Trait("Platform", "Linux")>
+
+      Public NotInheritable Class ContainerObservationTests
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+  attributes:
+  - type: Xunit.TraitAttribute
+    ctor: Xunit.TraitAttribute.#ctor(System.String,System.String)
+    arguments:
+    - type: System.String
+      value: Requirement
+    - type: System.String
+      value: FR08
+  - type: Xunit.TraitAttribute
+    ctor: Xunit.TraitAttribute.#ctor(System.String,System.String)
+    arguments:
+    - type: System.String
+      value: Category
+    - type: System.String
+      value: Inspection
+  - type: Xunit.TraitAttribute
+    ctor: Xunit.TraitAttribute.#ctor(System.String,System.String)
+    arguments:
+    - type: System.String
+      value: TestType
+    - type: System.String
+      value: Unit
+  - type: Xunit.TraitAttribute
+    ctor: Xunit.TraitAttribute.#ctor(System.String,System.String)
+    arguments:
+    - type: System.String
+      value: Component
+    - type: System.String
+      value: ContainerInspector
+  - type: Xunit.TraitAttribute
+    ctor: Xunit.TraitAttribute.#ctor(System.String,System.String)
+    arguments:
+    - type: System.String
+      value: Platform
+    - type: System.String
+      value: Linux
+- uid: CyberAus.Assurance.Tests.Containers.ContainerObservationTests.Unconfigured_and_unknown_health_stay_distinct
+  commentId: M:CyberAus.Assurance.Tests.Containers.ContainerObservationTests.Unconfigured_and_unknown_health_stay_distinct
+  id: Unconfigured_and_unknown_health_stay_distinct
+  parent: CyberAus.Assurance.Tests.Containers.ContainerObservationTests
+  langs:
+  - csharp
+  - vb
+  name: Unconfigured_and_unknown_health_stay_distinct()
+  nameWithType: ContainerObservationTests.Unconfigured_and_unknown_health_stay_distinct()
+  fullName: CyberAus.Assurance.Tests.Containers.ContainerObservationTests.Unconfigured_and_unknown_health_stay_distinct()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Containers
+  summary: Checks that unconfigured and unknown health stay distinct.
+  remarks: >-
+    Originating requirement: FR08 / I07. Method: construct health
+
+    observations for an unconfigured check and an unrecognised state.
+
+    Expected outcome: Status None with IsConfigured false, and Unknown
+
+    with IsConfigured true. Failure impact: treating unconfigured as
+
+    healthy would hide a missing probe. Corrective action: keep
+
+    configuration and status separate.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void Unconfigured_and_unknown_health_stay_distinct()
+    content.vb: >-
+      <Fact>
+
+      Public Sub Unconfigured_and_unknown_health_stay_distinct()
+  overload: CyberAus.Assurance.Tests.Containers.ContainerObservationTests.Unconfigured_and_unknown_health_stay_distinct*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Containers.ContainerObservationTests.Never_started_container_keeps_null_start
+  commentId: M:CyberAus.Assurance.Tests.Containers.ContainerObservationTests.Never_started_container_keeps_null_start
+  id: Never_started_container_keeps_null_start
+  parent: CyberAus.Assurance.Tests.Containers.ContainerObservationTests
+  langs:
+  - csharp
+  - vb
+  name: Never_started_container_keeps_null_start()
+  nameWithType: ContainerObservationTests.Never_started_container_keeps_null_start()
+  fullName: CyberAus.Assurance.Tests.Containers.ContainerObservationTests.Never_started_container_keeps_null_start()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Containers
+  summary: Checks that a stopped container keeps a null start time.
+  remarks: >-
+    Originating requirement: FR08 / I04. Method: construct information
+
+    for a created container that never started. Expected outcome:
+
+    StartedAt is null. Failure impact: a fabricated start time would
+
+    claim a run that never happened. Corrective action: preserve
+
+    nullability.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void Never_started_container_keeps_null_start()
+    content.vb: >-
+      <Fact>
+
+      Public Sub Never_started_container_keeps_null_start()
+  overload: CyberAus.Assurance.Tests.Containers.ContainerObservationTests.Never_started_container_keeps_null_start*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Containers.ContainerObservationTests.Security_lists_are_defensively_copied
+  commentId: M:CyberAus.Assurance.Tests.Containers.ContainerObservationTests.Security_lists_are_defensively_copied
+  id: Security_lists_are_defensively_copied
+  parent: CyberAus.Assurance.Tests.Containers.ContainerObservationTests
+  langs:
+  - csharp
+  - vb
+  name: Security_lists_are_defensively_copied()
+  nameWithType: ContainerObservationTests.Security_lists_are_defensively_copied()
+  fullName: CyberAus.Assurance.Tests.Containers.ContainerObservationTests.Security_lists_are_defensively_copied()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Containers
+  summary: Checks that security capability lists are defensively copied.
+  remarks: >-
+    Originating requirement: FR08 / I05. Method: construct from a
+
+    mutable list, mutate the source, and inspect the instance.
+
+    Expected outcome: the instance is unchanged. Failure impact: later
+
+    mutation would rewrite a security observation. Corrective action:
+
+    copy collections at construction.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void Security_lists_are_defensively_copied()
+    content.vb: >-
+      <Fact>
+
+      Public Sub Security_lists_are_defensively_copied()
+  overload: CyberAus.Assurance.Tests.Containers.ContainerObservationTests.Security_lists_are_defensively_copied*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Containers.ContainerObservationTests.Required_identifiers_are_validated
+  commentId: M:CyberAus.Assurance.Tests.Containers.ContainerObservationTests.Required_identifiers_are_validated
+  id: Required_identifiers_are_validated
+  parent: CyberAus.Assurance.Tests.Containers.ContainerObservationTests
+  langs:
+  - csharp
+  - vb
+  name: Required_identifiers_are_validated()
+  nameWithType: ContainerObservationTests.Required_identifiers_are_validated()
+  fullName: CyberAus.Assurance.Tests.Containers.ContainerObservationTests.Required_identifiers_are_validated()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Containers
+  summary: Checks that required identifiers are validated.
+  remarks: >-
+    Originating requirement: FR08 / I04, I08. Method: construct with an
+
+    empty container id or mount destination. Expected outcome:
+
+    ArgumentException. Failure impact: a meaningless observation would
+
+    enter downstream comparisons. Corrective action: validate required
+
+    values.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void Required_identifiers_are_validated()
+    content.vb: >-
+      <Fact>
+
+      Public Sub Required_identifiers_are_validated()
+  overload: CyberAus.Assurance.Tests.Containers.ContainerObservationTests.Required_identifiers_are_validated*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+- uid: CyberAus.Assurance.Tests.Containers.ContainerObservationTests.Equal_security_observations_compare_equal
+  commentId: M:CyberAus.Assurance.Tests.Containers.ContainerObservationTests.Equal_security_observations_compare_equal
+  id: Equal_security_observations_compare_equal
+  parent: CyberAus.Assurance.Tests.Containers.ContainerObservationTests
+  langs:
+  - csharp
+  - vb
+  name: Equal_security_observations_compare_equal()
+  nameWithType: ContainerObservationTests.Equal_security_observations_compare_equal()
+  fullName: CyberAus.Assurance.Tests.Containers.ContainerObservationTests.Equal_security_observations_compare_equal()
+  type: Method
+  assemblies:
+  - CyberAus.Assurance.Tests
+  namespace: CyberAus.Assurance.Tests.Containers
+  summary: Checks that equal security observations compare equal.
+  remarks: >-
+    Originating requirement: FR08 / I05. Method: construct two equal
+
+    security observations with distinct list instances. Expected
+
+    outcome: they compare equal. Failure impact: reference-based list
+
+    comparison would make independent observations incomparable.
+
+    Corrective action: compare lists by value.
+  example: []
+  syntax:
+    content: >-
+      [Fact]
+
+      public void Equal_security_observations_compare_equal()
+    content.vb: >-
+      <Fact>
+
+      Public Sub Equal_security_observations_compare_equal()
+  overload: CyberAus.Assurance.Tests.Containers.ContainerObservationTests.Equal_security_observations_compare_equal*
+  attributes:
+  - type: Xunit.FactAttribute
+    ctor: Xunit.FactAttribute.#ctor
+    arguments: []
+references:
+- uid: CyberAus.Assurance.Tests.Containers
+  commentId: N:CyberAus.Assurance.Tests.Containers
+  name: CyberAus.Assurance.Tests.Containers
+  nameWithType: CyberAus.Assurance.Tests.Containers
+  fullName: CyberAus.Assurance.Tests.Containers
+  spec.csharp:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Tests
+    name: Tests
+  - name: .
+  - uid: CyberAus.Assurance.Tests.Containers
+    name: Containers
+  spec.vb:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Tests
+    name: Tests
+  - name: .
+  - uid: CyberAus.Assurance.Tests.Containers
+    name: Containers
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: CyberAus.Assurance.Tests.Containers.ContainerObservationTests.Unconfigured_and_unknown_health_stay_distinct*
+  commentId: Overload:CyberAus.Assurance.Tests.Containers.ContainerObservationTests.Unconfigured_and_unknown_health_stay_distinct
+  href: CyberAus.Assurance.Tests.Containers.ContainerObservationTests.html#CyberAus_Assurance_Tests_Containers_ContainerObservationTests_Unconfigured_and_unknown_health_stay_distinct
+  name: Unconfigured_and_unknown_health_stay_distinct
+  nameWithType: ContainerObservationTests.Unconfigured_and_unknown_health_stay_distinct
+  fullName: CyberAus.Assurance.Tests.Containers.ContainerObservationTests.Unconfigured_and_unknown_health_stay_distinct
+- uid: CyberAus.Assurance.Tests.Containers.ContainerObservationTests.Never_started_container_keeps_null_start*
+  commentId: Overload:CyberAus.Assurance.Tests.Containers.ContainerObservationTests.Never_started_container_keeps_null_start
+  href: CyberAus.Assurance.Tests.Containers.ContainerObservationTests.html#CyberAus_Assurance_Tests_Containers_ContainerObservationTests_Never_started_container_keeps_null_start
+  name: Never_started_container_keeps_null_start
+  nameWithType: ContainerObservationTests.Never_started_container_keeps_null_start
+  fullName: CyberAus.Assurance.Tests.Containers.ContainerObservationTests.Never_started_container_keeps_null_start
+- uid: CyberAus.Assurance.Tests.Containers.ContainerObservationTests.Security_lists_are_defensively_copied*
+  commentId: Overload:CyberAus.Assurance.Tests.Containers.ContainerObservationTests.Security_lists_are_defensively_copied
+  href: CyberAus.Assurance.Tests.Containers.ContainerObservationTests.html#CyberAus_Assurance_Tests_Containers_ContainerObservationTests_Security_lists_are_defensively_copied
+  name: Security_lists_are_defensively_copied
+  nameWithType: ContainerObservationTests.Security_lists_are_defensively_copied
+  fullName: CyberAus.Assurance.Tests.Containers.ContainerObservationTests.Security_lists_are_defensively_copied
+- uid: CyberAus.Assurance.Tests.Containers.ContainerObservationTests.Required_identifiers_are_validated*
+  commentId: Overload:CyberAus.Assurance.Tests.Containers.ContainerObservationTests.Required_identifiers_are_validated
+  href: CyberAus.Assurance.Tests.Containers.ContainerObservationTests.html#CyberAus_Assurance_Tests_Containers_ContainerObservationTests_Required_identifiers_are_validated
+  name: Required_identifiers_are_validated
+  nameWithType: ContainerObservationTests.Required_identifiers_are_validated
+  fullName: CyberAus.Assurance.Tests.Containers.ContainerObservationTests.Required_identifiers_are_validated
+- uid: CyberAus.Assurance.Tests.Containers.ContainerObservationTests.Equal_security_observations_compare_equal*
+  commentId: Overload:CyberAus.Assurance.Tests.Containers.ContainerObservationTests.Equal_security_observations_compare_equal
+  href: CyberAus.Assurance.Tests.Containers.ContainerObservationTests.html#CyberAus_Assurance_Tests_Containers_ContainerObservationTests_Equal_security_observations_compare_equal
+  name: Equal_security_observations_compare_equal
+  nameWithType: ContainerObservationTests.Equal_security_observations_compare_equal
+  fullName: CyberAus.Assurance.Tests.Containers.ContainerObservationTests.Equal_security_observations_compare_equal

@@ -1,0 +1,30 @@
+### YamlMime:ManagedReference
+items:
+- uid: CyberAus.Assurance.Tests.Processes
+  commentId: N:CyberAus.Assurance.Tests.Processes
+  id: CyberAus.Assurance.Tests.Processes
+  children:
+  - CyberAus.Assurance.Tests.Processes.ProcessIdentityTests
+  - CyberAus.Assurance.Tests.Processes.ProcessInspectorTests
+  langs:
+  - csharp
+  - vb
+  name: CyberAus.Assurance.Tests.Processes
+  nameWithType: CyberAus.Assurance.Tests.Processes
+  fullName: CyberAus.Assurance.Tests.Processes
+  type: Namespace
+  assemblies:
+  - CyberAus.Assurance.Tests
+references:
+- uid: CyberAus.Assurance.Tests.Processes.ProcessIdentityTests
+  commentId: T:CyberAus.Assurance.Tests.Processes.ProcessIdentityTests
+  href: CyberAus.Assurance.Tests.Processes.ProcessIdentityTests.html
+  name: ProcessIdentityTests
+  nameWithType: ProcessIdentityTests
+  fullName: CyberAus.Assurance.Tests.Processes.ProcessIdentityTests
+- uid: CyberAus.Assurance.Tests.Processes.ProcessInspectorTests
+  commentId: T:CyberAus.Assurance.Tests.Processes.ProcessInspectorTests
+  href: CyberAus.Assurance.Tests.Processes.ProcessInspectorTests.html
+  name: ProcessInspectorTests
+  nameWithType: ProcessInspectorTests
+  fullName: CyberAus.Assurance.Tests.Processes.ProcessInspectorTests

@@ -1,0 +1,536 @@
+### YamlMime:ManagedReference
+items:
+- uid: CyberAus.Assurance.Containers.ContainerMount
+  commentId: T:CyberAus.Assurance.Containers.ContainerMount
+  id: ContainerMount
+  parent: CyberAus.Assurance.Containers
+  children:
+  - CyberAus.Assurance.Containers.ContainerMount.#ctor(System.String,System.String,System.String,System.Boolean)
+  - CyberAus.Assurance.Containers.ContainerMount.Destination
+  - CyberAus.Assurance.Containers.ContainerMount.IsReadOnly
+  - CyberAus.Assurance.Containers.ContainerMount.Source
+  - CyberAus.Assurance.Containers.ContainerMount.Type
+  langs:
+  - csharp
+  - vb
+  name: ContainerMount
+  nameWithType: ContainerMount
+  fullName: CyberAus.Assurance.Containers.ContainerMount
+  type: Class
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Containers
+  summary: A mount observed for a container.
+  example: []
+  syntax:
+    content: 'public sealed record ContainerMount : IEquatable<ContainerMount>'
+    content.vb: Public NotInheritable Class ContainerMount Implements IEquatable(Of ContainerMount)
+  inheritance:
+  - System.Object
+  implements:
+  - System.IEquatable{CyberAus.Assurance.Containers.ContainerMount}
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: CyberAus.Assurance.Containers.ContainerMount.#ctor(System.String,System.String,System.String,System.Boolean)
+  commentId: M:CyberAus.Assurance.Containers.ContainerMount.#ctor(System.String,System.String,System.String,System.Boolean)
+  id: '#ctor(System.String,System.String,System.String,System.Boolean)'
+  parent: CyberAus.Assurance.Containers.ContainerMount
+  langs:
+  - csharp
+  - vb
+  name: ContainerMount(string, string, string, bool)
+  nameWithType: ContainerMount.ContainerMount(string, string, string, bool)
+  fullName: CyberAus.Assurance.Containers.ContainerMount.ContainerMount(string, string, string, bool)
+  type: Constructor
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Containers
+  summary: Initializes a new instance of the <xref href="CyberAus.Assurance.Containers.ContainerMount" data-throw-if-not-resolved="false"></xref> class.
+  example: []
+  syntax:
+    content: public ContainerMount(string source, string destination, string type, bool isReadOnly)
+    parameters:
+    - id: source
+      type: System.String
+      description: Mount source.
+    - id: destination
+      type: System.String
+      description: Destination inside the container.
+    - id: type
+      type: System.String
+      description: Mount type.
+    - id: isReadOnly
+      type: System.Boolean
+      description: Whether the mount is read-only.
+    content.vb: Public Sub New(source As String, destination As String, type As String, isReadOnly As Boolean)
+  overload: CyberAus.Assurance.Containers.ContainerMount.#ctor*
+  exceptions:
+  - type: System.ArgumentException
+    commentId: T:System.ArgumentException
+    description: A required value is null, empty or whitespace.
+  nameWithType.vb: ContainerMount.New(String, String, String, Boolean)
+  fullName.vb: CyberAus.Assurance.Containers.ContainerMount.New(String, String, String, Boolean)
+  name.vb: New(String, String, String, Boolean)
+- uid: CyberAus.Assurance.Containers.ContainerMount.Source
+  commentId: P:CyberAus.Assurance.Containers.ContainerMount.Source
+  id: Source
+  parent: CyberAus.Assurance.Containers.ContainerMount
+  langs:
+  - csharp
+  - vb
+  name: Source
+  nameWithType: ContainerMount.Source
+  fullName: CyberAus.Assurance.Containers.ContainerMount.Source
+  type: Property
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Containers
+  summary: Gets the mount source.
+  example: []
+  syntax:
+    content: public string Source { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public ReadOnly Property Source As String
+  overload: CyberAus.Assurance.Containers.ContainerMount.Source*
+- uid: CyberAus.Assurance.Containers.ContainerMount.Destination
+  commentId: P:CyberAus.Assurance.Containers.ContainerMount.Destination
+  id: Destination
+  parent: CyberAus.Assurance.Containers.ContainerMount
+  langs:
+  - csharp
+  - vb
+  name: Destination
+  nameWithType: ContainerMount.Destination
+  fullName: CyberAus.Assurance.Containers.ContainerMount.Destination
+  type: Property
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Containers
+  summary: Gets the destination inside the container.
+  example: []
+  syntax:
+    content: public string Destination { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public ReadOnly Property Destination As String
+  overload: CyberAus.Assurance.Containers.ContainerMount.Destination*
+- uid: CyberAus.Assurance.Containers.ContainerMount.Type
+  commentId: P:CyberAus.Assurance.Containers.ContainerMount.Type
+  id: Type
+  parent: CyberAus.Assurance.Containers.ContainerMount
+  langs:
+  - csharp
+  - vb
+  name: Type
+  nameWithType: ContainerMount.Type
+  fullName: CyberAus.Assurance.Containers.ContainerMount.Type
+  type: Property
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Containers
+  summary: Gets the mount type.
+  example: []
+  syntax:
+    content: public string Type { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public ReadOnly Property Type As String
+  overload: CyberAus.Assurance.Containers.ContainerMount.Type*
+- uid: CyberAus.Assurance.Containers.ContainerMount.IsReadOnly
+  commentId: P:CyberAus.Assurance.Containers.ContainerMount.IsReadOnly
+  id: IsReadOnly
+  parent: CyberAus.Assurance.Containers.ContainerMount
+  langs:
+  - csharp
+  - vb
+  name: IsReadOnly
+  nameWithType: ContainerMount.IsReadOnly
+  fullName: CyberAus.Assurance.Containers.ContainerMount.IsReadOnly
+  type: Property
+  assemblies:
+  - CyberAus.Assurance
+  namespace: CyberAus.Assurance.Containers
+  summary: Gets whether the mount is read-only.
+  example: []
+  syntax:
+    content: public bool IsReadOnly { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property IsReadOnly As Boolean
+  overload: CyberAus.Assurance.Containers.ContainerMount.IsReadOnly*
+references:
+- uid: CyberAus.Assurance.Containers
+  commentId: N:CyberAus.Assurance.Containers
+  name: CyberAus.Assurance.Containers
+  nameWithType: CyberAus.Assurance.Containers
+  fullName: CyberAus.Assurance.Containers
+  spec.csharp:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Containers
+    name: Containers
+  spec.vb:
+  - uid: CyberAus
+    name: CyberAus
+  - name: .
+  - uid: CyberAus.Assurance
+    name: Assurance
+  - name: .
+  - uid: CyberAus.Assurance.Containers
+    name: Containers
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.IEquatable{CyberAus.Assurance.Containers.ContainerMount}
+  commentId: T:System.IEquatable{CyberAus.Assurance.Containers.ContainerMount}
+  parent: System
+  definition: System.IEquatable`1
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<ContainerMount>
+  nameWithType: IEquatable<ContainerMount>
+  fullName: System.IEquatable<CyberAus.Assurance.Containers.ContainerMount>
+  nameWithType.vb: IEquatable(Of ContainerMount)
+  fullName.vb: System.IEquatable(Of CyberAus.Assurance.Containers.ContainerMount)
+  name.vb: IEquatable(Of ContainerMount)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - uid: CyberAus.Assurance.Containers.ContainerMount
+    name: ContainerMount
+    href: CyberAus.Assurance.Containers.ContainerMount.html
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: CyberAus.Assurance.Containers.ContainerMount
+    name: ContainerMount
+    href: CyberAus.Assurance.Containers.ContainerMount.html
+  - name: )
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.IEquatable`1
+  commentId: T:System.IEquatable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<T>
+  nameWithType: IEquatable<T>
+  fullName: System.IEquatable<T>
+  nameWithType.vb: IEquatable(Of T)
+  fullName.vb: System.IEquatable(Of T)
+  name.vb: IEquatable(Of T)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: CyberAus.Assurance.Containers.ContainerMount
+  commentId: T:CyberAus.Assurance.Containers.ContainerMount
+  href: CyberAus.Assurance.Containers.ContainerMount.html
+  name: ContainerMount
+  nameWithType: ContainerMount
+  fullName: CyberAus.Assurance.Containers.ContainerMount
+- uid: System.ArgumentException
+  commentId: T:System.ArgumentException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.argumentexception
+  name: ArgumentException
+  nameWithType: ArgumentException
+  fullName: System.ArgumentException
+- uid: CyberAus.Assurance.Containers.ContainerMount.#ctor*
+  commentId: Overload:CyberAus.Assurance.Containers.ContainerMount.#ctor
+  href: CyberAus.Assurance.Containers.ContainerMount.html#CyberAus_Assurance_Containers_ContainerMount__ctor_System_String_System_String_System_String_System_Boolean_
+  name: ContainerMount
+  nameWithType: ContainerMount.ContainerMount
+  fullName: CyberAus.Assurance.Containers.ContainerMount.ContainerMount
+  nameWithType.vb: ContainerMount.New
+  fullName.vb: CyberAus.Assurance.Containers.ContainerMount.New
+  name.vb: New
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: CyberAus.Assurance.Containers.ContainerMount.Source*
+  commentId: Overload:CyberAus.Assurance.Containers.ContainerMount.Source
+  href: CyberAus.Assurance.Containers.ContainerMount.html#CyberAus_Assurance_Containers_ContainerMount_Source
+  name: Source
+  nameWithType: ContainerMount.Source
+  fullName: CyberAus.Assurance.Containers.ContainerMount.Source
+- uid: CyberAus.Assurance.Containers.ContainerMount.Destination*
+  commentId: Overload:CyberAus.Assurance.Containers.ContainerMount.Destination
+  href: CyberAus.Assurance.Containers.ContainerMount.html#CyberAus_Assurance_Containers_ContainerMount_Destination
+  name: Destination
+  nameWithType: ContainerMount.Destination
+  fullName: CyberAus.Assurance.Containers.ContainerMount.Destination
+- uid: CyberAus.Assurance.Containers.ContainerMount.Type*
+  commentId: Overload:CyberAus.Assurance.Containers.ContainerMount.Type
+  href: CyberAus.Assurance.Containers.ContainerMount.html#CyberAus_Assurance_Containers_ContainerMount_Type
+  name: Type
+  nameWithType: ContainerMount.Type
+  fullName: CyberAus.Assurance.Containers.ContainerMount.Type
+- uid: CyberAus.Assurance.Containers.ContainerMount.IsReadOnly*
+  commentId: Overload:CyberAus.Assurance.Containers.ContainerMount.IsReadOnly
+  href: CyberAus.Assurance.Containers.ContainerMount.html#CyberAus_Assurance_Containers_ContainerMount_IsReadOnly
+  name: IsReadOnly
+  nameWithType: ContainerMount.IsReadOnly
+  fullName: CyberAus.Assurance.Containers.ContainerMount.IsReadOnly

@@ -1,0 +1,30 @@
+### YamlMime:ManagedReference
+items:
+- uid: CyberAus.Assurance.Tests.Files
+  commentId: N:CyberAus.Assurance.Tests.Files
+  id: CyberAus.Assurance.Tests.Files
+  children:
+  - CyberAus.Assurance.Tests.Files.FileInspectorTests
+  - CyberAus.Assurance.Tests.Files.FileObservationTests
+  langs:
+  - csharp
+  - vb
+  name: CyberAus.Assurance.Tests.Files
+  nameWithType: CyberAus.Assurance.Tests.Files
+  fullName: CyberAus.Assurance.Tests.Files
+  type: Namespace
+  assemblies:
+  - CyberAus.Assurance.Tests
+references:
+- uid: CyberAus.Assurance.Tests.Files.FileInspectorTests
+  commentId: T:CyberAus.Assurance.Tests.Files.FileInspectorTests
+  href: CyberAus.Assurance.Tests.Files.FileInspectorTests.html
+  name: FileInspectorTests
+  nameWithType: FileInspectorTests
+  fullName: CyberAus.Assurance.Tests.Files.FileInspectorTests
+- uid: CyberAus.Assurance.Tests.Files.FileObservationTests
+  commentId: T:CyberAus.Assurance.Tests.Files.FileObservationTests
+  href: CyberAus.Assurance.Tests.Files.FileObservationTests.html
+  name: FileObservationTests
+  nameWithType: FileObservationTests
+  fullName: CyberAus.Assurance.Tests.Files.FileObservationTests

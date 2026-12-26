@@ -1,0 +1,30 @@
+### YamlMime:ManagedReference
+items:
+- uid: CyberAus.Assurance.Tests.Containers
+  commentId: N:CyberAus.Assurance.Tests.Containers
+  id: CyberAus.Assurance.Tests.Containers
+  children:
+  - CyberAus.Assurance.Tests.Containers.ContainerInspectorTests
+  - CyberAus.Assurance.Tests.Containers.ContainerObservationTests
+  langs:
+  - csharp
+  - vb
+  name: CyberAus.Assurance.Tests.Containers
+  nameWithType: CyberAus.Assurance.Tests.Containers
+  fullName: CyberAus.Assurance.Tests.Containers
+  type: Namespace
+  assemblies:
+  - CyberAus.Assurance.Tests
+references:
+- uid: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests
+  commentId: T:CyberAus.Assurance.Tests.Containers.ContainerInspectorTests
+  href: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests.html
+  name: ContainerInspectorTests
+  nameWithType: ContainerInspectorTests
+  fullName: CyberAus.Assurance.Tests.Containers.ContainerInspectorTests
+- uid: CyberAus.Assurance.Tests.Containers.ContainerObservationTests
+  commentId: T:CyberAus.Assurance.Tests.Containers.ContainerObservationTests
+  href: CyberAus.Assurance.Tests.Containers.ContainerObservationTests.html
+  name: ContainerObservationTests
+  nameWithType: ContainerObservationTests
+  fullName: CyberAus.Assurance.Tests.Containers.ContainerObservationTests

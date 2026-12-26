@@ -1,0 +1,86 @@
+### YamlMime:TableOfContent
+items:
+- uid: CyberAus.Assurance.Certificates
+  name: CyberAus.Assurance.Certificates
+  type: Namespace
+  items:
+  - uid: CyberAus.Assurance.Certificates.CertificateFixture
+    name: CertificateFixture
+    type: Class
+  - uid: CyberAus.Assurance.Certificates.CertificateInspector
+    name: CertificateInspector
+    type: Class
+  - uid: CyberAus.Assurance.Certificates.CertificatePolicy
+    name: CertificatePolicy
+    type: Class
+  - uid: CyberAus.Assurance.Certificates.CertificateValidation
+    name: CertificateValidation
+    type: Class
+- uid: CyberAus.Assurance.Containers
+  name: CyberAus.Assurance.Containers
+  type: Namespace
+  items:
+  - uid: CyberAus.Assurance.Containers.ContainerHealth
+    name: ContainerHealth
+    type: Class
+  - uid: CyberAus.Assurance.Containers.ContainerInformation
+    name: ContainerInformation
+    type: Class
+  - uid: CyberAus.Assurance.Containers.ContainerInspector
+    name: ContainerInspector
+    type: Class
+  - uid: CyberAus.Assurance.Containers.ContainerMount
+    name: ContainerMount
+    type: Class
+  - uid: CyberAus.Assurance.Containers.ContainerSecurity
+    name: ContainerSecurity
+    type: Class
+  - uid: CyberAus.Assurance.Containers.ContainerState
+    name: ContainerState
+    type: Enum
+  - uid: CyberAus.Assurance.Containers.HealthStatus
+    name: HealthStatus
+    type: Enum
+- uid: CyberAus.Assurance.Files
+  name: CyberAus.Assurance.Files
+  type: Namespace
+  items:
+  - uid: CyberAus.Assurance.Files.FileAccessObservation
+    name: FileAccessObservation
+    type: Class
+  - uid: CyberAus.Assurance.Files.FileInspector
+    name: FileInspector
+    type: Class
+  - uid: CyberAus.Assurance.Files.FileOwnership
+    name: FileOwnership
+    type: Class
+  - uid: CyberAus.Assurance.Files.FilePermissions
+    name: FilePermissions
+    type: Class
+- uid: CyberAus.Assurance.Processes
+  name: CyberAus.Assurance.Processes
+  type: Namespace
+  items:
+  - uid: CyberAus.Assurance.Processes.ProcessIdentity
+    name: ProcessIdentity
+    type: Class
+  - uid: CyberAus.Assurance.Processes.ProcessInspector
+    name: ProcessInspector
+    type: Class
+- uid: CyberAus.Assurance.Verification
+  name: CyberAus.Assurance.Verification
+  type: Namespace
+  items:
+  - uid: CyberAus.Assurance.Verification.Canary
+    name: Canary
+    type: Class
+  - uid: CyberAus.Assurance.Verification.Condition
+    name: Condition
+    type: Class
+  - uid: CyberAus.Assurance.Verification.CoverageComparer
+    name: CoverageComparer
+    type: Class
+  - uid: CyberAus.Assurance.Verification.CoverageComparison`1
+    name: CoverageComparison<T>
+    type: Class
+memberLayout: SamePage

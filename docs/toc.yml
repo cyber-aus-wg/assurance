@@ -1,0 +1,10 @@
+- name: Assurance
+  href: index.md
+- name: Waiting for conditions
+  href: waiting.md
+- name: Inspection
+  href: inspection.md
+- name: API reference
+  href: api/library/toc.yml
+- name: Test reference
+  href: api/tests/toc.yml
